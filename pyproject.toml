@@ -88,7 +88,7 @@ dev = [
     "import-linter>=2.15,<3",
     # Lint/format authority (ADR-0022). Pinned minor: rule additions upstream
     # must never silently redden CI.
-    "ruff>=0.17.0,<0.18",
+    "ruff>=0.17.8,<0.18",
     # Coverage measurement for the CI gate (85% floor, measured baseline 87%).
     "pytest-cov>=7.1.0",
     # Static typing gate (ADR-0023): strict on core+domains. Local dev had it
