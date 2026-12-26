@@ -2,7 +2,7 @@
 eVergabe tender.
 
 The real public GAEB fixture
-``datasets/onlv_samples/public/gaeb/evergabe-3423066-Leistungsverzeichnis.X83``
+``datasets/onlv_samples/public/gaeb/evergabe-000001-Leistungsverzeichnis.X83``
 (110 positions) mixes ASCII and superscript spellings of the same units
 (m2/m², m3/m³) and carries the Stück/Pauschal abbreviations a hand-rolled
 matcher would miss ("St" 44x, "Psch"/"psch" 27x, "Std" 2x). These tests pin:
@@ -45,7 +45,7 @@ EVERGABE = (
     / "onlv_samples"
     / "public"
     / "gaeb"
-    / "evergabe-3423066-Leistungsverzeichnis.X83"
+    / "evergabe-000001-Leistungsverzeichnis.X83"
 )
 
 
@@ -53,7 +53,7 @@ EVERGABE = (
 def doc():
     """The real tender walked through the DA-XML dialect parser (raw items)."""
     root = fromstring_secure(EVERGABE.read_text(encoding="utf-8"))
-    return _collect_gaeb_xml_doc(root, "evergabe-3423066")
+    return _collect_gaeb_xml_doc(root, "evergabe-000001")
 
 
 @pytest.fixture(scope="module")
@@ -108,7 +108,7 @@ class TestRealEvergabeUnitChain:
         with pytest.raises(ONLVContractEscalationError) as excinfo:
             parse_with_fallback(
                 EVERGABE.read_text(encoding="utf-8"),
-                source_document_id="evergabe-3423066",
+                source_document_id="evergabe-000001",
             )
         reasons = str(excinfo.value)
         assert "kurztext" in reasons

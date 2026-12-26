@@ -192,19 +192,19 @@ class TestResolverPipeline:
     async def test_merge_by_registry_id(self, factory) -> None:
         async with factory() as session:
             a = Entity(
-                canonical_name="Zabau GmbH",
-                name_variants=["Zabau GmbH"],
+                canonical_name="Beispiel GmbH",
+                name_variants=["Beispiel GmbH"],
                 registry_id="FN 12345a",
             )
             b = Entity(
-                canonical_name="ZABAU Hoch- und Tiefbau Ges.m.b.H.",
-                name_variants=["ZABAU GmbH"],
+                canonical_name="BEISPIEL Hoch- und Tiefbau Ges.m.b.H.",
+                name_variants=["BEISPIEL GmbH"],
                 registry_id="FN 12345a",
             )
             session.add_all([a, b])
             await session.flush()
             # An alias pointing at b should end up pointing at a after merge.
-            alias = EntityAlias(raw_name="Zabau GesmbH", entity_id=b.id, source="TED")
+            alias = EntityAlias(raw_name="Beispiel GesmbH", entity_id=b.id, source="TED")
             session.add(alias)
             await session.commit()
 
@@ -221,8 +221,8 @@ class TestResolverPipeline:
             assert len(remaining) == 1
             aliases = (await session.execute(select(EntityAlias))).scalars().all()
             assert all(a.entity_id == keep.id for a in aliases)
-            assert "Zabau GmbH" in keep.name_variants
-            assert "ZABAU Hoch- und Tiefbau Ges.m.b.H." in keep.name_variants
+            assert "Beispiel GmbH" in keep.name_variants
+            assert "BEISPIEL Hoch- und Tiefbau Ges.m.b.H." in keep.name_variants
 
     async def test_resolution_stats(self, factory) -> None:
         await resolve_batch(factory, ["Bau GmbH", "Bau Gesellschaft mbH", "Elektro GmbH"])

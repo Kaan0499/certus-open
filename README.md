@@ -52,7 +52,9 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:5173> and register with any made-up email address. A demo tender with suppliers and replies is loaded for you. The interface is in German, the language of its users.
+Open <http://localhost:5173> and register with a made-up email address. The password needs at least 8 characters with upper case, lower case and a digit. Click *Überspringen*, then open *Meine Angebote* in the menu and click *Öffnen* to see the demo tender with its suppliers and prices. The interface is in German, the language of its users.
+
+Ports 8000 and 5173 must be free.
 
 To use a real model, set `CERTUS_LLM_API_KEY`, `CERTUS_LLM_BASE_URL` and `CERTUS_LLM_MODEL`. Any OpenAI-compatible endpoint works, but endpoints outside the EU are refused unless you set `CERTUS_ALLOW_NON_EU_REAL_DATA=1`. See [.env.example](.env.example).
 
@@ -73,6 +75,7 @@ To use a real model, set `CERTUS_LLM_API_KEY`, `CERTUS_LLM_BASE_URL` and `CERTUS
 ```bash
 createdb certus_test
 export CERTUS_TEST_DATABASE_URL="postgresql+psycopg://localhost/certus_test"
+export CERTUS_DATABASE_URL="$CERTUS_TEST_DATABASE_URL"
 .venv/bin/pytest -q
 cd app/web && npx vitest run
 ```
@@ -81,7 +84,7 @@ cd app/web && npx vitest run
 
 This is a clean export of the product without its private history. We left out customer documents, contact lists, sales material and third-party tender files. Companies, people, prices and tenders in the demo and test data are made up. Any resemblance to real ones is unintended. A few test cases name real public bodies, such as the City of Vienna, with invented content. The pricing reference files are invented too.
 
-The one real dataset is the Austrian construction price index in `domains/construction/vault/data/price_index_official.csv`. Source: STATISTIK AUSTRIA. The mapping from LB-HB and LB-HT section codes to trades is our own and does not include the official titles.
+The one real dataset is the Austrian construction price index in `domains/construction/vault/data/price_index_official.csv`. Source: STATISTIK AUSTRIA, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), not MIT. The mapping from LB-HB and LB-HT section codes to trades is our own and does not include the official titles.
 
 Tests that need the official Austrian standard texts (LB-HB, LB-HT) are skipped, because those files are not ours to redistribute.
 
@@ -89,8 +92,7 @@ Tests that need the official Austrian standard texts (LB-HB, LB-HT) are skipped,
 
 ## Credits
 
-- **[Moiz Siddiq](https://github.com/moiz-73)**, co-founder: engineering. He wrote the vast majority of this code.
-- **[Kaan Berke Ölmez](https://github.com/Kaan0499)**, co-founder: product, customers and go-to-market.
+[Moiz Siddiq](https://github.com/moiz-73) and [Kaan Berke Ölmez](https://github.com/Kaan0499) worked on Certus together.
 
 ## License
 

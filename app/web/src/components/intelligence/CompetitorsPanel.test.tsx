@@ -18,10 +18,10 @@ const mockFetch = fetchCompetitors as ReturnType<typeof vi.fn>;
 const competitors: Competitor[] = [
   {
     entity_id: 'ent-1',
-    name: 'ZABAU Hoch- und Tiefbau GmbH',
+    name: 'BEISPIEL Hoch- und Tiefbau GmbH',
     relevance_score: 7,
     total_awards: 12,
-    total_award_value: 141381211.41,
+    total_award_value: 120000000,
     avg_contract_value: 11781767.62,
     active_regions: ['AT22', 'AT13', 'AT31'],
     active_cpv_codes: ['45210000'],
@@ -59,13 +59,13 @@ describe('CompetitorsPanel', () => {
     expect(screen.getByLabelText('Wettbewerber werden geladen')).toBeInTheDocument();
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
     expect(screen.getByText('Elektro Wien GmbH')).toBeInTheDocument();
     // strong relevance badge (7) rendered
     expect(screen.getByText('7')).toBeInTheDocument();
     // formatted award value — de-AT renders the EUR symbol as a PREFIX
-    expect(screen.getByText(/€\s*141\.381\.211,41/)).toBeInTheDocument();
+    expect(screen.getByText(/€\s*120\.000\.000/)).toBeInTheDocument();
     // win count rendered (number in its own cell; the unit lives in a nested span)
     expect(screen.getByText('12')).toBeInTheDocument();
     // "Zuschläge" appears once in the column header and once per row (both counts are plural)
@@ -90,12 +90,12 @@ describe('CompetitorsPanel', () => {
     render(<CompetitorsPanel cpvCodes={['45210000']} />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
     // read-only context: the name is not a drill-down button
     expect(
       screen.queryByRole('button', {
-        name: 'Profil von ZABAU Hoch- und Tiefbau GmbH öffnen',
+        name: 'Profil von BEISPIEL Hoch- und Tiefbau GmbH öffnen',
       }),
     ).not.toBeInTheDocument();
   });
@@ -106,11 +106,11 @@ describe('CompetitorsPanel', () => {
     render(<CompetitorsPanel cpvCodes={['45210000']} onSelect={onSelect} />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Profil von ZABAU Hoch- und Tiefbau GmbH öffnen',
+        name: 'Profil von BEISPIEL Hoch- und Tiefbau GmbH öffnen',
       }),
     );
     expect(onSelect).toHaveBeenCalledTimes(1);
@@ -151,7 +151,7 @@ describe('CompetitorsPanel', () => {
     mockFetch.mockResolvedValue(competitors);
     render(<CompetitorsPanel cpvCodes={['45210000']} />);
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     const input = screen.getByLabelText('CPV-Codes (kommagetrennt)');
@@ -171,7 +171,7 @@ describe('CompetitorsPanel', () => {
       <CompetitorsPanel cpvCodes={['45210000']} tenderTitle="Umfahrung St. Pölten" />,
     );
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
     expect(screen.getByText(/Umfahrung St\. Pölten/)).toBeInTheDocument();
 
@@ -190,7 +190,7 @@ describe('CompetitorsPanel', () => {
     render(<CompetitorsPanel cpvCodes={['45210000']} onResult={onResult} />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
     expect(onResult).toHaveBeenCalledWith(competitors);
     // the callback is a derived view, never a second fetch

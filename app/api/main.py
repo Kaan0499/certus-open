@@ -211,6 +211,15 @@ def _review_ungrounded_offers(pipeline: Pipeline) -> list[UngroundedOffer]:
 _MIN_JWT_SECRET_LEN = 32
 
 
+def _mark_demo_xml(xml: str) -> str:
+    """Add the demo notice after the XML declaration, which must stay first."""
+    notice = "<!-- DEMO-MODUS: Demo-Export, keine echten Angebote -->\n"
+    if xml.startswith("<?xml"):
+        declaration, sep, rest = xml.partition("?>")
+        return f"{declaration}{sep}\n{notice}{rest.lstrip()}"
+    return notice + xml
+
+
 def create_app(
     *,
     model_call: Callable[[str, str], str] | None = None,
@@ -640,7 +649,13 @@ def create_app(
                     for p in pkg_set.packages
                 }
             )
-            suppliers = make_suppliers([{"trade": t} for t in trades])
+            # Supplier ids are a global primary key, so make them unique per
+            # tenant; otherwise only the first demo account could be seeded.
+            org_suffix = str(org_id).replace("-", "")[:12]
+            suppliers = [
+                {**s, "supplier_id": f"{s['supplier_id']}-{org_suffix}"}
+                for s in make_suppliers([{"trade": t} for t in trades])
+            ]
             _tender, requests = replay_tender(DEMO_LV_PATH, suppliers)
             level_by_id = {s["supplier_id"]: s["price_level"] for s in suppliers}
 
@@ -700,7 +715,7 @@ def create_app(
                     ReplyInput(
                         request_id=req_id,
                         text_export=build_reply_text(
-                            supplier_id=info["supplier_id"],
+                            supplier_id=info["supplier_id"].removesuffix(f"-{org_suffix}"),
                             supplier_name=next(
                                 s["name"]
                                 for s in suppliers
@@ -1639,7 +1654,7 @@ def create_app(
         filename = f"{safe or pipeline.tender.source_document_id}.ONLV"
         if bool(getattr(request.app.state, "demo_mode", False)):
             filename = f"DEMO_{filename}"
-            xml = "<!-- DEMO-MODUS: Demo-Export, keine echten Angebote -->\n" + xml
+            xml = _mark_demo_xml(xml)
         if tender_id in store:
             _persist_run_update(store[tender_id][2], org_id, pipeline)
         record_export()
@@ -1725,7 +1740,7 @@ def create_app(
         filename = f"{safe or pipeline.tender.source_document_id}.X86"
         if bool(getattr(request.app.state, "demo_mode", False)):
             filename = f"DEMO_{filename}"
-            gaeb_xml = "<!-- DEMO-MODUS: Demo-Export, keine echten Angebote -->\n" + gaeb_xml
+            gaeb_xml = _mark_demo_xml(gaeb_xml)
         if tender_id in store:
             _persist_run_update(store[tender_id][2], org_id, pipeline)
         record_export()

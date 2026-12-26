@@ -17,9 +17,9 @@ const mockFetch = fetchContractor as ReturnType<typeof vi.fn>;
 
 const detail: ContractorDetail = {
   entity_id: 'ent-1',
-  name: 'ZABAU Hoch- und Tiefbau GmbH',
+  name: 'BEISPIEL Hoch- und Tiefbau GmbH',
   total_awards: 12,
-  total_award_value: 141381211.41,
+  total_award_value: 120000000,
   avg_contract_value: 11781767.62,
   active_regions: ['AT22', 'AT13'],
   active_cpv_codes: ['45210000', '45220000'],
@@ -62,7 +62,7 @@ const detail: ContractorDetail = {
 
 const competitorB: ContractorDetail = {
   entity_id: 'ent-2',
-  name: 'NORDBAG AG',
+  name: 'MUSTERBAU AG',
   total_awards: 34,
   total_award_value: 512000000,
   avg_contract_value: 15058823.53,
@@ -106,8 +106,8 @@ const competitorB: ContractorDetail = {
 };
 
 const CANDIDATES = [
-  { entityId: 'ent-1', name: 'ZABAU Hoch- und Tiefbau GmbH' },
-  { entityId: 'ent-2', name: 'NORDBAG AG' },
+  { entityId: 'ent-1', name: 'BEISPIEL Hoch- und Tiefbau GmbH' },
+  { entityId: 'ent-2', name: 'MUSTERBAU AG' },
 ];
 
 beforeEach(() => {
@@ -122,7 +122,7 @@ describe('ContractorDrawer', () => {
 
   it('fetches the profile on open and shows the loading skeleton first', async () => {
     mockFetch.mockResolvedValue(detail);
-    render(<ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} />);
+    render(<ContractorDrawer entityId="ent-1" name="BEISPIEL" onClose={() => {}} />);
 
     expect(screen.getByLabelText('Auftragnehmer-Profil wird geladen')).toBeInTheDocument();
 
@@ -133,14 +133,14 @@ describe('ContractorDrawer', () => {
 
   it('renders headline stats, quarterly trend, top authorities and badges', async () => {
     mockFetch.mockResolvedValue(detail);
-    render(<ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} />);
+    render(<ContractorDrawer entityId="ent-1" name="BEISPIEL" onClose={() => {}} />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     // headline stats (de-AT EUR prefix)
-    expect(screen.getByText(/€\s*141\.381\.211,41/)).toBeInTheDocument();
+    expect(screen.getByText(/€\s*120\.000\.000/)).toBeInTheDocument();
     expect(screen.getByText('Gewinnrate (Schätzung)')).toBeInTheDocument();
     expect(screen.getByText('42 %')).toBeInTheDocument();
     expect(screen.getByText('4 Zuschläge')).toBeInTheDocument();
@@ -169,7 +169,7 @@ describe('ContractorDrawer', () => {
   it('shows a German network error banner with retry', async () => {
     mockFetch.mockRejectedValue(new ApiError(0, 'network'));
     const onClose = vi.fn();
-    render(<ContractorDrawer entityId="ent-1" name="ZABAU" onClose={onClose} />);
+    render(<ContractorDrawer entityId="ent-1" name="BEISPIEL" onClose={onClose} />);
 
     await waitFor(() => {
       expect(screen.getByText('Der Certus-Server ist nicht erreichbar.')).toBeInTheDocument();
@@ -179,7 +179,7 @@ describe('ContractorDrawer', () => {
 
   it('shows an auth hint on 401', async () => {
     mockFetch.mockRejectedValue(new ApiError(401, 'Nicht angemeldet.'));
-    render(<ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} />);
+    render(<ContractorDrawer entityId="ent-1" name="BEISPIEL" onClose={() => {}} />);
 
     await waitFor(() => {
       expect(
@@ -190,7 +190,7 @@ describe('ContractorDrawer', () => {
 
   it('shows an honest message when the contractor profile does not exist (404)', async () => {
     mockFetch.mockRejectedValue(new ApiError(404, 'unbekannter Auftragnehmer'));
-    render(<ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} />);
+    render(<ContractorDrawer entityId="ent-1" name="BEISPIEL" onClose={() => {}} />);
 
     await waitFor(() => {
       expect(screen.getByText('Auftragnehmer nicht gefunden.')).toBeInTheDocument();
@@ -200,7 +200,7 @@ describe('ContractorDrawer', () => {
   it('retries the fetch after an error', async () => {
     mockFetch.mockRejectedValueOnce(new ApiError(0, 'network'));
     mockFetch.mockResolvedValueOnce(detail);
-    render(<ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} />);
+    render(<ContractorDrawer entityId="ent-1" name="BEISPIEL" onClose={() => {}} />);
 
     await waitFor(() => {
       expect(screen.getByText('Der Certus-Server ist nicht erreichbar.')).toBeInTheDocument();
@@ -210,14 +210,14 @@ describe('ContractorDrawer', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Erneut versuchen' }));
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
     expect(mockFetch).toHaveBeenCalledTimes(2);
   });
 
   it('renders empty profile_data states honestly', async () => {
     mockFetch.mockResolvedValue({ ...detail, profile_data: null });
-    render(<ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} />);
+    render(<ContractorDrawer entityId="ent-1" name="BEISPIEL" onClose={() => {}} />);
 
     await waitFor(() => {
       expect(screen.getByText('Noch keine Quartals-Trenddaten vorhanden.')).toBeInTheDocument();
@@ -228,32 +228,42 @@ describe('ContractorDrawer', () => {
   it('offers compare candidates and excludes the current contractor', async () => {
     mockFetch.mockResolvedValue(detail);
     render(
-      <ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} candidates={CANDIDATES} />,
+      <ContractorDrawer
+        entityId="ent-1"
+        name="BEISPIEL"
+        onClose={() => {}}
+        candidates={CANDIDATES}
+      />,
     );
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     const select = screen.getByLabelText('Zum Vergleich auswählen') as HTMLSelectElement;
     const options = Array.from(select.options).map((o) => o.textContent);
-    // "Nicht vergleichen" + NORDBAG AG; the current contractor is NOT offered
+    // "Nicht vergleichen" + MUSTERBAU AG; the current contractor is NOT offered
     expect(options).toContain('Nicht vergleichen');
-    expect(options).toContain('NORDBAG AG');
-    expect(options).not.toContain('ZABAU Hoch- und Tiefbau GmbH');
+    expect(options).toContain('MUSTERBAU AG');
+    expect(options).not.toContain('BEISPIEL Hoch- und Tiefbau GmbH');
   });
 
   it('fetches and renders the side-by-side comparison with winner highlights', async () => {
     mockFetch.mockResolvedValueOnce(detail).mockResolvedValueOnce(competitorB);
     render(
-      <ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} candidates={CANDIDATES} />,
+      <ContractorDrawer
+        entityId="ent-1"
+        name="BEISPIEL"
+        onClose={() => {}}
+        candidates={CANDIDATES}
+      />,
     );
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
-    // choose NORDBAG as the comparison partner
+    // choose MUSTERBAU as the comparison partner
     fireEvent.change(screen.getByLabelText('Zum Vergleich auswählen'), {
       target: { value: 'ent-2' },
     });
@@ -266,20 +276,20 @@ describe('ContractorDrawer', () => {
     await waitFor(() => {
       expect(screen.getByText('Direktvergleich')).toBeInTheDocument();
     });
-    // NORDBAG appears in the selector option AND the mini-chart name — the
+    // MUSTERBAU appears in the selector option AND the mini-chart name — the
     // mini chart is the section markup, so assert via its aria-label instead.
-    expect(screen.getByLabelText('Zuschläge je Quartal — NORDBAG AG')).toBeInTheDocument();
-    // legend: A = ZABAU · B = NORDBAG
+    expect(screen.getByLabelText('Zuschläge je Quartal — MUSTERBAU AG')).toBeInTheDocument();
+    // legend: A = BEISPIEL · B = MUSTERBAU
     expect(
-      screen.getByText(/A = ZABAU Hoch- und Tiefbau GmbH · B = NORDBAG AG/),
+      screen.getByText(/A = BEISPIEL Hoch- und Tiefbau GmbH · B = MUSTERBAU AG/),
     ).toBeInTheDocument();
-    // NORDBAG has more awards (34 > 12) -> its cell is marked führend
+    // MUSTERBAU has more awards (34 > 12) -> its cell is marked führend
     expect(screen.getAllByLabelText('führend').length).toBeGreaterThan(0);
     // both quarterly mini charts render
     expect(
-      screen.getByLabelText('Zuschläge je Quartal — ZABAU Hoch- und Tiefbau GmbH'),
+      screen.getByLabelText('Zuschläge je Quartal — BEISPIEL Hoch- und Tiefbau GmbH'),
     ).toBeInTheDocument();
-    expect(screen.getByLabelText('Zuschläge je Quartal — NORDBAG AG')).toBeInTheDocument();
+    expect(screen.getByLabelText('Zuschläge je Quartal — MUSTERBAU AG')).toBeInTheDocument();
     // region union: Wien in both, Steiermark only A, Oberösterreich only B
     expect(screen.getByText('Wien · beide')).toBeInTheDocument();
     expect(screen.getByText('Steiermark · nur A')).toBeInTheDocument();
@@ -289,11 +299,16 @@ describe('ContractorDrawer', () => {
   it("clears the comparison when 'Nicht vergleichen' is chosen", async () => {
     mockFetch.mockResolvedValueOnce(detail).mockResolvedValueOnce(competitorB);
     render(
-      <ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} candidates={CANDIDATES} />,
+      <ContractorDrawer
+        entityId="ent-1"
+        name="BEISPIEL"
+        onClose={() => {}}
+        candidates={CANDIDATES}
+      />,
     );
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     fireEvent.change(screen.getByLabelText('Zum Vergleich auswählen'), {
@@ -310,24 +325,29 @@ describe('ContractorDrawer', () => {
       expect(screen.queryByText('Direktvergleich')).not.toBeInTheDocument();
     });
     // only the primary profile remains — the compare section markup is gone.
-    // (The <option> for NORDBAG legitimately stays in the selector, so assert
+    // (The <option> for MUSTERBAU legitimately stays in the selector, so assert
     // on the legend and the mini chart, not on the name text.)
-    expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+    expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     expect(
-      screen.queryByText(/A = ZABAU Hoch- und Tiefbau GmbH · B = NORDBAG AG/),
+      screen.queryByText(/A = BEISPIEL Hoch- und Tiefbau GmbH · B = MUSTERBAU AG/),
     ).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Zuschläge je Quartal — NORDBAG AG')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Zuschläge je Quartal — MUSTERBAU AG')).not.toBeInTheDocument();
   });
 
   it('shows an honest error and retry for a failed comparison fetch', async () => {
     mockFetch.mockResolvedValueOnce(detail);
     mockFetch.mockRejectedValueOnce(new ApiError(0, 'network'));
     render(
-      <ContractorDrawer entityId="ent-1" name="ZABAU" onClose={() => {}} candidates={CANDIDATES} />,
+      <ContractorDrawer
+        entityId="ent-1"
+        name="BEISPIEL"
+        onClose={() => {}}
+        candidates={CANDIDATES}
+      />,
     );
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     fireEvent.change(screen.getByLabelText('Zum Vergleich auswählen'), {

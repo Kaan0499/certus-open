@@ -43,15 +43,15 @@ const overview: MarketSnapshot = {
   period_start: '2025-08-09',
   period_end: '2026-08-09',
   region: null,
-  total_notices: 49,
-  total_awards: 48,
-  total_award_value: 249300000,
-  avg_award_value: 5193750,
-  unique_contractors: 41,
+  total_notices: 55,
+  total_awards: 45,
+  total_award_value: 200000000,
+  avg_award_value: 4400000,
+  unique_contractors: 33,
   unique_authorities: 26,
   top_contractors: [
-    { entity_id: 'ent-1', name: 'ZABAU Hoch- und Tiefbau GmbH', value: 141381211.41 },
-    { entity_id: 'ent-2', name: 'NORDBAG AG', value: 17800000 },
+    { entity_id: 'ent-1', name: 'BEISPIEL Hoch- und Tiefbau GmbH', value: 120000000 },
+    { entity_id: 'ent-2', name: 'MUSTERBAU AG', value: 17800000 },
   ],
   top_authorities: [
     { entity_id: 'auth-1', name: 'Stadt Wien', awards: 12 },
@@ -116,7 +116,7 @@ const competitor: Competitor = {
   name: 'Elektro Wien GmbH',
   relevance_score: 7,
   total_awards: 12,
-  total_award_value: 141381211.41,
+  total_award_value: 120000000,
   avg_contract_value: 11781767.62,
   active_regions: ['AT22'],
   active_cpv_codes: ['45210000'],
@@ -158,9 +158,9 @@ const awardB: AwardRecordView = {
 
 const contractorDetail: ContractorDetail = {
   entity_id: 'ent-1',
-  name: 'ZABAU Hoch- und Tiefbau GmbH',
+  name: 'BEISPIEL Hoch- und Tiefbau GmbH',
   total_awards: 12,
-  total_award_value: 141381211.41,
+  total_award_value: 120000000,
   avg_contract_value: 11781767.62,
   active_regions: ['AT22', 'AT13'],
   active_cpv_codes: ['45210000'],
@@ -221,15 +221,15 @@ describe('MarketOverviewScreen', () => {
     expect(screen.getByLabelText('Marktdaten werden geladen')).toBeInTheDocument();
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     // headline numbers (de-AT: EUR symbol as prefix)
-    expect(screen.getByText('49')).toBeInTheDocument();
-    expect(screen.getByText('48')).toBeInTheDocument();
-    expect(screen.getByText(/€\s*249\.300\.000/)).toBeInTheDocument();
-    expect(screen.getByText(/€\s*5\.193\.750/)).toBeInTheDocument();
-    expect(screen.getByText('41')).toBeInTheDocument();
+    expect(screen.getByText('55')).toBeInTheDocument();
+    expect(screen.getByText('45')).toBeInTheDocument();
+    expect(screen.getByText(/€\s*200\.000\.000/)).toBeInTheDocument();
+    expect(screen.getByText(/€\s*4\.400\.000/)).toBeInTheDocument();
+    expect(screen.getByText('33')).toBeInTheDocument();
     expect(screen.getByText('26')).toBeInTheDocument();
   });
 
@@ -240,10 +240,10 @@ describe('MarketOverviewScreen', () => {
     render(<MarketOverviewScreen />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
-    expect(screen.getByText('NORDBAG AG')).toBeInTheDocument();
-    expect(screen.getByText(/€\s*141\.381\.211,41/)).toBeInTheDocument();
+    expect(screen.getByText('MUSTERBAU AG')).toBeInTheDocument();
+    expect(screen.getByText(/€\s*120\.000\.000/)).toBeInTheDocument();
     expect(screen.getByText('Stadt Wien')).toBeInTheDocument();
     expect(screen.getByText('12 Ausschreibungen')).toBeInTheDocument();
     expect(screen.getByText('Land Niederösterreich')).toBeInTheDocument();
@@ -352,7 +352,7 @@ describe('MarketOverviewScreen', () => {
     render(<MarketOverviewScreen />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
     const select = screen.getByLabelText('Bundesland wählen') as HTMLSelectElement;
     // "Ganz Österreich" + 9 states
@@ -373,7 +373,7 @@ describe('MarketOverviewScreen', () => {
     render(<MarketOverviewScreen />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     const select = screen.getByLabelText('Bundesland wählen') as HTMLSelectElement;
@@ -443,11 +443,11 @@ describe('MarketOverviewScreen', () => {
     render(<MarketOverviewScreen />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     fireEvent.click(
-      screen.getByRole('button', { name: 'Profil von ZABAU Hoch- und Tiefbau GmbH öffnen' }),
+      screen.getByRole('button', { name: 'Profil von BEISPIEL Hoch- und Tiefbau GmbH öffnen' }),
     );
 
     await waitFor(() => {
@@ -464,8 +464,8 @@ describe('MarketOverviewScreen', () => {
     // (the clicked contractor itself is excluded).
     const compareSelect = screen.getByLabelText('Zum Vergleich auswählen') as HTMLSelectElement;
     const options = Array.from(compareSelect.options).map((o) => o.textContent);
-    expect(options).toContain('NORDBAG AG');
-    expect(options).not.toContain('ZABAU Hoch- und Tiefbau GmbH');
+    expect(options).toContain('MUSTERBAU AG');
+    expect(options).not.toContain('BEISPIEL Hoch- und Tiefbau GmbH');
   });
 
   it('drills into the Bundesland landscape when a regional bar is clicked', async () => {
@@ -500,7 +500,7 @@ describe('MarketOverviewScreen', () => {
     mockRegional.mockResolvedValue(regional);
     mockTrends.mockResolvedValue(trends);
     // Two landscape competitors: Elektro Wien (ent-1) + a Steiermark peer that
-    // is NOT in the Austria-wide top 10 (NORDBAG/ZABAU are, Dorr is not).
+    // is NOT in the Austria-wide top 10 (MUSTERBAU/BEISPIEL are, Dorr is not).
     const dorr: Competitor = { ...competitor, entity_id: 'ent-3', name: 'Dorr Bau GmbH' };
     mockCompetitors.mockResolvedValue([competitor, dorr]);
     mockAwards.mockResolvedValue([]);
@@ -508,7 +508,7 @@ describe('MarketOverviewScreen', () => {
     render(<MarketOverviewScreen />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     const select = screen.getByLabelText('Bundesland wählen') as HTMLSelectElement;
@@ -536,11 +536,11 @@ describe('MarketOverviewScreen', () => {
     });
 
     // Compare candidates come from the LANDSCAPE list — Dorr (the landscape
-    // peer) is offered, NORDBAG (Austria-wide top-10 only) is NOT.
+    // peer) is offered, MUSTERBAU (Austria-wide top-10 only) is NOT.
     const compareSelect = screen.getByLabelText('Zum Vergleich auswählen') as HTMLSelectElement;
     const options = Array.from(compareSelect.options).map((o) => o.textContent);
     expect(options).toContain('Dorr Bau GmbH');
-    expect(options).not.toContain('NORDBAG AG');
+    expect(options).not.toContain('MUSTERBAU AG');
     expect(options).not.toContain('Elektro Wien GmbH');
   });
 
@@ -554,7 +554,7 @@ describe('MarketOverviewScreen', () => {
     render(<MarketOverviewScreen />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     const select = screen.getByLabelText('Bundesland wählen') as HTMLSelectElement;
@@ -593,7 +593,7 @@ describe('MarketOverviewScreen', () => {
     render(<MarketOverviewScreen />);
 
     await waitFor(() => {
-      expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+      expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     });
 
     const select = screen.getByLabelText('Bundesland wählen') as HTMLSelectElement;
@@ -618,12 +618,12 @@ describe('MarketOverviewScreen', () => {
     });
 
     // Compare candidates come from the OTHER resolved winners of this region
-    // (Dorr AG) — the clicked winner and the Austria-wide top 10 (NORDBAG)
+    // (Dorr AG) — the clicked winner and the Austria-wide top 10 (MUSTERBAU)
     // are NOT offered.
     const compareSelect = screen.getByLabelText('Zum Vergleich auswählen') as HTMLSelectElement;
     const options = Array.from(compareSelect.options).map((o) => o.textContent);
     expect(options).toContain('Dorr AG');
     expect(options).not.toContain('Metallbau Selvinor GmbH');
-    expect(options).not.toContain('NORDBAG AG');
+    expect(options).not.toContain('MUSTERBAU AG');
   });
 });

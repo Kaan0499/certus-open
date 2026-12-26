@@ -14,6 +14,8 @@ These run against the real Postgres test database through the standard
 
 from __future__ import annotations
 
+from xml.etree import ElementTree
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -88,6 +90,16 @@ def test_register_auto_seeds_demo_world(demo_app, sync_session_factory, db_isola
         assert run.stage == DbStage.COMPLIANCE_CHECKED, run.stage
 
 
+def test_every_new_account_gets_its_own_demo_world(demo_app, sync_session_factory):
+    _register(demo_app, email="first@example.example.com")
+    demo_app.cookies.clear()
+    _register(demo_app, email="second@example.example.com")
+    with sync_session_factory() as session:
+        runs = session.scalars(select(PipelineRun)).all()
+        assert len({run.org_id for run in runs}) == 2
+        assert {run.stage for run in runs} == {DbStage.COMPLIANCE_CHECKED}
+
+
 def test_demo_export_is_marked_demo(demo_app, sync_session_factory):
     # The seeded pipeline is export-ready (COMPLIANCE_CHECKED), so a real
     # reviewer export must carry the DEMO marker in both filename and body.
@@ -103,6 +115,7 @@ def test_demo_export_is_marked_demo(demo_app, sync_session_factory):
     data = r.json()
     assert data["filename"].startswith("DEMO_"), data["filename"]
     assert "DEMO-MODUS" in data["content"]
+    ElementTree.fromstring(data["content"].encode("utf-8"))  # still valid XML
 
 
 def test_billing_checkout_gated_in_demo(demo_app):

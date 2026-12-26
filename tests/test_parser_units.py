@@ -174,7 +174,7 @@ class TestNormalizeUnitAliases:
 
     def test_real_gaeb_spellings_covered(self) -> None:
         """Every unit spelling of the real eVergabe tender
-        (``datasets/onlv_samples/public/gaeb/evergabe-3423066-Leistungsverzeichnis.X83``)
+        (``datasets/onlv_samples/public/gaeb/evergabe-000001-Leistungsverzeichnis.X83``)
         is known to the registry — except the GAEB day unit "d" (the
         documented Tag exclusion: a working day has no SI hour factor)."""
         real_spellings = [

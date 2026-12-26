@@ -3,9 +3,9 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MarketShareCard } from '@/components/intelligence/MarketShareCard';
 import type { Competitor } from '@/api';
 
-const zabau: Competitor = {
+const beispiel: Competitor = {
   entity_id: 'ent-1',
-  name: 'ZABAU Hoch- und Tiefbau GmbH',
+  name: 'BEISPIEL Hoch- und Tiefbau GmbH',
   relevance_score: 7,
   total_awards: 12,
   total_award_value: 75000000,
@@ -40,15 +40,15 @@ describe('MarketShareCard', () => {
   });
 
   it('renders the stacked 100% bar and ranked share rows from the competitors response', () => {
-    render(<MarketShareCard competitors={[zabau, elektro]} />);
+    render(<MarketShareCard competitors={[beispiel, elektro]} />);
 
     // the whole-region bar sums to 100 %
     expect(
       screen.getByLabelText('Marktanteile nach Auftragsvolumen — aufsummiert 100 Prozent'),
     ).toBeInTheDocument();
 
-    // ranked by volume: ZABAU (75 Mio) first, Elektro (25 Mio) second
-    expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+    // ranked by volume: BEISPIEL (75 Mio) first, Elektro (25 Mio) second
+    expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     expect(screen.getByText('Elektro Wien GmbH')).toBeInTheDocument();
     expect(screen.getByText('75 %')).toBeInTheDocument();
     expect(screen.getByText('25 %')).toBeInTheDocument();
@@ -59,23 +59,23 @@ describe('MarketShareCard', () => {
 
   it('calls onSelect with the competitor when a company name is clicked', () => {
     const onSelect = vi.fn();
-    render(<MarketShareCard competitors={[zabau, elektro]} onSelect={onSelect} />);
+    render(<MarketShareCard competitors={[beispiel, elektro]} onSelect={onSelect} />);
 
     fireEvent.click(
       screen.getByRole('button', {
-        name: 'Profil von ZABAU Hoch- und Tiefbau GmbH öffnen',
+        name: 'Profil von BEISPIEL Hoch- und Tiefbau GmbH öffnen',
       }),
     );
     expect(onSelect).toHaveBeenCalledTimes(1);
     // the FULL competitor record is passed, so the parent can open the drawer
-    expect(onSelect).toHaveBeenCalledWith(zabau);
+    expect(onSelect).toHaveBeenCalledWith(beispiel);
   });
 
   it('skips competitors without a positive award volume', () => {
     const zeroValue: Competitor = { ...elektro, total_award_value: 0 };
-    render(<MarketShareCard competitors={[zabau, zeroValue]} />);
+    render(<MarketShareCard competitors={[beispiel, zeroValue]} />);
 
-    expect(screen.getByText('ZABAU Hoch- und Tiefbau GmbH')).toBeInTheDocument();
+    expect(screen.getByText('BEISPIEL Hoch- und Tiefbau GmbH')).toBeInTheDocument();
     expect(screen.queryByText('Elektro Wien GmbH')).not.toBeInTheDocument();
     expect(screen.getByText('100 %')).toBeInTheDocument();
   });
@@ -83,7 +83,7 @@ describe('MarketShareCard', () => {
   it('renders duplicate display names as separate entities (keyed by entity id)', () => {
     // two distinct entities that share a canonical name must not collide keys
     const twin: Competitor = { ...elektro, entity_id: 'ent-9', total_award_value: 10000000 };
-    render(<MarketShareCard competitors={[zabau, elektro, twin]} />);
+    render(<MarketShareCard competitors={[beispiel, elektro, twin]} />);
 
     expect(screen.getAllByText('Elektro Wien GmbH')).toHaveLength(2);
     // shares still sum correctly: 75/25/... — 75 + 25 + 10 = 110 => 68,2/22,7/9,1

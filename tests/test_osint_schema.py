@@ -77,12 +77,12 @@ class TestEntity:
     async def test_name_variants_and_metadata_roundtrip(self, session: AsyncSession) -> None:
         row = await _entity(
             session,
-            canonical_name="Zabau Hoch- und Tiefbaugesellschaft m.b.H.",
-            name_variants=["Zabau GmbH", "ZABAU"],
+            canonical_name="Beispiel Hoch- und Tiefbaugesellschaft m.b.H.",
+            name_variants=["Beispiel GmbH", "BEISPIEL"],
             metadata_={"firmenbuch": "FN 12345a", "tags": ["Bau"]},
             registry_id="FN 12345a",
         )
-        assert row.name_variants == ["Zabau GmbH", "ZABAU"]
+        assert row.name_variants == ["Beispiel GmbH", "BEISPIEL"]
         assert row.metadata_["firmenbuch"] == "FN 12345a"
         assert row.registry_id == "FN 12345a"
         assert row.confidence is None
@@ -175,7 +175,7 @@ class TestAwardRecord:
 
 class TestContractorProfile:
     async def test_upsert_shape(self, session: AsyncSession) -> None:
-        entity = await _entity(session, canonical_name="Zabau GmbH")
+        entity = await _entity(session, canonical_name="Beispiel GmbH")
         profile = ContractorProfile(
             entity_id=entity.id,
             total_awards=12,
