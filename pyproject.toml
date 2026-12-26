@@ -78,7 +78,7 @@ dev = [
     "pytest>=9.1.1",
     # Added 2026-08-02 by stress-lead (WS-S1 property-based invariants);
     # architect decision recorded in tasks/ledger.jsonl.
-    "hypothesis>=6.169.0",
+    "hypothesis>=6.177.3",
     # Async persistence tests (test_db_repository, test_persistence, ...).
     "pytest-asyncio>=1.4.0",
     # Parallel suite runs (`pytest -n auto`) in CI.
