@@ -45,7 +45,7 @@ dependencies = [
     # required whenever CERTUS_OAUTH_FERNET_KEY is configured.
     "cryptography>=42",
     # -- database layer (architect decision 2026-08-08) ----------------------
-    "sqlalchemy>=2.1.4",
+    "sqlalchemy>=2.1.10",
     "alembic>=1.20.0",
     # asyncpg is the production driver (Supabase Postgres); aiosqlite powers
     # local dev + tests. Both are runtime deps because DATABASE_URL switches.
