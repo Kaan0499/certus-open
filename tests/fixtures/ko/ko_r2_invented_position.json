@@ -1,0 +1,25 @@
+{
+  "fixture": "ko_r2_invented_position",
+  "rule": "R2",
+  "code": "COMPLETENESS_UNKNOWN_POSITION",
+  "bypass": false,
+  "description": "The PricedLV contains a position number 99.99.99.99.99 that does not exist in the StructuredTender (invented number / lost Z-prefix / index typo). Identity is wrong, so export must not happen. R2 must fire on the unknown number.",
+  "tender": {
+    "tender_id": "tnd_r2_0001",
+    "title": "Umbau Gemeindeamt Marchtrenk",
+    "source_document_id": "src_r2_tender_0001",
+    "positions": [
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Abbruch Innenputz", "langtext": "Abbruch und Entsorgung", "quantity": "120.000", "unit": "m2", "item_type": "Grundposition", "is_z_position": false},
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "02", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Trockenbau", "langtext": "Gipskartonwaende", "quantity": "80.000", "unit": "m2", "item_type": "Grundposition", "is_z_position": false}
+    ]
+  },
+  "plv": {
+    "priced_lv_id": "plv_r2_0001",
+    "tender_id": "tnd_r2_0001",
+    "source_document_id": "src_r2_tender_0001",
+    "positions": [
+      {"position_number": "01.01.01.01.01", "kurztext": "Abbruch Innenputz", "quantity": "120.000", "unit": "m2", "unit_price": "14.00", "origin": "supplier_quote", "source_quote_id": "qte_r2_0001", "citation": {"source_document_id": "src_r2_quote_0001", "page": 2}},
+      {"position_number": "99.99.99.99.99", "kurztext": "Erfundene Position", "quantity": "1.000", "unit": "PA", "unit_price": "5000.00", "origin": "supplier_quote", "source_quote_id": "qte_r2_0001", "citation": {"source_document_id": "src_r2_quote_0001", "page": 2}}
+    ]
+  }
+}

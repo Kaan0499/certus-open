@@ -1,0 +1,61 @@
+{
+  "title": "Certus overview",
+  "uid": "certus-overview",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": { "from": "now-24h", "to": "now" },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Traffic by status",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [{
+        "expr": "sum(rate(certus_http_requests_total[5m])) by (status)",
+        "legendFormat": "{{status}}"
+      }]
+    },
+    {
+      "type": "gauge",
+      "title": "5xx ratio (10m)",
+      "gridPos": { "x": 12, "y": 0, "w": 4, "h": 8 },
+      "targets": [{
+        "expr": "sum(rate(certus_http_requests_total{status=~\"5..\"}[10m])) / clamp_min(sum(rate(certus_http_requests_total[10m])), 0.001)"
+      }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Latency p95 (s)",
+      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 8 },
+      "targets": [{
+        "expr": "histogram_quantile(0.95, sum(rate(certus_http_request_duration_seconds_bucket[5m])) by (le))"
+      }]
+    },
+    {
+      "type": "stat",
+      "title": "Uploads (24h)",
+      "gridPos": { "x": 0, "y": 8, "w": 6, "h": 6 },
+      "targets": [{ "expr": "increase(certus_uploads_total[24h])" }]
+    },
+    {
+      "type": "stat",
+      "title": "Exports (24h)",
+      "gridPos": { "x": 6, "y": 8, "w": 6, "h": 6 },
+      "targets": [{ "expr": "increase(certus_exports_total[24h])" }]
+    },
+    {
+      "type": "stat",
+      "title": "Export blocks (24h)",
+      "gridPos": { "x": 12, "y": 8, "w": 6, "h": 6 },
+      "targets": [{ "expr": "increase(certus_export_blocks_total[24h])" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Pipeline funnel rate (uploads vs exports, 5m)",
+      "gridPos": { "x": 18, "y": 8, "w": 6, "h": 6 },
+      "targets": [
+        { "expr": "rate(certus_uploads_total[5m])", "legendFormat": "uploads" },
+        { "expr": "rate(certus_exports_total[5m])", "legendFormat": "exports" }
+      ]
+    }
+  ]
+}

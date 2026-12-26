@@ -1,0 +1,54 @@
+# See https://pre-commit.com for hook documentation.
+# Install:  pip install pre-commit && pre-commit install
+# Run all:  pre-commit run --all-files
+#
+# Philosophy: fast, deterministic gates only. Heavy checks (mypy strict,
+# pytest, gitleaks full-history) live in CI where they have clean envs;
+# local hooks catch the same defect classes seconds after you save.
+repos:
+  # --- hygiene ---------------------------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^datasets/
+      - id: end-of-file-fixer
+        exclude: ^datasets/
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=512"]
+      - id: detect-private-key
+
+  # --- secrets ----------------------------------------------------------------
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.3
+    hooks:
+      - id: gitleaks
+
+  # --- python: ruff is the ONE lint+format authority (ADR-0020) ----------------
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.1
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  # --- web: eslint + prettier via the project's own devDependencies ------------
+  - repo: local
+    hooks:
+      - id: web-lint
+        name: eslint (app/web)
+        entry: npx eslint
+        language: system
+        types: [ts, tsx]
+        files: ^app/web/src/.*\.(ts|tsx)$
+        pass_filenames: true
+      - id: web-format
+        name: prettier (app/web)
+        entry: npx prettier --write
+        language: system
+        types_or: [ts, tsx, css, json]
+        files: ^app/web/(src|e2e)/.*
+        pass_filenames: true

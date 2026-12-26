@@ -1,0 +1,14 @@
+# DOCLING_EXPORT v1
+source_document_id: src_no_numbers_0001
+source_format: pdf
+---- page 1 ----
+BELGOR BAUGESELLSCHAFT M.B.H.
+Musterhausstrasse 45, 5020 Salzburg
+Angebot Nr. 2026-0333  |  Datum: 09.08.2026
+Referenz: Fg5Hj7Kz9Xc1Vb3Nm6Qw8Er0Ty2Ui4Op6
+Preisliste (ohne Positionsnummern):
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+                 Aushub Maschinell                      250,000  m3        8,50     2.125,00
+                 Sonderbodensondierung                   10,000  m2       15,20       152,00
+                 Stahlbeton C25/30                       45,500  m3      185,00     8.417,50
+Summe netto                                              10.694,50

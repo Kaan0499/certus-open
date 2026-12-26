@@ -1,0 +1,24 @@
+# DOCLING_EXPORT v1
+source_document_id: src_pdf_reply_0001
+source_format: pdf
+---- page 1 ----
+BELGOR BAUGESELLSCHAFT M.B.H.
+Musterhausstrasse 45, 5020 Salzburg
+Angebot Nr. 2026-0142  |  Datum: 28.07.2026
+Referenz: Bq9vX2mQ8tLk4nRz7cFw5hJg1aKd3uPxY
+Sehr geehrte Damen und Herren,
+hiermit bieten wir Ihnen die angefuehrten Leistungen an:
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+01.01.03.01.01  Aushub Maschinell             250,000   m3   8,50      2.125,00
+01.01.03.01.02  Sonderbodensondierung         10,000    m2   15,20     152,00
+01.01.07.03.01  Stahlbeton C25/30             45,500    m3   185,00    8.417,50
+01.01.07.03.02  Betonpumpenzuschlag           45,500    m3   12,50     568,75
+---- page 2 ----
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+02.01.13.01.01  Pauschal fuer Gehwegpflaster   1,000     PA   3.500,00  3.500,00
+02.01.13.01.02  Spezialpflaster Naturstein     120,000   m2   42,00     5.040,00
+Vermessung und Absteckung                    1,000     PA   850,00    850,00
+Summe netto                                              19.600,00
+Angebot gueltig bis 30.09.2027
+Zahlung: 30 Tage netto
+Fuer Rueckfragen: A. Probe, 0000 123 456

@@ -1,0 +1,15 @@
+{
+  "fixture": "ko_r5_z_position_missing_langtext.json",
+  "triggered_rule": {
+    "rule": "R5",
+    "code": "OENORM_Z_POSITION_MISSING_LANGTEXT",
+    "severity": "KO",
+    "domain": "oenorm",
+    "rule_reference": "OENORM A 2063 (Z-Positionen: frei formulierte Leistung braucht Leistungstext); T00 decision record; single-language langtext per C10"
+  },
+  "violation_count": 1,
+  "position_number": "Z02.01.01.01.02",
+  "export_blocked": true,
+  "assert_exportable_raises": true,
+  "note": "The tender Z-Position Z02.01.01.01.02 has is_z_position=True but langtext=None. R5 runs on the TENDER (PricedPosition has no langtext). A langtext of only whitespace must fire identically. Fires only via bypass path - the frozen Position validator requires langtext on Z-Positionen."
+}

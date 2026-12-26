@@ -1,0 +1,24 @@
+{
+  "fixture": "ko_r5_z_position_missing_langtext",
+  "rule": "R5",
+  "code": "OENORM_Z_POSITION_MISSING_LANGTEXT",
+  "bypass": true,
+  "description": "A tender Z-Position (is_z_position=True) whose langtext is None. OENORM A 2063: a freely formulated Z-Position needs a Leistungstext. The frozen Position validator enforces this at construction, so the malformed tender can only reach the rulebook via a bypass path (e.g. T08's export writer dropping a <Langtext>). R5 runs on the TENDER (not the plv) and must fire.",
+  "bypass_note": "malformed field: Position.is_z_position=True, langtext=None; the rule also fires on langtext of only whitespace",
+  "tender": {
+    "tender_id": "tnd_r5_0001",
+    "title": "Sonderbau Lehrkueche Amstetten",
+    "source_document_id": "src_r5_tender_0001",
+    "positions": [
+      {"hauptgruppe": "02", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "02", "kurztext": "Sonderanfertigung Theke", "langtext": null, "quantity": "1.000", "unit": "PA", "item_type": "Grundposition", "is_z_position": true, "lb_reference": null}
+    ]
+  },
+  "plv": {
+    "priced_lv_id": "plv_r5_0001",
+    "tender_id": "tnd_r5_0001",
+    "source_document_id": "src_r5_tender_0001",
+    "positions": [
+      {"position_number": "Z02.01.01.01.02", "kurztext": "Sonderanfertigung Theke", "quantity": "1.000", "unit": "PA", "unit_price": "4200.00", "origin": "supplier_quote", "source_quote_id": "qte_r5_0001", "citation": {"source_document_id": "src_r5_quote_0001", "page": 3}}
+    ]
+  }
+}

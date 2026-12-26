@@ -1,0 +1,80 @@
+{
+  "files": {
+    "bauder": {
+      "digest": "cd357676eec2a8582c0d404e4d59f469279cd44848914ae5f668d2be4c62dc0d",
+      "escalated_as": "ONLVContractEscalationError",
+      "escalation_reason": "Position.unit='<empty>'",
+      "full_parse": "escalates",
+      "mode": "scan",
+      "onlv_version": "2021-03-01",
+      "position_count": 903,
+      "source": "abk/bauder_onlv_extracted/MUSTER-BAUDER ALLE ONLV.onlv"
+    },
+    "domico": {
+      "digest": "43fb28732e8671ab0eaae653e0b64a756ec4cdfcc2a9358f4242ce5dab7bbda3",
+      "escalated_as": "ONLVContractEscalationError",
+      "escalation_reason": "Position.unit='<empty>'",
+      "full_parse": "escalates",
+      "mode": "scan",
+      "onlv_version": "2015-07-15",
+      "position_count": 2182,
+      "source": "lb_libraries/domico_extracted/hb-021_abk-017-domico_a2063.onlv"
+    },
+    "e2e_ko_r1": {
+      "digest": "9b6fdec00d94d00c49d3865343677256848addd2669507c9a3bce5971d0506e9",
+      "item_type_counts": {
+        "Eventualposition": 0,
+        "Grundposition": 2,
+        "Pauschalposition": 0,
+        "Zuschlagsposition": 0
+      },
+      "mode": "full_parse",
+      "onlv_version": "A2063",
+      "position_count": 2,
+      "source": "tests/fixtures/onlv/e2e_ko_r1_unpriced.onlv"
+    },
+    "knauf": {
+      "digest": "985004b2499a4b7c03f6e16af5597934ba21204cfb5f855290a9a8bdd63e466e",
+      "full_parse": "ok",
+      "full_parse_digest": "f9fb79b299715eb83426449c6e03516b7261bcada5085a2f16d803b7c7491f99",
+      "full_parse_position_count": 788,
+      "mode": "scan",
+      "onlv_version": "2021-03-01",
+      "position_count": 788,
+      "source": "abk/knauf_extracted/hb-023_abk-023-knauf_a2063.onlv"
+    },
+    "metz": {
+      "digest": "fd8721b41f42875f25f1f5372ecaed2841f31859d184028be3b702bec27ad154",
+      "escalated_as": "ONLVContractEscalationError",
+      "escalation_reason": "Position.unit='<empty>'",
+      "full_parse": "escalates",
+      "mode": "scan",
+      "onlv_version": "2021-03-01",
+      "position_count": 2377,
+      "source": "abk/metz_extracted/ht-013_abk-eds-019-metz-connect_a2063.onlv"
+    },
+    "multi_level": {
+      "digest": "0abb11d21b2302f8a7ec96d2f962ef98ff478d1436c3cee0f6911ef1086ee9ff",
+      "item_type_counts": {
+        "Eventualposition": 1,
+        "Grundposition": 3,
+        "Pauschalposition": 1,
+        "Zuschlagsposition": 1
+      },
+      "mode": "full_parse",
+      "onlv_version": "A2063",
+      "position_count": 6,
+      "source": "tests/fixtures/onlv/multi_level.onlv"
+    },
+    "theurl": {
+      "digest": "39c5a0c0dd348146f75a99092ef4cecc2ad612608b2291e19732cfc7f4228b53",
+      "full_parse": "ok",
+      "full_parse_digest": "35dd19096cbeb4f4e7fdb45573f947b908666c3d3c12836219e0fc7ca6890570",
+      "full_parse_position_count": 216,
+      "mode": "scan",
+      "onlv_version": "2021-03-01",
+      "position_count": 216,
+      "source": "abk/hb-022-abk-020-theurl-entwurf-1.onlv"
+    }
+  }
+}

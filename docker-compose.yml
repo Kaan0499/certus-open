@@ -1,0 +1,194 @@
+# Certus local/staging compose stack.
+#
+# All secrets come from .env (see .env.example) — never commit a real .env.
+# App persistence notes:
+#   - Pipeline store: IN-MEMORY (cleared on backend restart). Postgres-backed
+#     durable rows (tenders/pipelines/audit/suppliers) are wired via
+#     CERTUS_DATABASE_URL and the one-shot `migrate` service below.
+#   - Ledger:  bind-mounted ./tasks  -> /app/tasks  (survives restarts).
+#     NOTE: on Linux the host bind is NOT writable by the container's
+#     non-root uid 10001 unless you chown it; for a permissionless deploy
+#     use named volumes (see deploy/docker-compose.e2e.yml).
+#   - Users:   bind-mounted ./data   -> /app/data   (survive restarts).
+#   - Postgres IS used by the app (auth, persistence, audit ledger) and MUST
+#     be migrated before the backend can serve (the `migrate` service).
+#
+# Usage:
+#   cp .env.example .env  # fill in CERTUS_LLM_API_KEY
+#   docker compose up --build -d
+#   curl http://localhost:8000/api/v1/tenders/upload   # backend direct
+#   curl http://localhost:3000/                         # frontend via nginx
+
+name: certus
+
+services:
+
+  # --------------------------------------------------------------------------
+  # postgres — included for production-readiness posture; not yet used by app.
+  # --------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB:       certus
+      POSTGRES_USER:     certus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-certus}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U certus -d certus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - certus-net
+
+  # --------------------------------------------------------------------------
+  # redis — included for production-readiness posture; not yet used by app.
+  # --------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - certus-net
+
+  # --------------------------------------------------------------------------
+  # migrate — one-shot: apply the full alembic tree before the app boots.
+  # The auth store, persistence routers and upload audit write CANNOT work
+  # against an unmigrated database, so the backend waits for this to finish.
+  # --------------------------------------------------------------------------
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PYTHONPATH: /app
+      CERTUS_DATABASE_URL: postgresql+psycopg://certus:${POSTGRES_PASSWORD:-certus}@postgres:5432/certus
+    command: >
+      python -c "from core.persistence.config import CERTUS_DATABASE_URL;
+      from core.persistence.migrations import run_migrations; run_migrations(CERTUS_DATABASE_URL)"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks:
+      - certus-net
+
+  # --------------------------------------------------------------------------
+  # backend — FastAPI via create_app factory
+  # --------------------------------------------------------------------------
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Ensure Python can locate the package root inside /app.
+      PYTHONPATH: /app
+      # The app reads CERTUS_DATABASE_URL (core/persistence/config.py) — NOT
+      # DATABASE_URL, and the service name is `postgres` (not `db`).
+      CERTUS_DATABASE_URL: postgresql+psycopg://certus:${POSTGRES_PASSWORD:-certus}@postgres:5432/certus
+    volumes:
+      # Ledger + users persistence (survive backend restarts).
+      - ./tasks:/app/tasks
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      # Reliability 2026-12-20: /openapi.json passed with a dead DB. /ready
+      # does a real DB round-trip + migration check and 503s when unhealthy.
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=5)\""]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+    # In-flight /run requests can legitimately hold an LLM call for up to
+    # CERTUS_LLM_TIMEOUT_S (120s default) — SIGKILL after the docker default
+    # 10s used to kill them mid-write (reliability 2026-12-20).
+    stop_grace_period: 140s
+    restart: unless-stopped
+    networks:
+      - certus-net
+
+  # --------------------------------------------------------------------------
+  # frontend — Vite/React SPA served by nginx; proxies /api/ to backend
+  # --------------------------------------------------------------------------
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - certus-net
+
+  # --------------------------------------------------------------------------
+  # worker — WS-P6 background jobs worker (app/jobs/worker.py, Dockerfile.worker)
+  # --------------------------------------------------------------------------
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    command: ["python", "-m", "app.jobs.worker"]
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /app
+      CERTUS_DATABASE_URL: postgresql+psycopg://certus:${POSTGRES_PASSWORD:-certus}@postgres:5432/certus
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    # Reliability 2026-12-20: a crashed or host-rebooted worker used to stay
+    # dead (restart: "no") while the API kept accepting 202 jobs into a
+    # queue the worker never consumed. Same grace period as the backend:
+    # a mid-job LLM call may legitimately take up to CERTUS_LLM_TIMEOUT_S.
+    restart: unless-stopped
+    stop_grace_period: 140s
+    healthcheck:
+      # Real liveness: the worker writes a heartbeat file on every claim
+      # loop iteration; a wedged worker (hung LLM call) goes stale and the
+      # container gets restarted (reliability 2026-12-20).
+      test: ["CMD-SHELL", "python -c \"import os,time; exit(0 if time.time() - os.path.getmtime('/tmp/certus_worker_heartbeat') < 120 else 1)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - certus-net
+
+networks:
+  certus-net:
+    driver: bridge
+
+volumes:
+  pgdata:

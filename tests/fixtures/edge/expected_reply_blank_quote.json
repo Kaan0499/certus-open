@@ -1,0 +1,16 @@
+{
+  "fixture": "reply_blank_quote.txt",
+  "purpose": "Reply has no priced lines and NO explicit decline - 'prices will follow in a separate letter'.",
+  "source_document_id": "src_edge_blank_0001",
+  "source_format": "email",
+  "token": "TknB1ankQu0teN0rP1cesN0rDecl1n3y5X",
+  "request_id": "req_edge_blank_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "received",
+  "expected_grounded_lines": [],
+  "expected_ungrounded": [],
+  "expected_errors": ["no priced lines found; quote held as RECEIVED pending a follow-up"],
+  "note": "There is no explicit decline, so QuoteStatus.DECLINED is wrong (the contract forbids DECLINED with lines, and here there are none, but the supplier did not decline - they promised prices later). PARSED is also wrong: the contract requires >=1 line for PARSED. Correct handling: RECEIVED with zero lines and no fabricated content."
+}

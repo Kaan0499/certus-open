@@ -1,0 +1,29 @@
+{
+  "fixture": "reply_unknown_position.txt",
+  "purpose": "Reply prices a position number (99.99.99.99.01) that does not exist in the LV, next to one that does.",
+  "source_document_id": "src_edge_unknownpos_0001",
+  "source_format": "pdf",
+  "token": "TknUnkn0wnP0sition99n0t1nLvW4r1needyZ",
+  "request_id": "req_edge_unknownpos_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "parsed",
+  "expected_grounded_lines": [
+    {
+      "position_number": "01.01.03.01.01",
+      "unit_price": "8.90",
+      "quantity": "250.000",
+      "unit": "m3",
+      "total_price": "2225.00"
+    }
+  ],
+  "expected_ungrounded": [
+    {
+      "position_number": "99.99.99.99.01",
+      "unit_price": "18.50",
+      "why": "position number does not exist in the LV - never coerce to a nearest match"
+    }
+  ],
+  "note": "99.99.99.99.01 cannot be mapped to an LV position: it is emitted as an UNGROUNDED ExtractedField (kept visible to the reviewer), NEVER dropped and NEVER coerced onto a nearby position. It must not appear in grounded_lines and must not enter the Preisspiegel. The known position 01.01.03.01.01 is grounded normally."
+}

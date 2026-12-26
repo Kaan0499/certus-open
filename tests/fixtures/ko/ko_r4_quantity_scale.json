@@ -1,0 +1,24 @@
+{
+  "fixture": "ko_r4_quantity_scale",
+  "rule": "R4",
+  "code": "OENORM_QUANTITY_SCALE",
+  "bypass": true,
+  "description": "A PricedPosition whose quantity has exactly 1 decimal place (12.5). OENORM A 2063 requires exactly 3 decimal places. The frozen Quantity type normalises to exactly 3dp and rejects more, so this input only reaches the rulebook through a bypass path. R4 is the backstop: abs(q.as_tuple().exponent) must equal 3.",
+  "bypass_note": "malformed field: quantity = 12.5 (1dp); also exercises non-finite detection (NaN / Infinity) which must fire",
+  "tender": {
+    "tender_id": "tnd_r4_0001",
+    "title": "Tiefbau Anschlussgleis Steyr",
+    "source_document_id": "src_r4_tender_0001",
+    "positions": [
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Oberbau Schotter", "langtext": "Schottertragschicht", "quantity": "12.500", "unit": "m3", "item_type": "Grundposition", "is_z_position": false}
+    ]
+  },
+  "plv": {
+    "priced_lv_id": "plv_r4_0001",
+    "tender_id": "tnd_r4_0001",
+    "source_document_id": "src_r4_tender_0001",
+    "positions": [
+      {"position_number": "01.01.01.01.01", "kurztext": "Oberbau Schotter", "quantity": "12.5", "unit": "m3", "unit_price": "35.00", "origin": "supplier_quote", "source_quote_id": "qte_r4_0001", "citation": {"source_document_id": "src_r4_quote_0001", "page": 1}}
+    ]
+  }
+}

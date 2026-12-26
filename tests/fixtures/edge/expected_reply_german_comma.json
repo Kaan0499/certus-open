@@ -1,0 +1,39 @@
+{
+  "fixture": "reply_german_comma.txt",
+  "purpose": "German-language reply using Austrian decimal comma and dot thousands separators.",
+  "source_document_id": "src_edge_german_0001",
+  "source_format": "pdf",
+  "token": "TknG0ermanC0mmaD3c1malA2b3c4d5e6f",
+  "request_id": "req_edge_german_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "parsed",
+  "expected_grounded_lines": [
+    {
+      "position_number": "01.01.03.01.01",
+      "unit_price": "8.90",
+      "quantity": "250.000",
+      "unit": "m3",
+      "total_price": "2225.00"
+    },
+    {
+      "position_number": "01.01.07.03.01",
+      "unit_price": "192.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "8736.00"
+    },
+    {
+      "position_number": "01.01.07.03.02",
+      "unit_price": "12.50",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "568.75"
+    }
+  ],
+  "expected_stated_total": "11529.75",
+  "expected_ungrounded": [],
+  "expected_conditions": ["Bindefrist: 14.11.2026"],
+  "note": "Comma decimals and dot thousands parse per spec.contracts.base._coerce_decimal (right-most separator wins): 250,000 -> 250.000, 8,90 -> 8.90, 2.225,00 -> 2225.00. All three lines are GROUNDED with a page/cell citation. stated_total (11529.75) equals sum(quantity x unit_price), so no mismatch warning is correct. QuoteLine.total_price is the supplier-stated value, kept as written."
+}

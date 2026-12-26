@@ -1,0 +1,125 @@
+{
+  "quote_id": "qte_fixture_pdf_0001",
+  "request_id": "req_rohbau_belgor_0001",
+  "token": "Bq9vX2mQ8tLk4nRz7cFw5hJg1aKd3uPxY",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "status": "parsed",
+  "received_at": "2026-07-28T10:15:00Z",
+  "valid_until": "2027-09-30T00:00:00Z",
+  "currency": "EUR",
+  "lines": [
+    {
+      "position_number": "01.01.03.01.01",
+      "unit_price": "8.50",
+      "quantity": "250.000",
+      "unit": "m3",
+      "total_price": "2125.00",
+      "lead_time_days": null,
+      "confidence": 0.98,
+      "citation": {
+        "source_document_id": "src_pdf_reply_0001",
+        "page": 1,
+        "clause": "L8",
+        "snippet": "01.01.03.01.01  Aushub Maschinell             250,000   m3   8,50      2.125,00"
+      },
+      "alternative": false,
+      "remark": null
+    },
+    {
+      "position_number": "01.01.03.01.02",
+      "unit_price": "15.20",
+      "quantity": "10.000",
+      "unit": "m2",
+      "total_price": "152.00",
+      "lead_time_days": null,
+      "confidence": 0.96,
+      "citation": {
+        "source_document_id": "src_pdf_reply_0001",
+        "page": 1,
+        "clause": "L9",
+        "snippet": "01.01.03.01.02  Sonderbodensondierung         10,000    m2   15,20     152,00"
+      },
+      "alternative": false,
+      "remark": null
+    },
+    {
+      "position_number": "01.01.07.03.01",
+      "unit_price": "185.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "8417.50",
+      "lead_time_days": null,
+      "confidence": 0.97,
+      "citation": {
+        "source_document_id": "src_pdf_reply_0001",
+        "page": 1,
+        "clause": "L10",
+        "snippet": "01.01.07.03.01  Stahlbeton C25/30             45,500    m3   185,00    8.417,50"
+      },
+      "alternative": false,
+      "remark": null
+    },
+    {
+      "position_number": "01.01.07.03.02",
+      "unit_price": "12.50",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "568.75",
+      "lead_time_days": null,
+      "confidence": 0.72,
+      "citation": {
+        "source_document_id": "src_pdf_reply_0001",
+        "page": 1,
+        "clause": "L11",
+        "snippet": "01.01.07.03.02  Betonpumpenzuschlag           45,500    m3   12,50     568,75"
+      },
+      "alternative": false,
+      "remark": null
+    },
+    {
+      "position_number": "02.01.13.01.01",
+      "unit_price": "3500.00",
+      "quantity": "1.000",
+      "unit": "PA",
+      "total_price": "3500.00",
+      "lead_time_days": null,
+      "confidence": 0.95,
+      "citation": {
+        "source_document_id": "src_pdf_reply_0001",
+        "page": 2,
+        "clause": "L2",
+        "snippet": "02.01.13.01.01  Pauschal fuer Gehwegpflaster   1,000     PA   3.500,00  3.500,00"
+      },
+      "alternative": false,
+      "remark": null
+    },
+    {
+      "position_number": "Z02.01.13.01.02",
+      "unit_price": "42.00",
+      "quantity": "120.000",
+      "unit": "m2",
+      "total_price": "5040.00",
+      "lead_time_days": null,
+      "confidence": 0.94,
+      "citation": {
+        "source_document_id": "src_pdf_reply_0001",
+        "page": 2,
+        "clause": "L3",
+        "snippet": "02.01.13.01.02  Spezialpflaster Naturstein     120,000   m2   42,00     5.040,00"
+      },
+      "alternative": false,
+      "remark": null
+    }
+  ],
+  "nachlass_percent": null,
+  "stated_total": "19600.00",
+  "source_document_id": "src_pdf_reply_0001",
+  "source_format": "pdf",
+  "extraction_id": "ext_fixture_pdf_0001",
+  "conditions": [
+    "Angebot gueltig bis 30.09.2027",
+    "Zahlung: 30 Tage netto"
+  ]
+}

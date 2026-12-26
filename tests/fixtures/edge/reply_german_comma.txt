@@ -1,0 +1,22 @@
+# DOCLING_EXPORT v1
+source_document_id: src_edge_german_0001
+source_format: pdf
+---- page 1 ----
+Sehr geehrte Damen und Herren,
+
+vielen Dank für Ihre Anfrage vom 22.07.2026 (Referenz
+TknG0ermanC0mmaD3c1malA2b3c4d5e6f).
+
+Wir erlauben uns, Ihnen unser Angebot wie folgt zu übermitteln:
+
+Pos.            Bezeichnung                  Menge      EH   EP        Gesamt
+01.01.03.01.01  Aushub maschinell           250,000    m3    8,90      2.225,00
+01.01.07.03.01  Stahlbeton C25/30            45,500    m3  192,00      8.736,00
+01.01.07.03.02  Betonpumpenzuschlag          45,500    m3   12,50        568,75
+
+Gesamtsumme netto: EUR 11.529,75
+
+Die Preise verstehen sich exklusive USt. Bindefrist: 14.11.2026.
+
+Mit freundlichen Grüßen
+Belgor Baugesellschaft m.b.H.

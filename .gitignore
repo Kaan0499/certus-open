@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+
+# Node
+node_modules/
+*.tsbuildinfo
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Never commit real tenders, supplier replies or contact lists
+/data/
+uploads/
+*.xlsx
+*.csv
+!domains/construction/vault/data/*.csv
+!tests/fixtures/**/*.csv
+datasets/private/
+scripts/demo_data/
+
+# Local runtime
+.native/
+backups/
+.DS_Store
+*.log
+
+# Runtime audit ledger
+tasks/*
+!tasks/.gitkeep

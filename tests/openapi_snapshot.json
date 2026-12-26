@@ -1,0 +1,339 @@
+{
+ "/api/v1/analytics/compliance-outcomes": [
+  "get"
+ ],
+ "/api/v1/analytics/pricing-history": [
+  "get"
+ ],
+ "/api/v1/analytics/supplier-performance": [
+  "get"
+ ],
+ "/api/v1/api-keys": [
+  "get",
+  "post"
+ ],
+ "/api/v1/api-keys/{key_id}": [
+  "delete"
+ ],
+ "/api/v1/api-keys/{key_id}/rotate": [
+  "post"
+ ],
+ "/api/v1/audit/export": [
+  "get"
+ ],
+ "/api/v1/auth/login": [
+  "post"
+ ],
+ "/api/v1/auth/logout": [
+  "post"
+ ],
+ "/api/v1/auth/me": [
+  "get"
+ ],
+ "/api/v1/auth/register": [
+  "post"
+ ],
+ "/api/v1/billing/checkout": [
+  "post"
+ ],
+ "/api/v1/billing/plans": [
+  "get"
+ ],
+ "/api/v1/billing/portal-link": [
+  "post"
+ ],
+ "/api/v1/billing/subscription": [
+  "get"
+ ],
+ "/api/v1/billing/usage/history": [
+  "get"
+ ],
+ "/api/v1/billing/usage/report": [
+  "post"
+ ],
+ "/api/v1/billing/webhook": [
+  "post"
+ ],
+ "/api/v1/branding": [
+  "get",
+  "put"
+ ],
+ "/api/v1/email/outbox": [
+  "get"
+ ],
+ "/api/v1/features": [
+  "get"
+ ],
+ "/api/v1/integrations": [
+  "get"
+ ],
+ "/api/v1/integrations/callback/{provider}": [
+  "get"
+ ],
+ "/api/v1/integrations/{provider}/connect": [
+  "get"
+ ],
+ "/api/v1/integrations/{provider}/disconnect": [
+  "post"
+ ],
+ "/api/v1/integrations/{provider}/sync": [
+  "post"
+ ],
+ "/api/v1/intelligence/awards": [
+  "get"
+ ],
+ "/api/v1/intelligence/competitors": [
+  "get"
+ ],
+ "/api/v1/intelligence/contractors": [
+  "get"
+ ],
+ "/api/v1/intelligence/contractors/{entity_id}": [
+  "get"
+ ],
+ "/api/v1/intelligence/market/overview": [
+  "get"
+ ],
+ "/api/v1/intelligence/market/regional": [
+  "get"
+ ],
+ "/api/v1/intelligence/market/trends": [
+  "get"
+ ],
+ "/api/v1/jobs/{job_id}": [
+  "get"
+ ],
+ "/api/v1/ledger": [
+  "get"
+ ],
+ "/api/v1/org/market": [
+  "get",
+  "patch"
+ ],
+ "/api/v1/org/pricing-preferences": [
+  "get",
+  "patch"
+ ],
+ "/api/v1/org/skills-consent": [
+  "get",
+  "put"
+ ],
+ "/api/v1/org/skills-consent/revoke": [
+  "post"
+ ],
+ "/api/v1/orgs": [
+  "post"
+ ],
+ "/api/v1/orgs/{org_id}": [
+  "delete"
+ ],
+ "/api/v1/orgs/{org_id}/audit-log": [
+  "get"
+ ],
+ "/api/v1/orgs/{org_id}/datasets": [
+  "get"
+ ],
+ "/api/v1/orgs/{org_id}/datasets/upload": [
+  "post"
+ ],
+ "/api/v1/orgs/{org_id}/datasets/{artifact_id}/consent": [
+  "post"
+ ],
+ "/api/v1/orgs/{org_id}/datasets/{artifact_id}/label": [
+  "post"
+ ],
+ "/api/v1/orgs/{org_id}/datasets/{artifact_id}/split": [
+  "post"
+ ],
+ "/api/v1/orgs/{org_id}/datasets/{artifact_id}/versions": [
+  "get"
+ ],
+ "/api/v1/orgs/{org_id}/pipelines": [
+  "get"
+ ],
+ "/api/v1/orgs/{org_id}/pipelines/{pipeline_id}": [
+  "get"
+ ],
+ "/api/v1/orgs/{org_id}/tenders": [
+  "post"
+ ],
+ "/api/v1/outbound/dispatch": [
+  "post"
+ ],
+ "/api/v1/outreach": [
+  "get"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/approve": [
+  "post"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/export": [
+  "post"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/priced-lv": [
+  "get"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/report": [
+  "get"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/requests": [
+  "get"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/run": [
+  "post"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/status": [
+  "get"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/vault-fills": [
+  "post"
+ ],
+ "/api/v1/pipelines/{pipeline_id}/violations/{violation_id}/acknowledge": [
+  "post"
+ ],
+ "/api/v1/pricing/atlas/lookup": [
+  "get"
+ ],
+ "/api/v1/pricing/calibration": [
+  "get"
+ ],
+ "/api/v1/pricing/classes": [
+  "get"
+ ],
+ "/api/v1/pricing/confirm": [
+  "post"
+ ],
+ "/api/v1/pricing/correct": [
+  "post"
+ ],
+ "/api/v1/pricing/grounded-answer": [
+  "post"
+ ],
+ "/api/v1/pricing/rfq": [
+  "post"
+ ],
+ "/api/v1/pricing/rfq/drafts": [
+  "get"
+ ],
+ "/api/v1/pricing/skills-cards": [
+  "get"
+ ],
+ "/api/v1/pricing/stlb/suggest": [
+  "get"
+ ],
+ "/api/v1/pricing/suggest": [
+  "post"
+ ],
+ "/api/v1/pricing/validate-bottom-up": [
+  "post"
+ ],
+ "/api/v1/requests/{request_id}/remind": [
+  "post"
+ ],
+ "/api/v1/suppliers": [
+  "get",
+  "post"
+ ],
+ "/api/v1/suppliers/{supplier_id}": [
+  "delete",
+  "put"
+ ],
+ "/api/v1/team/invites": [
+  "get",
+  "post"
+ ],
+ "/api/v1/team/invites/accept": [
+  "post"
+ ],
+ "/api/v1/team/invites/{invite_id}": [
+  "delete"
+ ],
+ "/api/v1/team/members": [
+  "get"
+ ],
+ "/api/v1/team/members/{user_id}": [
+  "patch"
+ ],
+ "/api/v1/tenant/data:deletion": [
+  "post"
+ ],
+ "/api/v1/tenders": [
+  "get"
+ ],
+ "/api/v1/tenders/alerts": [
+  "get"
+ ],
+ "/api/v1/tenders/import": [
+  "post"
+ ],
+ "/api/v1/tenders/mine": [
+  "get"
+ ],
+ "/api/v1/tenders/searches": [
+  "get",
+  "post"
+ ],
+ "/api/v1/tenders/searches/{search_id}": [
+  "delete"
+ ],
+ "/api/v1/tenders/upload": [
+  "post"
+ ],
+ "/api/v1/tenders/{tender_id}": [
+  "get"
+ ],
+ "/api/v1/tenders/{tender_id}/export": [
+  "post"
+ ],
+ "/api/v1/tenders/{tender_id}/export/gaeb": [
+  "post"
+ ],
+ "/api/v1/tenders/{tender_id}/positions/{position_number}/comments": [
+  "get",
+  "post"
+ ],
+ "/api/v1/tenders/{tender_id}/positions/{position_number}/override": [
+  "delete",
+  "post"
+ ],
+ "/api/v1/tenders/{tender_id}/preisspiegel": [
+  "get"
+ ],
+ "/api/v1/tenders/{tender_id}/replies": [
+  "post"
+ ],
+ "/api/v1/tenders/{tender_id}/review": [
+  "get"
+ ],
+ "/api/v1/usage": [
+  "get"
+ ],
+ "/api/v1/vault": [
+  "get"
+ ],
+ "/api/v1/vault/ingest": [
+  "post"
+ ],
+ "/api/v1/vault/seed-from-atlas": [
+  "post"
+ ],
+ "/api/v1/webhooks": [
+  "get",
+  "post"
+ ],
+ "/api/v1/webhooks/{webhook_id}": [
+  "delete",
+  "put"
+ ],
+ "/api/v1/webhooks/{webhook_id}/test": [
+  "post"
+ ],
+ "/health": [
+  "get"
+ ],
+ "/metrics": [
+  "get"
+ ],
+ "/ready": [
+  "get"
+ ]
+}

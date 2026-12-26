@@ -1,0 +1,23 @@
+{
+  "fixture": "reply_near_duplicate.txt",
+  "purpose": "Near-duplicate of reply_mixed_grounding (same positions, different prices, different token). Tests that the system handles two similar-but-distinct replies as separate quotes.",
+  "source_document_id": "src_extra_nearDup_0001",
+  "source_format": "pdf",
+  "token": "Hv5Pn9Lm2Kt4Rw7Bj1Qf3Yd8Gs6Vc0Ea",
+  "request_id": "req_extra_nearDup_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "parsed",
+  "expected_grounded_lines": [
+    {"position_number": "01.01.03.01.01", "unit_price": "8.75", "quantity": "250.000", "unit": "m3", "total_price": "2187.50"},
+    {"position_number": "01.01.03.01.02", "unit_price": "15.80", "quantity": "10.000", "unit": "m2", "total_price": "158.00"},
+    {"position_number": "01.01.07.03.01", "unit_price": "188.00", "quantity": "45.500", "unit": "m3", "total_price": "8554.00"},
+    {"position_number": "01.01.07.03.02", "unit_price": "12.50", "quantity": "45.500", "unit": "m3", "total_price": "568.75"},
+    {"position_number": "02.01.13.01.01", "unit_price": "3500.00", "quantity": "1.000", "unit": "PA", "total_price": "3500.00"}
+  ],
+  "expected_ungrounded": [],
+  "expected_stated_total": "14968.25",
+  "expected_conditions": ["Gueltig bis: 15.08.2026"],
+  "note": "This is a NEAR-DUPLICATE of the reply_mixed_grounding fixture: same 5 positions but ALL priced (no '--' this time), different unit prices, different token, different date. The system must process it as an independent quote keyed by token, not confuse it with the earlier quote. Each SupplierQuote is identified by its unique token. Near-duplicates test that token-based identity works correctly and that position prices are not cross-contaminated between quotes."
+}

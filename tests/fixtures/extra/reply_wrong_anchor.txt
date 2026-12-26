@@ -1,0 +1,17 @@
+# DOCLING_EXPORT v1
+source_document_id: src_extra_wronganchor_0001
+source_format: pdf
+---- page 1 ----
+BELGOR BAUGESELLSCHAFT M.B.H.
+Angebot Nr. 2026-0350  |  Datum: 01.08.2026
+Referenz: Wf2Px7Lm4Kt9Rh5Bj8Nq3Yd6Gs1Vc0Ea
+Angebot wie angefragt:
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+01.01.03.01.01  Aushub Maschinell             250,000   m3   8,50      2.125,00
+01.01.07.03.01  Stahlbeton C25/30             45,500    m3   185,00    8.417,50
+---- page 2 ----
+(Wiederholung mit Korrekturen - alte Version oben, korrigierte Preise unten)
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+01.01.03.01.01  Aushub Maschinell             250,000   m3   9,20      2.300,00
+01.01.07.03.01  Stahlbeton C25/30             45,500    m3   190,00    8.645,00
+Summe netto                                              10.945,00

@@ -1,0 +1,15 @@
+# Normalise everything to LF in the repository.
+* text=auto eol=lf
+
+# The audit ledger is append-only JSONL. It must never be CRLF-converted:
+# line endings are part of the record boundary.
+tasks/ledger.jsonl -text eol=lf
+
+# ONLV fixtures are XML but must round-trip byte-faithfully.
+*.onlv -text
+*.ONLV -text
+
+# Binary fixtures
+*.pdf binary
+*.xlsx binary
+*.xls binary

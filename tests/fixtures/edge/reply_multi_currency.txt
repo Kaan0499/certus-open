@@ -1,0 +1,19 @@
+# DOCLING_EXPORT v1
+source_document_id: src_edge_multicur_0001
+source_format: email
+---- page 1 ----
+Betreff: Angebot - Referenz TknMult1CurrencyU5dC0nfus1ngPr1c3s0Z1
+
+Sehr geehrte Damen und Herren,
+
+beiliegend unser Angebot. Bitte beachten Sie: alle Positionspreise sind in
+Schweizer Franken (CHF) angegeben, wie mit unserem Einkauf vereinbart.
+
+Pos.            Bezeichnung              Menge      EH   EP          Gesamt
+01.01.03.01.01  Aushub maschinell       250,000    m3    8,90 CHF    2.225,00 CHF
+01.01.07.03.01  Stahlbeton C25/30        45,500    m3  192,00 CHF    8.736,00 CHF
+
+Gesamtsumme: CHF 10.961,00
+
+Mit freundlichen Grüßen
+Belgor Baugesellschaft m.b.H.

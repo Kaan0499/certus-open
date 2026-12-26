@@ -1,0 +1,501 @@
+{
+  "seed": 20260801,
+  "description": "Deterministic synthetic .ONLV corpus for the T01 parser (domains/construction/parser_onlv). Well-formed files parse cleanly; malformed files raise ONLVError or a contract-level pydantic.ValidationError.",
+  "generator": "datasets/onlv_samples/synthetic/generate_onlv.py",
+  "master_file": "0001_master_hb_deep.onlv",
+  "master_note": "0001_master_hb_deep.onlv is the LV quoted by the replies in datasets/supplier_replies/synthetic/.",
+  "error_model": "Parser-level failures raise ONLVFieldError/ONLVSchemaError/ONLVMalformedError (all subclasses of ONLVError). Contract-level invariants (quantity scale, unit length, duplicate numbers, Z requires langtext, Pauschal 1 PA) raise pydantic.ValidationError from the frozen contracts.",
+  "files": [
+    {
+      "file": "0001_master_hb_deep.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Eventualposition",
+        "Grundposition",
+        "Pauschalposition",
+        "Z-Position",
+        "Zuschlagsposition"
+      ],
+      "position_count": 6,
+      "depth": "deep-5-level",
+      "features": [
+        "master",
+        "deep-5-level",
+        "lb-hb",
+        "all-position-types",
+        "z-position",
+        "austrian-comma",
+        "zuschlag-with-basis"
+      ],
+      "expected_parse": "ok",
+      "notes": "MASTER LV quoted by the synthetic supplier replies. Position numbers mirror tests/fixtures/onlv/multi_level.onlv: 01.01.01.01.01, 01.01.01.01.02, 01.01.02.03.01, 01.01.02.03.02, 02.01.01.01.01, Z02.01.01.01.02. Zuschlagsposition surcharges 01.01.02.03.01 at 12,50%."
+    },
+    {
+      "file": "0002_lb_ht_haustechnik.onlv",
+      "library": "lb-ht",
+      "position_types": [
+        "Eventualposition",
+        "Grundposition",
+        "Pauschalposition",
+        "Z-Position",
+        "Zuschlagsposition"
+      ],
+      "position_count": 49,
+      "depth": "deep-5-level",
+      "features": [
+        "lb-ht",
+        "haustechnik",
+        "deep-5-level",
+        "all-position-types"
+      ],
+      "expected_parse": "ok",
+      "notes": "LB-HT (Haustechnik): Heizung/Sanitaer/Lueftung/Elektro positions. Seeded 4-position ULG covers all four Positionsarten; remaining positions mix Grund/Eventual/Z."
+    },
+    {
+      "file": "0003_lb_vi_verkehr.onlv",
+      "library": "lb-vi",
+      "position_types": [
+        "Eventualposition",
+        "Grundposition",
+        "Pauschalposition",
+        "Z-Position",
+        "Zuschlagsposition"
+      ],
+      "position_count": 49,
+      "depth": "deep-5-level",
+      "features": [
+        "lb-vi",
+        "verkehr-infrastruktur",
+        "deep-5-level",
+        "all-position-types"
+      ],
+      "expected_parse": "ok",
+      "notes": "LB-VI (Verkehr/Infrastruktur): road/asphalt/earthwork/drainage positions."
+    },
+    {
+      "file": "0004_deep_5level.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Eventualposition",
+        "Grundposition",
+        "Pauschalposition",
+        "Z-Position",
+        "Zuschlagsposition"
+      ],
+      "position_count": 50,
+      "depth": "deep-5-level",
+      "features": [
+        "deep-5-level",
+        "multi-branch",
+        "lb-hb",
+        "positionsindex"
+      ],
+      "expected_parse": "ok",
+      "notes": "Full 5-level tree, 3x2x2x2 branches. The first position carries a single-letter Positionsindex Idx='A', so its position_number ends in 'A'."
+    },
+    {
+      "file": "0005_shallow_1level.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 2,
+      "depth": "shallow",
+      "features": [
+        "shallow",
+        "minimal-chain",
+        "partial-hierarchy"
+      ],
+      "expected_parse": "ok",
+      "notes": "One full HG->OG->LG->ULG chain with 2 positions; a second HG stops at Obergruppe level and a third HG is bare. Parser tolerates partial-depth groups as long as at least one branch carries positions."
+    },
+    {
+      "file": "0006_flat_wide.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 12,
+      "depth": "flat",
+      "features": [
+        "flat",
+        "wide",
+        "dot-decimals",
+        "positionsindex"
+      ],
+      "expected_parse": "ok",
+      "notes": "Flat: single HG/OG/LG, two ULGs, 12 positions. Uses Anglo dot-decimal quantities (1234.567) to prove the parser handles both comma and dot notation. Position 07 in ULG 2 has Idx='A'."
+    },
+    {
+      "file": "0007_large_250.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Eventualposition",
+        "Grundposition",
+        "Pauschalposition",
+        "Z-Position",
+        "Zuschlagsposition"
+      ],
+      "position_count": 238,
+      "depth": "deep-5-level",
+      "features": [
+        "large",
+        "volume",
+        "lb-hb"
+      ],
+      "expected_parse": "ok",
+      "notes": "Large file: 5x2x2x2 = 40 ULGs; first ULG seeded with 4 positions, remaining ULGs get 6 -> 238 positions total."
+    },
+    {
+      "file": "0008_large_480_mixed.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Eventualposition",
+        "Grundposition",
+        "Pauschalposition",
+        "Z-Position",
+        "Zuschlagsposition"
+      ],
+      "position_count": 430,
+      "depth": "deep-5-level",
+      "features": [
+        "large",
+        "volume",
+        "mixed-libraries"
+      ],
+      "expected_parse": "ok",
+      "notes": "Large mixed-libraries file (pools from LB-HB): 6x3x2x2 = 72 ULGs x 6 positions = 430 positions."
+    },
+    {
+      "file": "0009_comma_decimal.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 8,
+      "depth": "flat",
+      "features": [
+        "austrian-comma",
+        "thousands-dot",
+        "edge"
+      ],
+      "expected_parse": "ok",
+      "notes": "Quantities use Austrian comma-with-dot-thousands: 12,500 (=12.5), 1.234,567, 3.000,125. The parser's _parse_decimal must produce the right Decimal for each."
+    },
+    {
+      "file": "0010_kurztext_60.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 1,
+      "depth": "flat",
+      "features": [
+        "kurztext-60",
+        "edge"
+      ],
+      "expected_parse": "ok",
+      "notes": "Kurztext is EXACTLY 60 chars (10x6) - the OENORM hard limit. Must parse cleanly (accepted, not truncated)."
+    },
+    {
+      "file": "0011_kurztext_59.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 1,
+      "depth": "flat",
+      "features": [
+        "kurztext-59",
+        "edge"
+      ],
+      "expected_parse": "ok",
+      "notes": "Kurztext is exactly 59 chars - one below the limit."
+    },
+    {
+      "file": "0012_kurztext_umlauts.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 5,
+      "depth": "flat",
+      "features": [
+        "umlauts",
+        "edge",
+        "utf8"
+      ],
+      "expected_parse": "ok",
+      "notes": "Kurztexte contain the full umlaut set ä ö ü ß plus scharfes s. File is UTF-8; parser must round-trip them."
+    },
+    {
+      "file": "0013_kurztext_whitespace.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 3,
+      "depth": "flat",
+      "features": [
+        "kurztext-whitespace",
+        "edge"
+      ],
+      "expected_parse": "ok",
+      "notes": "Kurztexte carry leading/trailing whitespace; the parser strips via _child_text (and str_strip_whitespace). Stored value is the stripped text."
+    },
+    {
+      "file": "0014_kurztext_single_word.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 5,
+      "depth": "flat",
+      "features": [
+        "kurztext-single-word",
+        "edge"
+      ],
+      "expected_parse": "ok",
+      "notes": "Single-word Kurztexte - the degenerate minimum."
+    },
+    {
+      "file": "0015_units_multi.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 7,
+      "depth": "flat",
+      "features": [
+        "units",
+        "multi-unit",
+        "unit-tokens"
+      ],
+      "expected_parse": "ok",
+      "notes": "One position per unit token: PA, Psch, Stk, m2, m3, lfm, kg (all <= 4 chars). 'pauschal' (8 chars) is deliberately NOT here - see 0115_unit_too_long.onlv."
+    },
+    {
+      "file": "0017_zpos_variants.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Z-Position",
+        "Grundposition"
+      ],
+      "position_count": 4,
+      "depth": "flat",
+      "features": [
+        "zpos-variants",
+        "edge"
+      ],
+      "expected_parse": "ok",
+      "notes": "All four accepted ZPos attribute values: '1', 'true', 'True', 'TRUE'. Each position has a Langtext, so all four parse as Z-Positionen (position_number gains a leading Z)."
+    },
+    {
+      "file": "0018_zpos_nonstandard.onlv",
+      "library": "lb-hb",
+      "position_types": [
+        "Grundposition"
+      ],
+      "position_count": 1,
+      "depth": "flat",
+      "features": [
+        "zpos-nonstandard",
+        "edge"
+      ],
+      "expected_parse": "ok",
+      "notes": "ZPos='ja' is NOT in the accepted set (1/true/True/TRUE), so the parser treats the position as a normal Grundposition (no Z prefix). Parses cleanly; documents that unknown ZPos values are ignored, not fatal."
+    },
+    {
+      "file": "0101_truncated_xml.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "File cut mid-document; no closing tags. Parser: ET.ParseError -> ONLVMalformedError."
+    },
+    {
+      "file": "0102_wrong_root.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Root element is <Tender>, not <ONLV>. Parser: ONLVSchemaError."
+    },
+    {
+      "file": "0103_unknown_positionsart.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Positionsart 'Regieposition' is not in the enum. Parser: ONLVFieldError."
+    },
+    {
+      "file": "0104_quantity_4decimals.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Quantity 10,1234 has 4 decimals; contract Quantity rejects >3. Contract-level pydantic.ValidationError."
+    },
+    {
+      "file": "0105_kurztext_over60.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Kurztext is 61 chars (> OENORM limit 60). Parser: ONLVFieldError."
+    },
+    {
+      "file": "0106_blank_kurztext.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Blank mandatory <Kurztext>. Parser: ONLVFieldError."
+    },
+    {
+      "file": "0107_z_no_langtext.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Z-Position without <Langtext>. Contract-level pydantic.ValidationError (a Z-Position requires a langtext)."
+    },
+    {
+      "file": "0108_zuschlag_no_basis.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Zuschlagsposition without <Basis>. Parser: ONLVFieldError."
+    },
+    {
+      "file": "0109_duplicate_position_nr.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Two positions share Nr=01 in the same ULG -> duplicate position_number. Contract-level pydantic.ValidationError."
+    },
+    {
+      "file": "0110_decimal_garbage.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Menge '12,34,5' is not a parseable number. Parser: ONLVFieldError."
+    },
+    {
+      "file": "0111_invalid_utf8.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Raw bytes are not valid UTF-8 (leading 0xff 0xfe). Parser: ONLVMalformedError (UnicodeDecodeError caught)."
+    },
+    {
+      "file": "0112_empty_file.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Zero-byte file. Parser: ET.ParseError on empty input -> ONLVMalformedError."
+    },
+    {
+      "file": "0113_hg_no_positions.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Only a Hauptgruppe, no positions anywhere. Parser: ONLVSchemaError (no <Position> elements found)."
+    },
+    {
+      "file": "0114_kurztext_newline.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Kurztext contains a newline. Parser: ONLVFieldError (single line only)."
+    },
+    {
+      "file": "0115_unit_too_long.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Unit 'pauschal' is 8 chars (> UnitOfMeasure max 4). Contract-level pydantic.ValidationError. (Negative test for the unit-token battery.)"
+    },
+    {
+      "file": "0116_blank_title.onlv",
+      "library": "malformed",
+      "position_types": [],
+      "position_count": null,
+      "depth": "malformed",
+      "features": [
+        "malformed"
+      ],
+      "expected_parse": "malformed",
+      "notes": "Blank mandatory <Kopf>/<Bezeichnung>. Parser: ONLVFieldError (title)."
+    }
+  ]
+}

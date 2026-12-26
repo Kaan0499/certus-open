@@ -1,0 +1,24 @@
+{
+  "fixture": "reply_mixed_grounding.txt",
+  "purpose": "Some lines have prices+citations, some have no price (marked '--'). Tests the explicit grounded/ungrounded split within a single quote.",
+  "source_document_id": "src_extra_mixed_0001",
+  "source_format": "pdf",
+  "token": "Qm7Rx4tK2nP8wJv5Ld9Xf3Yh6Bz1Ce0Sg",
+  "request_id": "req_extra_mixed_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "parsed",
+  "expected_grounded_lines": [
+    {"position_number": "01.01.03.01.01", "unit_price": "8.50", "quantity": "250.000", "unit": "m3", "total_price": "2125.00"},
+    {"position_number": "01.01.07.03.01", "unit_price": "185.00", "quantity": "45.500", "unit": "m3", "total_price": "8417.50"},
+    {"position_number": "02.01.13.01.01", "unit_price": "3500.00", "quantity": "1.000", "unit": "PA", "total_price": "3500.00"}
+  ],
+  "expected_ungrounded": [
+    {"position_number": "01.01.03.01.02", "why": "no unit price (marked '--') - cannot form a QuoteLine without unit_price"},
+    {"position_number": "01.01.07.03.02", "why": "no unit price (marked '--') - cannot form a QuoteLine without unit_price"}
+  ],
+  "expected_stated_total": "14042.50",
+  "expected_stated_total_note": "supplier only totals the priced lines (14042.50), so it matches sum of grounded lines exactly",
+  "note": "3 lines are GROUNDED (citation present, unit_price present), 2 lines are UNGROUNDED (no price offered, marked '--'). grounded_lines must contain exactly the 3 priced lines; the 2 unpaid lines must be emitted as ExtractedFields with no citation. The stated_total only covers the priced subset, so it matches and no mismatch fires."
+}

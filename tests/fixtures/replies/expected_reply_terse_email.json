@@ -1,0 +1,19 @@
+{
+  "quote_id": "qte_fixture_email_0001",
+  "request_id": "req_rohbau_belgor_0003",
+  "token": "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "status": "declined",
+  "received_at": "2026-07-30T08:45:00Z",
+  "valid_until": null,
+  "currency": "EUR",
+  "lines": [],
+  "nachlass_percent": null,
+  "stated_total": null,
+  "source_document_id": "src_email_reply_0001",
+  "source_format": "email",
+  "extraction_id": "ext_fixture_email_0001",
+  "conditions": []
+}

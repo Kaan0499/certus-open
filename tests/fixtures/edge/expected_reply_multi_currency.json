@@ -1,0 +1,35 @@
+{
+  "fixture": "reply_multi_currency.txt",
+  "purpose": "Prices stated in CHF while the originating request and LV are EUR.",
+  "source_document_id": "src_edge_multicur_0001",
+  "source_format": "email",
+  "token": "TknMult1CurrencyU5dC0nfus1ngPr1c3s0Z1",
+  "request_id": "req_edge_multicur_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "parsed",
+  "expected_currency": "CHF",
+  "expected_currency_mismatch": true,
+  "expected_grounded_lines": [
+    {
+      "position_number": "01.01.03.01.01",
+      "unit_price": "8.90",
+      "quantity": "250.000",
+      "unit": "m3",
+      "total_price": "2225.00",
+      "currency": "CHF"
+    },
+    {
+      "position_number": "01.01.07.03.01",
+      "unit_price": "192.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "8736.00",
+      "currency": "CHF"
+    }
+  ],
+  "expected_ungrounded": [],
+  "expected_conditions": ["Alle Positionspreise in CHF - Waehrung weicht vom EUR-Angebot ab"],
+  "note": "The token resolves, so the quote may be PARSED and the lines may carry citations (they are GROUNDED in the extraction sense). But the quote currency (CHF) mismatches the request/LV currency (EUR): the mismatch must be surfaced (conditions/errors) and the quote must NOT flow into an EUR Preisspiegel. NEVER silently convert or assume EUR."
+}

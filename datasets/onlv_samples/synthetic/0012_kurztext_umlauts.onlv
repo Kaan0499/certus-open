@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONLV version="A2063" sprachcode="de">
+  <Kopf>
+    <Bezeichnung>Kurztext umlauts</Bezeichnung>
+    <Auftraggeber>Stadt Linz - Magistrat</Auftraggeber>
+    <Waehrung>EUR</Waehrung>
+  </Kopf>
+  <Hauptgruppen>
+    <Hauptgruppe Nr="01" Bezeichnung="Hochbau">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Ausbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Kurztexte">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="umlauts">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Stahlbeton übergangsfrei mit Öl-Schalung</Kurztext>
+                      <Menge>10,000</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Dämmung aus österreichischem Zellulosefaserstoff</Kurztext>
+                      <Menge>10,000</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Straßenabfluss mit Fußverdränger aus Gusseisen</Kurztext>
+                      <Menge>10,000</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Fugenmittel auf Zementbasis für Natursteinbeläge</Kurztext>
+                      <Menge>10,000</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Gewölbte Decke in Klinker mit Trägerrost</Kurztext>
+                      <Menge>10,000</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+  </Hauptgruppen>
+</ONLV>

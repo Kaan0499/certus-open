@@ -1,0 +1,228 @@
+{
+  "source": "EXAMPLE",
+  "source_label": "Frei erfundene Beispieldaten",
+  "license": "MIT, invented example data",
+  "region": "DE",
+  "price_date": "2019-01-01",
+  "default_zuschlag_percent": 15,
+  "rules": [
+    {
+      "rule_type": "LOHN_RATE",
+      "component": "Bauhelfer",
+      "rate": 40,
+      "unit": "h"
+    },
+    {
+      "rule_type": "LOHN_RATE",
+      "component": "Maschinist",
+      "rate": 48,
+      "unit": "h"
+    },
+    {
+      "rule_type": "EQUIP_RATE",
+      "component": "Transporter",
+      "rate": 25,
+      "unit": "h"
+    },
+    {
+      "rule_type": "EQUIP_RATE",
+      "component": "Minibagger",
+      "rate": 35,
+      "unit": "h"
+    },
+    {
+      "rule_type": "MATERIAL_RATE",
+      "component": "Kabelbrückenelement",
+      "rate": 6,
+      "unit": "m"
+    },
+    {
+      "rule_type": "MATERIAL_RATE",
+      "component": "Schildtafel",
+      "rate": 80,
+      "unit": "St"
+    },
+    {
+      "rule_type": "MATERIAL_RATE",
+      "component": "Schraubenset",
+      "rate": 5,
+      "unit": "St"
+    },
+    {
+      "rule_type": "MATERIAL_RATE",
+      "component": "Schotter",
+      "rate": 30,
+      "unit": "m3"
+    },
+    {
+      "rule_type": "MATERIAL_RATE",
+      "component": "Geovlies",
+      "rate": 2,
+      "unit": "m2"
+    },
+    {
+      "rule_type": "ZUSCHLAG",
+      "component": "Betriebszuschlag",
+      "percentage": 15,
+      "base": "LOHN_UND_SONSTIGES"
+    }
+  ],
+  "builds": [
+    {
+      "position_code": "EX-K-01",
+      "description": "Kabelbrücke auslegen, befest.",
+      "unit": "m",
+      "lines": [
+        {
+          "component": "Bauhelfer",
+          "qty": 0.1,
+          "rate": 40,
+          "cost_type": "Lohn"
+        },
+        {
+          "component": "Transporter",
+          "qty": 0.1,
+          "rate": 25,
+          "cost_type": "Sonstiges"
+        },
+        {
+          "component": "Kabelbrückenelement",
+          "qty": 1,
+          "rate": 6,
+          "cost_type": "Sonstiges"
+        }
+      ],
+      "herstellkosten_lohn": 4.0,
+      "herstellkosten_sonstiges": 8.5,
+      "einheitspreis": 14.38
+    },
+    {
+      "position_code": "EX-K-02",
+      "description": "Bauschild aufstellen, ausrichten",
+      "unit": "St",
+      "lines": [
+        {
+          "component": "Bauhelfer",
+          "qty": 3,
+          "rate": 40,
+          "cost_type": "Lohn"
+        },
+        {
+          "component": "Transporter",
+          "qty": 1,
+          "rate": 25,
+          "cost_type": "Sonstiges"
+        },
+        {
+          "component": "Schildtafel",
+          "qty": 1,
+          "rate": 80,
+          "cost_type": "Sonstiges"
+        },
+        {
+          "component": "Schraubenset",
+          "qty": 2,
+          "rate": 5,
+          "cost_type": "Sonstiges"
+        }
+      ],
+      "herstellkosten_lohn": 120.0,
+      "herstellkosten_sonstiges": 115.0,
+      "einheitspreis": 270.25
+    },
+    {
+      "position_code": "EX-K-03",
+      "description": "Zufahrt schottern, verdichten",
+      "unit": "m2",
+      "lines": [
+        {
+          "component": "Maschinist",
+          "qty": 0.05,
+          "rate": 48,
+          "cost_type": "Lohn"
+        },
+        {
+          "component": "Minibagger",
+          "qty": 0.05,
+          "rate": 35,
+          "cost_type": "Sonstiges"
+        },
+        {
+          "component": "Schotter",
+          "qty": 0.2,
+          "rate": 30,
+          "cost_type": "Sonstiges"
+        },
+        {
+          "component": "Geovlies",
+          "qty": 1,
+          "rate": 2,
+          "cost_type": "Sonstiges"
+        }
+      ],
+      "herstellkosten_lohn": 2.4,
+      "herstellkosten_sonstiges": 9.75,
+      "einheitspreis": 13.97
+    },
+    {
+      "position_code": "EX-K-04",
+      "description": "Lagerplatz einebnen, räumen",
+      "unit": "m2",
+      "lines": [
+        {
+          "component": "Maschinist",
+          "qty": 0.03,
+          "rate": 48,
+          "cost_type": "Lohn",
+          "group": "Herrichten"
+        },
+        {
+          "component": "Minibagger",
+          "qty": 0.03,
+          "rate": 35,
+          "cost_type": "Sonstiges",
+          "group": "Herrichten"
+        },
+        {
+          "component": "Bauhelfer",
+          "qty": 0.05,
+          "rate": 40,
+          "cost_type": "Lohn",
+          "group": "Räumen"
+        },
+        {
+          "component": "Transporter",
+          "qty": 0.02,
+          "rate": 25,
+          "cost_type": "Sonstiges",
+          "group": "Räumen"
+        }
+      ],
+      "herstellkosten_lohn": 3.44,
+      "herstellkosten_sonstiges": 1.55,
+      "einheitspreis": 5.74
+    },
+    {
+      "position_code": "EX-K-05",
+      "description": "Gehweg wöchentlich kehren",
+      "unit": "Wo",
+      "lines": [
+        {
+          "component": "Bauhelfer",
+          "qty": 2,
+          "rate": 40,
+          "cost_type": "Lohn"
+        },
+        {
+          "component": "Reinigungspauschale",
+          "qty": 1,
+          "rate": 9,
+          "cost_type": "Sonstiges"
+        }
+      ],
+      "herstellkosten_lohn": 80.0,
+      "herstellkosten_sonstiges": 9.0,
+      "einheitspreis": 102.35
+    }
+  ]
+}

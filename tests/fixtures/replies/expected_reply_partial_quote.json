@@ -1,0 +1,71 @@
+{
+  "quote_id": "qte_fixture_partial_0001",
+  "request_id": "req_rohbau_belgor_0004",
+  "token": "Xy8Zw3Vn6Qa1Lm4Ks7Rt2Ue5Fh9Gd3Wb",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "status": "parsed",
+  "received_at": "2026-07-30T16:20:00Z",
+  "valid_until": "2026-11-14T00:00:00Z",
+  "currency": "EUR",
+  "lines": [
+    {
+      "position_number": "01.01.03.01.01",
+      "unit_price": "8.90",
+      "quantity": "250.000",
+      "unit": "m3",
+      "total_price": "2225.00",
+      "lead_time_days": null,
+      "confidence": 0.97,
+      "citation": {
+        "source_document_id": "src_partial_reply_0001",
+        "page": 1,
+        "clause": "L6",
+        "snippet": "01.01.03.01.01  Aushub Maschinell             250,000   m3   8,90      2.225,00"
+      },
+      "alternative": false,
+      "remark": null
+    },
+    {
+      "position_number": "01.01.07.03.01",
+      "unit_price": "192.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "8736.00",
+      "lead_time_days": null,
+      "confidence": 0.96,
+      "citation": {
+        "source_document_id": "src_partial_reply_0001",
+        "page": 1,
+        "clause": "L7",
+        "snippet": "01.01.07.03.01  Stahlbeton C25/30             45,500    m3   192,00    8.736,00"
+      },
+      "alternative": false,
+      "remark": null
+    },
+    {
+      "position_number": "01.01.07.03.02",
+      "unit_price": "12.50",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "568.75",
+      "lead_time_days": null,
+      "confidence": 0.94,
+      "citation": {
+        "source_document_id": "src_partial_reply_0001",
+        "page": 1,
+        "clause": "L8",
+        "snippet": "01.01.07.03.02  Betonpumpenzuschlag           45,500    m3   12,50     568,75"
+      },
+      "alternative": false,
+      "remark": null
+    }
+  ],
+  "nachlass_percent": null,
+  "stated_total": "11719.75",
+  "source_document_id": "src_partial_reply_0001",
+  "source_format": "pdf",
+  "extraction_id": "ext_fixture_partial_0001",
+  "conditions": []
+}

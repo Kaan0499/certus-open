@@ -1,0 +1,60 @@
+# Architecture contracts — enforced by import-linter.
+# The layering is not a convention, it is enforced in CI + `make contracts`.
+# Direction: app.api -> core -> domains; db is bottom infrastructure;
+# spec/ is the frozen leaf everything may read. Run: lint-imports
+
+[importlinter]
+root_packages =
+    app
+    core
+    domains
+    db
+    spec
+
+[importlinter:app-is-top]
+name = Nothing imports app (the API surface is the top)
+type = forbidden
+source_modules =
+    core
+    domains
+    db
+    spec
+forbidden_modules =
+    app
+
+[importlinter:domains-independent-of-core]
+name = Domains never import core (core orchestrates domains, never reverse)
+type = forbidden
+source_modules =
+    domains
+forbidden_modules =
+    core
+
+[importlinter:db-is-bottom]
+name = db is bottom infrastructure: no upward imports
+type = forbidden
+source_modules =
+    db
+forbidden_modules =
+    app
+    core
+    domains
+
+[importlinter:spec-is-frozen-leaf]
+name = The frozen contract layer imports nothing internal
+type = forbidden
+source_modules =
+    spec
+forbidden_modules =
+    app
+    core
+    domains
+    db
+
+[importlinter:layers]
+name = Layered direction: app -> core -> domains
+type = layers
+layers =
+    app
+    core
+    domains

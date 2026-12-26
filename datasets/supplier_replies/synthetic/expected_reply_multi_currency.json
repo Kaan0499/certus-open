@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "token": "Qz9Yw2Xv5Bn8Mk1Lp4Hj7Gf0Ds3Rt6Ua",
+  "source_document_id": "src_multi_currency_0001",
+  "source_format": "pdf",
+  "quote": {
+    "status": "parsed",
+    "valid_until": null,
+    "currency": "EUR",
+    "nachlass_percent": null,
+    "stated_total": "14042.50",
+    "conditions": [
+      "USD-Positionen nicht in EUR konvertiert"
+    ],
+    "decline_reason": null
+  },
+  "lines": [
+    {
+      "raw_line_id": "p1-L7",
+      "source_text": "01.01.01.01.01   Aushub Maschinell                      250,000  m3        8,50     2.125,00",
+      "position_number": "01.01.01.01.01",
+      "unit_price": "8.50",
+      "quantity": "250.000",
+      "unit": "m3",
+      "line_total": "2125.00",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.97,
+      "citation": {
+        "source_document_id": "src_multi_currency_0001",
+        "page": 1,
+        "clause": "L7",
+        "snippet": "01.01.01.01.01   Aushub Maschinell                      250,000  m3        8,50     2.125,00"
+      },
+      "notes": null
+    },
+    {
+      "raw_line_id": "p1-L9",
+      "source_text": "01.01.02.03.01   Stahlbeton C25/30                       45,500  m3      185,00     8.417,50",
+      "position_number": "01.01.02.03.01",
+      "unit_price": "185.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "line_total": "8417.50",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.96,
+      "citation": {
+        "source_document_id": "src_multi_currency_0001",
+        "page": 1,
+        "clause": "L9",
+        "snippet": "01.01.02.03.01   Stahlbeton C25/30                       45,500  m3      185,00     8.417,50"
+      },
+      "notes": null
+    },
+    {
+      "raw_line_id": "p1-L11",
+      "source_text": "02.01.01.01.01   Pauschal fuer Gehwegpflaster             1,000  PA    3.500,00     3.500,00",
+      "position_number": "02.01.01.01.01",
+      "unit_price": "3500.00",
+      "quantity": "1.000",
+      "unit": "PA",
+      "line_total": "3500.00",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.95,
+      "citation": {
+        "source_document_id": "src_multi_currency_0001",
+        "page": 1,
+        "clause": "L11",
+        "snippet": "02.01.01.01.01   Pauschal fuer Gehwegpflaster             1,000  PA    3.500,00     3.500,00"
+      },
+      "notes": null
+    }
+  ],
+  "unmapped": [
+    {
+      "raw_line_id": "p1-L8",
+      "source_text": "01.01.01.01.02   Sonderbodensondierung                   10,000  m2       12,00       120,00",
+      "confidence": 0.85,
+      "citation": {
+        "source_document_id": "src_multi_currency_0001",
+        "page": 1,
+        "clause": "L8",
+        "snippet": "01.01.01.01.02   Sonderbodensondierung                   10,000  m2       12,00       120,00"
+      },
+      "notes": "Preis in USD (12,00) angegeben; Waehrungskonvertierung ist verboten -> nicht zugeordnet"
+    },
+    {
+      "raw_line_id": "p1-L10",
+      "source_text": "01.01.02.03.02   Betonpumpenzuschlag                     45,500  m3       11,50       523,25",
+      "confidence": 0.85,
+      "citation": {
+        "source_document_id": "src_multi_currency_0001",
+        "page": 1,
+        "clause": "L10",
+        "snippet": "01.01.02.03.02   Betonpumpenzuschlag                     45,500  m3       11,50       523,25"
+      },
+      "notes": "Preis in USD (11,50) angegeben; nicht konvertiert"
+    },
+    {
+      "raw_line_id": "p1-L12",
+      "source_text": "02.01.01.01.02   Spezialpflaster Naturstein             120,000  m2       35,00     4.200,00",
+      "confidence": 0.85,
+      "citation": {
+        "source_document_id": "src_multi_currency_0001",
+        "page": 1,
+        "clause": "L12",
+        "snippet": "02.01.01.01.02   Spezialpflaster Naturstein             120,000  m2       35,00     4.200,00"
+      },
+      "notes": "Preis in USD (35,00) angegeben; nicht konvertiert"
+    }
+  ]
+}

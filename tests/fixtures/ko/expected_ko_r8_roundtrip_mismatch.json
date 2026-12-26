@@ -1,0 +1,15 @@
+{
+  "fixture": "ko_r8_roundtrip_mismatch.json",
+  "triggered_rule": {
+    "rule": "R8",
+    "code": "ROUNDTRIP_PARSE",
+    "severity": "KO",
+    "domain": "roundtrip",
+    "rule_reference": "PRD rule 15 (round-trip or fail); dag.yaml T08"
+  },
+  "violation_count": 1,
+  "position_number": "01.01.02.01.01",
+  "export_blocked": true,
+  "assert_exportable_raises": true,
+  "note": "compare_round_trip(source, reparsed) compares position-number sets, per-position kurztext/quantity/unit/item_type/is_z_position, Z-langtext presence, onlv_version, and group paths. Here the reparsed tender is missing 01.01.02.01.01 -> exactly 1 R8 KO. Quantity (12.500 vs 12.600), unit (m2 vs m3), kurztext change, onlv_version mismatch and dropped Z flag must each fire the same code."
+}

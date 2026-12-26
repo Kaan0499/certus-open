@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "token": "As6Df9Gh1Jk4Lz7Cx2Vb5Nm8Qw3Er0Ty1",
+  "source_document_id": "src_csv_line_0001",
+  "source_format": "csv",
+  "quote": {
+    "status": "parsed",
+    "valid_until": null,
+    "currency": "EUR",
+    "nachlass_percent": null,
+    "stated_total": "14042.50",
+    "conditions": [],
+    "decline_reason": null
+  },
+  "lines": [
+    {
+      "raw_line_id": "L2",
+      "source_text": "01.01.01.01.01;Aushub Maschinell;8,50;2.125,00",
+      "position_number": "01.01.01.01.01",
+      "unit_price": "8.50",
+      "quantity": "250.000",
+      "unit": "m3",
+      "line_total": "2125.00",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.97,
+      "citation": {
+        "source_document_id": "src_csv_line_0001",
+        "page": null,
+        "clause": "L2",
+        "snippet": "01.01.01.01.01;Aushub Maschinell;8,50;2.125,00"
+      },
+      "notes": null
+    },
+    {
+      "raw_line_id": "L3",
+      "source_text": "01.01.02.03.01;Stahlbeton C25/30;185,00;8.417,50",
+      "position_number": "01.01.02.03.01",
+      "unit_price": "185.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "line_total": "8417.50",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.96,
+      "citation": {
+        "source_document_id": "src_csv_line_0001",
+        "page": null,
+        "clause": "L3",
+        "snippet": "01.01.02.03.01;Stahlbeton C25/30;185,00;8.417,50"
+      },
+      "notes": null
+    },
+    {
+      "raw_line_id": "L4",
+      "source_text": "02.01.01.01.01;Pauschal Gehwegpflaster;3.500,00;3.500,00",
+      "position_number": "02.01.01.01.01",
+      "unit_price": "3500.00",
+      "quantity": "1.000",
+      "unit": "PA",
+      "line_total": "3500.00",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.95,
+      "citation": {
+        "source_document_id": "src_csv_line_0001",
+        "page": null,
+        "clause": "L4",
+        "snippet": "02.01.01.01.01;Pauschal Gehwegpflaster;3.500,00;3.500,00"
+      },
+      "notes": null
+    }
+  ],
+  "unmapped": []
+}

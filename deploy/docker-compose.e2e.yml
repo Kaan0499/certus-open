@@ -1,0 +1,73 @@
+# E2E overlay for the Certus compose stack.
+#
+# Usage (from the repo root):
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.e2e.yml up --build -d
+#
+# Differences vs the plain stack:
+#   * mock-llm: deterministic OpenAI-compatible model so the REAL T05 gateway
+#     path (llm_gateway -> HTTP -> extractor) runs without vendor keys.
+#   * backend AND worker LLM env point at the mock (also keeps real customer
+#     data out of any external service during tests) — previously only the
+#     backend was overridden, so the worker still booted against the default
+#     vendor endpoint.
+#   * CERTUS_ALLOW_NON_EU_REAL_DATA=1: the P4 EU guard (F28, safe by default:
+#     real_customer_data=True) refuses to BOOT when any non-EU endpoint is
+#     configured — the e2e endpoint is the container-local deterministic mock
+#     (no data can leave the host), which is exactly what the guard's
+#     explicit opt-in exists for. Production deployments keep the guard
+#     fully armed.
+#   * tasks/data use named volumes instead of host bind mounts so the
+#     non-root container user (uid 10001) can always write them — on Linux
+#     CI runners host bind mounts are root-owned and uploads would 500.
+#
+# The E2E browser journey (app/web/e2e/docker_e2e.py) then exercises the
+# whole product through http://localhost:3000 exactly like a user would.
+
+name: certus
+
+services:
+
+  mock-llm:
+    build:
+      context: ./deploy
+      dockerfile: mock_llm.Dockerfile
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5)\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 3s
+    restart: unless-stopped
+    networks:
+      - certus-net
+
+  backend:
+    environment:
+      CERTUS_LLM_BASE_URL: http://mock-llm:8000/v1
+      CERTUS_LLM_API_KEY: e2e-deterministic-mock
+      CERTUS_LLM_MODEL: certus-mock
+      CERTUS_ALLOW_NON_EU_REAL_DATA: "1"
+    volumes:
+      - certus_tasks:/app/tasks
+      - certus_data:/app/data
+    depends_on:
+      mock-llm:
+        condition: service_healthy
+
+  worker:
+    environment:
+      CERTUS_LLM_BASE_URL: http://mock-llm:8000/v1
+      CERTUS_LLM_API_KEY: e2e-deterministic-mock
+      CERTUS_LLM_MODEL: certus-mock
+      CERTUS_ALLOW_NON_EU_REAL_DATA: "1"
+    depends_on:
+      mock-llm:
+        condition: service_healthy
+
+  frontend:
+    ports:
+      - "3000:80"
+
+volumes:
+  certus_tasks:
+  certus_data:

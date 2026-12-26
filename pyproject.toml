@@ -1,0 +1,273 @@
+[build-system]
+requires = ["setuptools>=84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certus"
+version = "0.0.1"
+description = "Prices Austrian construction tenders (Leistungsverzeichnis / ONORM A 2063) for SME general contractors"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Moiz Siddiq" }, { name = "Kaan Berke Ölmez" }]
+
+# Light dependencies only: no ML runtimes.
+dependencies = [
+    "pydantic>=2.13.5,<3",
+    "fastapi>=0.143.0",
+    "pyyaml>=6.0.3",
+    "uvicorn>=0.52.4",
+    # FastAPI Form/File endpoints (POST /api/v1/tenders/upload) require this
+    # at runtime; missing it made a fresh install fail 47 tests at collection.
+    "python-multipart>=0.0.32",
+    # XXE-safe XML parsing for the T01 upload path (M3 hardening): forbids
+    # DOCTYPE/DTD/entity declarations so malicious .ONLV files cannot read
+    # local files, fetch remote resources, or expand entity bombs.
+    "defusedxml>=0.7.1",
+    # HTTP client: API tests (starlette.testclient) AND core/data_ingestion
+    # (TED API v3) at runtime.
+    "httpx>=0.28.1",
+    # Password hashing (argon2id) for auth (db/models/user.py, app/api/auth_store).
+    # Declared as a runtime dep after CI proved a fresh-env boot crashed with
+    # ModuleNotFoundError: it was previously installed ad hoc in dev venvs only.
+    "argon2-cffi>=25.1.0",
+    # JWT encode/verify for the auth layer (app/api/deps.py, auth_store).
+    # Same story as argon2: used by runtime code, was missing from the
+    # declared set until the load-regression job crashed on a fresh env.
+    "pyjwt>=2.15.1",
+    # Prometheus metrics registry/counters for /metrics and app counters
+    # (app/api/observability). Third undeclared dep found by CI fresh-env runs.
+    "prometheus-client>=0.20",
+    # psycopg 3 is the sync/async driver for the postgresql+psycopg:// URLs
+    # used by the native stack and CI test database (asyncpg remains the
+    # production Supabase driver).
+    "psycopg[binary]>=3.1",
+    # Fernet secret encryption for OAuth token storage (core/oauth/crypto);
+    # required whenever CERTUS_OAUTH_FERNET_KEY is configured.
+    "cryptography>=42",
+    # -- database layer (architect decision 2026-08-08) ----------------------
+    "sqlalchemy>=2.1.4",
+    "alembic>=1.20.0",
+    # asyncpg is the production driver (Supabase Postgres); aiosqlite powers
+    # local dev + tests. Both are runtime deps because DATABASE_URL switches.
+    "asyncpg>=0.31.0",
+    "aiosqlite>=0.22.1",
+    # SQLAlchemy async requires greenlet on CPython.
+    "greenlet>=3.0",
+    # -- OSINT layer (architect decision 2026-08-09) -------------------------
+    # C-accelerated string similarity (Levenshtein, Jaccard) for the entity
+    # resolution engine (core/osint). Pure text matching, no ML runtime.
+    "rapidfuzz>=3.0",
+    # -- v3.1 vault (docs/ARCHITECTURE_v3.1 D3/D4, P3) -----------------------
+    # pgvector Python bindings: the vault embedding column is vector(384) on
+    # PostgreSQL servers with the pgvector extension (JSONB fallback
+    # elsewhere — see db/base.EmbeddingType). Pure Python, no ML runtime.
+    "pgvector>=0.5.0",
+    # PDF text extraction; the floor is the patched release.
+    "pypdf>=6.16.1",
+    # -- jobs subsystem (reliability 2026-12-20) ----------------------------
+    # Redis client for the cross-process job queue (app/jobs/queue.py, the
+    # compose worker). It was NEVER declared, so REDIS_URL deployments
+    # silently fell back to an in-process deque — jobs accepted by the API
+    # never reached the worker container. Declared so compose actually gets
+    # the real queue (queue.py now also fails loudly without it).
+    "redis>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1.1",
+    # Added 2026-08-02 by stress-lead (WS-S1 property-based invariants);
+    # architect decision recorded in tasks/ledger.jsonl.
+    "hypothesis>=6.169.0",
+    # Async persistence tests (test_db_repository, test_persistence, ...).
+    "pytest-asyncio>=1.4.0",
+    # Parallel suite runs (`pytest -n auto`) in CI.
+    "pytest-xdist>=3.8.0",
+    # Architecture import-contract enforcement (`lint-imports`).
+    # NOTE: latest line is 2.x — a >=4.0 pin broke every pip install on CI.
+    "import-linter>=2.15,<3",
+    # Lint/format authority (ADR-0022). Pinned minor: rule additions upstream
+    # must never silently redden CI.
+    "ruff>=0.17.0,<0.18",
+    # Coverage measurement for the CI gate (85% floor, measured baseline 87%).
+    "pytest-cov>=7.1.0",
+    # Static typing gate (ADR-0023): strict on core+domains. Local dev had it
+    # ad hoc; CI quality job needs it from the declared set.
+    "mypy>=2.3.1,<3",
+    # Sync Postgres driver used ONLY by Alembic migrations (the migration env
+    # maps asyncpg URLs to psycopg2); not used at runtime.
+    "psycopg2-binary>=2.9",
+    # Pygments — syntax highlighting for the dev-only marketing report
+    # tooling (security engagement 2026-09-20, F7b). Floor = patched 2.x
+    # release; capped below 3 until the marketing scripts are validated
+    # against a 3.x.
+    "pygments>=2.21.0,<3",
+]
+
+[tool.setuptools]
+packages = [
+    "spec",
+    "spec.contracts",
+    "core",
+    "core.orchestration",
+    "core.persistence",
+    "core.osint",
+    "core.data_ingestion",
+    "app",
+    "app.api",
+    "db",
+    "db.models",
+    "db.migrations",
+    "domains",
+    "domains.construction",
+    "domains.construction.parser_onlv",
+    "domains.construction.packaging",
+    "domains.construction.supplier_match",
+    "domains.construction.outreach",
+    "domains.construction.response_ingest",
+    "domains.construction.reconcile",
+    "domains.construction.compliance",
+    "domains.construction.export_onlv",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+asyncio_mode = "auto"
+markers = [
+    "live: opt-in live-network smoke tests (skipped unless the test's env gate is set)",
+]
+
+# ---------------------------------------------------------------------------
+# Ruff: ONE tool for linting + formatting. Chosen over
+# flake8+isort+black+pyupgrade for speed and single-config coherence.
+# spec/ is excluded because spec/contracts/ is FROZEN (decision ledger D11):
+# even whitespace-only rewrites are forbidden there.
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [
+    "spec",                  # frozen contract layer — never rewritten (D11)
+    "datasets",              # sample data, not source
+    "design",
+    "landing",
+    "marketing",
+]
+
+[tool.ruff.lint]
+# Surgical selection: correctness first (E/F), then hygiene families that pay
+# for themselves here. Broad families (S/PL/etc.) stay out until they earn in.
+select = [
+    "E4", "E7", "E9",        # pycodestyle errors (formatting lives with ruff format)
+    "F",                     # pyflakes: unused/redefined names, f-string bugs
+    "I",                     # import sorting (isort replacement)
+    "UP",                    # pyupgrade: modernize to py311 idioms
+    "B",                     # bugbear: real-bug patterns
+    "C4",                    # comprehensions
+    "DTZ",                   # datetime tz-safety (naive datetimes are a bid-corruption class)
+    "SIM",                   # simplification
+    "RUF",                   # ruff-specific: unused noqa, dunder sorting
+    "PLW1510", "PLR0402", "PLR1730",  # subprocess-check, import aliasing, min/max
+    "S110", "S112",          # try-except-pass/continue swallow errors silently
+    "BLE001",                # blind except Exception
+    "FLY002", "PERF102", "PIE810",    # static join, dict iterator, startswith union
+    "ISC004",                # accidental string concatenation in collections
+    "FURB157", "FURB162", "FURB188",  # verbose decimal, isoformat Z, prefix slicing
+    "LOG014", "TRY004",      # print exc_info outside handler, type-check error type
+]
+ignore = [
+    # FastAPI dependency injection IS function calls in argument defaults;
+    # B008 fights the framework idiom used across every route module.
+    "B008",
+    # ÖNORM business dates (Ausschreibungsfristen, Bindungsfristen) are
+    # calendar dates without time-of-day; date.today() is correct domain
+    # semantics, not a tz bug. datetime.now() variants stay enforced (DTZ005).
+    "DTZ011",
+    # class X(str, Enum) and class X(StrEnum) differ in str()/f-string output
+    # ("X.Y" vs "Y"). The codebase relies on the legacy mixin semantics in
+    # serialized contracts and reports; switching is a behavior change, so it
+    # must go through an ADR, not an autofix.
+    "UP042",
+    # German-language project: typographic characters are intentional and
+    # domain-correct — "Menge × Einheitspreis" in formulas, en-dashes in
+    # Austrian tender terminology, umlauts in docstrings. These rules flag
+    # homoglyph confusion that does not apply to this corpus.
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Package __init__.py files aggregate their domain's public API; unused-looking
+# imports there are deliberate re-exports consumed as package attributes.
+"**/__init__.py" = ["F401"]
+# pytest.raises(Exception) is an accepted smoke pattern in tests; production
+# code keeps BLE001 enforced.
+"tests/**" = ["B017"]
+# Deliberate sys.path bootstrap before imports (editable-install ejection,
+# golden-file tooling, DR runner). The import order IS the mechanism here.
+"tests/conftest.py" = ["E402"]
+"tests/golden/**" = ["E402"]
+"scripts/run_dr.py" = ["E402"]
+# Same bootstrap pattern: ejects the stale editable-install finder before
+# importing the real modules under test.
+"tests/test_connectors.py" = ["E402"]
+# Operator-facing CLI tools deliberately catch broad exceptions at their
+# top-level boundary (probe/scan/boot loops must survive a bad target and
+# report, not crash). Production code keeps BLE/S110/S112 enforced.
+"scripts/**" = ["BLE001", "S110", "S112"]
+
+# ---------------------------------------------------------------------------
+# mypy (typing): strict on the core domains — the money math,
+# compliance gate, orchestration and parser logic — because those modules
+# already carry typed error hierarchies and frozen-contract consumers.
+# app/api leans on pydantic validation at runtime; strictness there is
+# incremental follow-up (see ENGINEERING_EXCELLENCE_REPORT.md "what remains").
+# ---------------------------------------------------------------------------
+[tool.mypy]
+# Matches the runtime used by CI and dev (3.12). The 3.11 compatibility FLOOR
+# is enforced separately by ruff's target-version = "py311", which rejects
+# 3.12+-only syntax at lint time.
+python_version = "3.12"
+# The pydantic plugin understands the frozen contracts' `Field(None, ...)`
+# positional-default idiom; mypy's generic dataclass_transform synthesis
+# cannot see those defaults and would flag every optional field as a missing
+# constructor argument at every call site (133 false positives measured).
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+check_untyped_defs = true
+exclude = ["spec/", "datasets/", "design/", "landing/", "marketing/", "^tasks/"]
+
+[[tool.mypy.overrides]]
+module = ["core.*", "domains.*"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_calls = true
+warn_return_any = true
+
+[[tool.mypy.overrides]]
+module = ["sqlalchemy.*", "alembic.*", "rapidfuzz.*", "argon2.*", "defusedxml.*", "multipart.*", "uvicorn.*", "psycopg2.*", "psycopg.*", "hypothesis.*", "yaml.*"]
+ignore_missing_imports = true
+
+# Optional integration SDKs: lazily imported behind feature flags, not part
+# of the base install. Call sites annotate around the dynamic boundary.
+[[tool.mypy.overrides]]
+module = ["stripe.*"]
+ignore_missing_imports = true
+
+# The frozen contract layer is analyzed for its TYPES but never flagged:
+# errors there cannot be fixed in place (freeze, D11) — they escalate through
+# the architect process instead.
+[[tool.mypy.overrides]]
+module = ["spec.*"]
+follow_imports = "silent"
+
+# ---------------------------------------------------------------------------
+# Architecture contracts live in .importlinter (INI) - import-linter 2.x reads it natively.

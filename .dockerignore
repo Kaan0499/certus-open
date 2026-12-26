@@ -1,0 +1,61 @@
+# Keep Docker build contexts tiny: builds only need source + manifests.
+# Without this, the build-context transfer ships .git, .venv, node_modules,
+# datasets and caches on EVERY build (measured ~1-2 GB here).
+
+# --- version control / CI -------------------------------------------------
+.git
+.github
+.worktrees
+
+# --- python ---------------------------------------------------------------
+.venv
+**/__pycache__
+**/*.py[cod]
+*.egg-info
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.import_linter_cache
+.hypothesis
+.coverage
+coverage.xml
+
+# --- node / frontend ------------------------------------------------------
+app/web/node_modules
+app/web/dist
+app/web/tsconfig*.tsbuildinfo
+
+# --- data that must never enter an image ----------------------------------
+datasets
+backups
+data
+tasks
+.env
+.env.*
+
+# --- non-runtime trees ----------------------------------------------------
+docs
+design
+research
+marketing
+context
+simulation
+perf
+tests
+agents
+intelligence
+landing
+certus-waiting-list
+.swarm
+.scratch
+.tmp_backup
+.freebuff
+.native
+.opencode
+.devcontainer
+
+# --- docs / reports (runtime images never need markdown) ------------------
+*.md
+
+# --- secrets --------------------------------------------------------------
+.gitleaks.toml

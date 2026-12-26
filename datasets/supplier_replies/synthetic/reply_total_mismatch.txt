@@ -1,0 +1,14 @@
+# DOCLING_EXPORT v1
+source_document_id: src_mismatch_reply_0001
+source_format: pdf
+---- page 1 ----
+BELGOR BAUGESELLSCHAFT M.B.H.
+Musterhausstrasse 45, 5020 Salzburg
+Angebot Nr. 2026-0155  |  Datum: 04.08.2026
+Referenz: Hj5Kp2Qw8Zr7Tg4Nm1Lc0Xb9Vf3Dx6As
+Angebot wie angefragt:
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+01.01.01.01.01   Aushub Maschinell                      250,000  m3        8,50     2.125,00
+01.01.02.03.01   Stahlbeton C25/30                       45,500  m3      185,00     8.417,50
+02.01.01.01.01   Pauschal fuer Gehwegpflaster             1,000  PA    3.500,00     3.500,00
+Summe netto                                               14.200,00

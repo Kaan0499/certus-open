@@ -1,0 +1,24 @@
+{
+  "fixture": "ko_r3_kurztext_overlong",
+  "rule": "R3",
+  "code": "OENORM_KURZTEXT_TOO_LONG",
+  "bypass": true,
+  "description": "A PricedPosition carrying a 61-character kurztext. The frozen Kurztext type rejects >60 at construction, so this input can only reach the rulebook through a bypass path (model_construct / a future non-pydantic writer). R3 is the backstop and must fire: len(kurztext) > 60.",
+  "bypass_note": "malformed field: kurztext = 'x' * 61; contract type Kurztext rejects > 60 chars, so the plv is intentionally built WITHOUT validation to exercise the backstop",
+  "tender": {
+    "tender_id": "tnd_r3_0001",
+    "title": "Fassadenrenovierung Wels",
+    "source_document_id": "src_r3_tender_0001",
+    "positions": [
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "WDaemmung Fassade", "langtext": "Waermedaemmverbundsystem", "quantity": "400.000", "unit": "m2", "item_type": "Grundposition", "is_z_position": false}
+    ]
+  },
+  "plv": {
+    "priced_lv_id": "plv_r3_0001",
+    "tender_id": "tnd_r3_0001",
+    "source_document_id": "src_r3_tender_0001",
+    "positions": [
+      {"position_number": "01.01.01.01.01", "kurztext": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "quantity": "400.000", "unit": "m2", "unit_price": "85.00", "origin": "supplier_quote", "source_quote_id": "qte_r3_0001", "citation": {"source_document_id": "src_r3_quote_0001", "page": 1}}
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+name: Bug report
+description: Something behaves differently from its specification or tests.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Observed behavior vs expected behavior. Be concrete.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Exact commands/inputs, or a failing test name.
+      placeholder: |
+        1. pytest tests/test_x.py::test_y
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Test output, log excerpt, or CI run link. Claims need evidence.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - backend (core/domains)
+        - api (app/api)
+        - web (app/web)
+        - database / migrations
+        - packaging / build
+        - docs
+        - other
+    validations:
+      required: true

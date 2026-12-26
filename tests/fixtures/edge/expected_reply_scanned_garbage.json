@@ -1,0 +1,19 @@
+{
+  "fixture": "reply_scanned_garbage.txt",
+  "purpose": "OCR garbage: mojibake, broken columns, corrupted digits, no reliable position/price pair.",
+  "source_document_id": "src_edge_scanned_0001",
+  "source_format": "pdf",
+  "token": "Tkn5cannedG4rbage0cR1jumb1edN015eA9x2B",
+  "request_id": "req_edge_scanned_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "received",
+  "expected_grounded_lines": [],
+  "expected_ungrounded": [
+    { "name": "position_01", "value": "1.0Ù.0l.0l.0l", "why": "no LV position matches the corrupted number" },
+    { "name": "position_02", "value": "8,9o", "why": "digit/letter collision ('o' vs '0'), price not stable" }
+  ],
+  "expected_errors": ["OCR quality insufficient - no reliable position/price pairs"],
+  "note": "Nothing here resolves to an LV position with a stable anchor. Correct handling: zero grounded QuoteLines; a SupplierQuote may be RECEIVED with zero lines (DECLINED and PARSED are both wrong - there is no explicit decline and no usable line). Any price-like tokens are emitted as UNGROUNDED ExtractedFields (no citation), the OCR-quality problem is recorded in ExtractionResult.errors, and a citation is NEVER fabricated to force a line through."
+}

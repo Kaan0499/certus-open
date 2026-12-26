@@ -1,0 +1,30 @@
+{
+  "fixture": "ko_r7_quote_deviation",
+  "rule": "R7",
+  "code": "ARITHMETIC_QUOTE_DEVIATION",
+  "bypass": false,
+  "description": "The PricedLV carries unit_price 2250.00 for a position while the reconciled Preisspiegel selection (selected cell of the row) shows 2200.00. Both are contract-valid; the deviation is the arithmetic mismatch R7 exists to catch. One KO per deviating position, observed = plv price, expected = reference price.",
+  "tender": {
+    "tender_id": "tnd_r7_0001",
+    "title": "Tragwerk Shedhalle Gmunden",
+    "source_document_id": "src_r7_tender_0001",
+    "positions": [
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Stahlträger IPE 300", "langtext": "Liefern und Montieren", "quantity": "12.500", "unit": "t", "item_type": "Grundposition", "is_z_position": false}
+    ]
+  },
+  "plv": {
+    "priced_lv_id": "plv_r7_0001",
+    "tender_id": "tnd_r7_0001",
+    "source_document_id": "src_r7_tender_0001",
+    "positions": [
+      {"position_number": "01.01.01.01.01", "kurztext": "Stahlträger IPE 300", "quantity": "12.500", "unit": "t", "unit_price": "2250.00", "origin": "supplier_quote", "source_quote_id": "qte_r7_0001", "citation": {"source_document_id": "src_r7_quote_0001", "page": 4}}
+    ]
+  },
+  "preisspiegel": {
+    "preisspiegel_id": "pss_r7_0001",
+    "tender_id": "tnd_r7_0001",
+    "rows": [
+      {"position_number": "01.01.01.01.01", "quantity": "12.500", "unit": "t", "selected_supplier_id": "s1", "cells": [{"supplier_id": "s1", "quote_id": "qte_r7_0001", "unit_price": "2200.00"}, {"supplier_id": "s2", "quote_id": "qte_r7_0002", "unit_price": "2300.00"}]}
+    ]
+  }
+}

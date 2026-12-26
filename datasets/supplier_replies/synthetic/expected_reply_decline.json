@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "token": "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6Q7",
+  "source_document_id": "src_decline_reply_0001",
+  "source_format": "email",
+  "quote": {
+    "status": "declined",
+    "valid_until": null,
+    "currency": "EUR",
+    "nachlass_percent": null,
+    "stated_total": null,
+    "conditions": [],
+    "decline_reason": "Kapazitaeten fuer den Zeitraum ausgelastet"
+  },
+  "lines": [],
+  "unmapped": []
+}

@@ -1,0 +1,23 @@
+{
+  "fixture": "reply_zprefix_mixed.txt",
+  "purpose": "Supplier quotes Z-Positions: one with bare number (02.01.13.01.02) and one already with Z prefix (Z02.01.13.01.02). Tests idempotent Z-prefix normalization.",
+  "source_document_id": "src_extra_zprefix_0001",
+  "source_format": "pdf",
+  "token": "Kp3Wn8Rf5Tx2Yb7Lm1Hj6Qd9Gs4Vc0Ea",
+  "request_id": "req_extra_zprefix_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "parsed",
+  "expected_grounded_lines": [
+    {"position_number": "01.01.03.01.01", "unit_price": "8.50"},
+    {"position_number": "01.01.03.01.02", "unit_price": "15.20"},
+    {"position_number": "01.01.07.03.01", "unit_price": "185.00"},
+    {"position_number": "01.01.07.03.02", "unit_price": "12.50"},
+    {"position_number": "02.01.13.01.01", "unit_price": "3500.00"},
+    {"position_number": "Z02.01.13.01.02", "unit_price": "42.00"}
+  ],
+  "expected_ungrounded": [],
+  "expected_stated_total": "19803.25",
+  "note": "All 6 lines are GROUNDED with citations. Z02.01.13.01.02 is already Z-prefixed in the supplier's text; the extractor must keep it as-is (idempotent normalization). The canonical reply_excel_table has the SAME position as bare '02.01.13.01.02' - that fixture tests the normalise-up case. This fixture tests the already-normalised case: no double-prefix, no stripping, no error."
+}

@@ -1,0 +1,16 @@
+{
+  "fixture": "ko_r3_kurztext_overlong.json",
+  "triggered_rule": {
+    "rule": "R3",
+    "code": "OENORM_KURZTEXT_TOO_LONG",
+    "severity": "KO",
+    "domain": "oenorm",
+    "rule_reference": "OENORM A 2063 (Kurztext max 60 Zeichen) [CONFIRM-C4]"
+  },
+  "violation_count": 1,
+  "position_number": "01.01.01.01.01",
+  "field_path": "positions[0].kurztext",
+  "export_blocked": true,
+  "assert_exportable_raises": true,
+  "note": "The plv position carries a 61-char kurztext (len > KURZTEXT_MAX_LEN = 60). The frozen Kurztext type rejects >60 at construction, so this only fires via a bypass path - which is exactly R3's backstop role."
+}

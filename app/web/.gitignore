@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.local
+
+# The repo-root .gitignore matches any directory named `data/` (line: `data/`),
+# which would silently drop app/web/src/data/. Re-include the mock fixtures -
+# they are hand-written mock data, not real tender/supplier data.
+!src/data/
+!src/data/*

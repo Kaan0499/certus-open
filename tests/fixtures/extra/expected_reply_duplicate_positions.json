@@ -1,0 +1,14 @@
+{
+  "fixture": "reply_duplicate_positions.txt",
+  "purpose": "Same position (01.01.07.03.01) quoted TWICE with different unit prices (185 vs 190). Tests that SupplierQuote rejects duplicate position_numbers.",
+  "source_document_id": "src_extra_dup_0001",
+  "source_format": "pdf",
+  "token": "Lw9Tm3Xp6Yk1Nh5Bf8Rj2Qd7Gs4Vc0Ea",
+  "request_id": "req_extra_dup_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_outcome": "supplier_quote_construction_fails",
+  "expected_error_contains": "position 01.01.07.03.01 priced twice",
+  "note": "The SupplierQuote contract enforces unique position_numbers in lines (model_validator _check_quote). If the extractor passes both duplicate lines to SupplierQuote, construction fails with a ValidationError containing 'position 01.01.07.03.01 priced twice'. The correct extraction behaviour is either: (a) keep the LAST line and surface the duplicate as an error, or (b) keep the FIRST line and discard the duplicate. Either way, the SupplierQuote must end up with at most ONE line per position. The stated_total 14240.00 is the supplier's own sum (8500+8645+3500) but only the deduplicated lines enter the quote."
+}

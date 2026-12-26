@@ -1,0 +1,106 @@
+{
+  "source": "EXAMPLE",
+  "source_label": "Frei erfundene Beispieldaten",
+  "license": "MIT, invented example data",
+  "version": "1",
+  "trade_area": "EX-W",
+  "positions": [
+    {
+      "stlb_code": "EX-W-01",
+      "short": "Leitungsschlitz",
+      "unit_default": "m",
+      "keywords": [
+        "Leitungsschlitz",
+        "Innenwand",
+        "Nutfräse",
+        "Elektrokabel",
+        "Heizungsrohr",
+        "verputzen",
+        "Kabelweg"
+      ],
+      "attributes": {
+        "ort": [
+          "in Innenwand",
+          "in Kellerwand"
+        ],
+        "werkzeug": [
+          "mit Nutfräse",
+          "mit Handmeißel"
+        ],
+        "zweck": [
+          "für Elektrokabel",
+          "für Heizungsrohr"
+        ],
+        "abschluss": [
+          "offen lassen",
+          "später verputzen"
+        ],
+        "hinweis": [
+          "Statik vorher klären"
+        ]
+      }
+    },
+    {
+      "stlb_code": "EX-W-02",
+      "short": "Dosenöffnung",
+      "unit_default": "St",
+      "keywords": [
+        "Dosenöffnung",
+        "Steckdose",
+        "Lichtschalter",
+        "Dosensenker",
+        "Unterputzdose",
+        "eingipsen"
+      ],
+      "attributes": {
+        "ort": [
+          "in Gipswand",
+          "in Innenwand"
+        ],
+        "werkzeug": [
+          "mit Dosensenker"
+        ],
+        "zweck": [
+          "für Steckdose",
+          "für Lichtschalter"
+        ],
+        "abschluss": [
+          "Dose eingipsen",
+          "Dose klemmen"
+        ]
+      }
+    },
+    {
+      "stlb_code": "EX-W-03",
+      "short": "Rohrdurchführung",
+      "unit_default": "St",
+      "keywords": [
+        "Rohrdurchführung",
+        "Kellerwand",
+        "Bohrkrone",
+        "Abwasserrohr",
+        "Lüftungsrohr",
+        "abdichten"
+      ],
+      "attributes": {
+        "ort": [
+          "in Kellerwand",
+          "in Außenwand"
+        ],
+        "werkzeug": [
+          "mit Bohrkrone"
+        ],
+        "zweck": [
+          "für Abwasserrohr",
+          "für Lüftungsrohr"
+        ],
+        "abschluss": [
+          "Ringspalt abdichten"
+        ],
+        "hinweis": [
+          "Leitungsplan vorher prüfen"
+        ]
+      }
+    }
+  ]
+}

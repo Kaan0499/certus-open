@@ -1,0 +1,16 @@
+{
+  "fixture": "ko_r4_quantity_scale.json",
+  "triggered_rule": {
+    "rule": "R4",
+    "code": "OENORM_QUANTITY_SCALE",
+    "severity": "KO",
+    "domain": "oenorm",
+    "rule_reference": "OENORM A 2063 (Menge: genau 3 Nachkommastellen) [CONFIRM-C5]"
+  },
+  "violation_count": 1,
+  "position_number": "01.01.01.01.01",
+  "field_path": "positions[0].quantity",
+  "export_blocked": true,
+  "assert_exportable_raises": true,
+  "note": "The plv quantity 12.5 has exactly 1 decimal place (abs(exponent) = 1, not 3). The invariant is EXACTLY 3 decimal places. Non-finite Decimals (NaN/Infinity) must fire the same rule. Fires only via bypass path - the frozen Quantity type rejects >3dp."
+}

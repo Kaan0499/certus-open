@@ -1,0 +1,15 @@
+{
+  "fixture": "ko_r2_invented_position.json",
+  "triggered_rule": {
+    "rule": "R2",
+    "code": "COMPLETENESS_UNKNOWN_POSITION",
+    "severity": "KO",
+    "domain": "completeness",
+    "rule_reference": "OENORM A 2063 (Positionsnummerierung); StructuredTender is the source of truth for position identity"
+  },
+  "violation_count": 1,
+  "position_number": "99.99.99.99.99",
+  "export_blocked": true,
+  "assert_exportable_raises": true,
+  "note": "The plv prices 99.99.99.99.99 which is not a position of the tender (invented number). Exactly 1 R2 KO. The valid position 01.01.01.01.01 must not be flagged."
+}

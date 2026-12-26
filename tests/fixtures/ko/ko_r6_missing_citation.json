@@ -1,0 +1,24 @@
+{
+  "fixture": "ko_r6_missing_citation",
+  "rule": "R6",
+  "code": "PROVENANCE_MISSING_CITATION",
+  "bypass": true,
+  "description": "A PricedPosition with origin=SUPPLIER_QUOTE but citation=None. Grounding is non-negotiable: no citation = ungrounded = must never flow downstream. The frozen PricedPosition._check_price enforces this at construction, so the malformed plv can only reach the rulebook via a bypass path. R6 is the backstop and must fire once per missing piece (citation or source_quote_id), distinguished by field_path.",
+  "bypass_note": "malformed fields: origin=SUPPLIER_QUOTE with citation=None (field_path positions[0].citation); the sibling case source_quote_id=None (field_path positions[0].source_quote_id) must also fire",
+  "tender": {
+    "tender_id": "tnd_r6_0001",
+    "title": "Sanierung Kläranlage Traun",
+    "source_document_id": "src_r6_tender_0001",
+    "positions": [
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Belueftungskanal", "langtext": "Erneuerung Belueftung", "quantity": "60.000", "unit": "m", "item_type": "Grundposition", "is_z_position": false}
+    ]
+  },
+  "plv": {
+    "priced_lv_id": "plv_r6_0001",
+    "tender_id": "tnd_r6_0001",
+    "source_document_id": "src_r6_tender_0001",
+    "positions": [
+      {"position_number": "01.01.01.01.01", "kurztext": "Belueftungskanal", "quantity": "60.000", "unit": "m", "unit_price": "95.00", "origin": "supplier_quote", "source_quote_id": "qte_r6_0001", "citation": null}
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+# DOCLING_EXPORT v1
+source_document_id: src_partial_reply_0001
+source_format: pdf
+---- page 1 ----
+BELGOR BAUGESELLSCHAFT M.B.H.
+Musterhausstrasse 45, 5020 Salzburg
+Angebot Nr. 2026-0188  |  Datum: 30.07.2026
+Referenz: Xy8Zw3Vn6Qa1Lm4Ks7Rt2Ue5Fh9Gd3Wb
+Teilangebot wie angefragt:
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+01.01.01.01.01   Aushub Maschinell                      250,000  m3        8,90     2.225,00
+01.01.02.03.01   Stahlbeton C25/30                       45,500  m3      192,00     8.736,00
+02.01.01.01.02   Spezialpflaster Naturstein             120,000  m2       42,00     5.040,00
+                 Aushub zusaetzlich (Restmenge)          20,000  m3        9,50       190,00
+Summe netto Teilangebot                                 16.191,00
+Bindefrist: 14.11.2026

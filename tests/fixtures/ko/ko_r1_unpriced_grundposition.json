@@ -1,0 +1,26 @@
+{
+  "fixture": "ko_r1_unpriced_grundposition",
+  "rule": "R1",
+  "code": "COMPLETENESS_UNPRICED_MANDATORY",
+  "bypass": false,
+  "description": "Tender has two mandatory Grundpositionen (A, B) and one optional Eventualposition. The PricedLV prices only A; B is listed in unpriced_ids and absent from the plv. R1 must fire on B (mandatory, unpriced). The unpriced Eventualposition must NOT fire R1 (R14 INFO instead).",
+  "tender": {
+    "tender_id": "tnd_r1_0001",
+    "title": "Neubau Volksschule Linz",
+    "source_document_id": "src_r1_tender_0001",
+    "positions": [
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Aushub maschinell", "langtext": "Aushub und Abtransport", "quantity": "10.000", "unit": "m3", "item_type": "Grundposition", "is_z_position": false},
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "02", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Stahlbeton C25/30", "langtext": "Stahlbetonarbeiten", "quantity": "5.000", "unit": "m3", "item_type": "Grundposition", "is_z_position": false},
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "03", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Reservepflaster", "langtext": "Optional: Reservepflaster", "quantity": "3.000", "unit": "m3", "item_type": "Eventualposition", "is_z_position": false}
+    ]
+  },
+  "plv": {
+    "priced_lv_id": "plv_r1_0001",
+    "tender_id": "tnd_r1_0001",
+    "source_document_id": "src_r1_tender_0001",
+    "positions": [
+      {"position_number": "01.01.01.01.01", "kurztext": "Aushub maschinell", "quantity": "10.000", "unit": "m3", "unit_price": "8.50", "origin": "supplier_quote", "source_quote_id": "qte_r1_0001", "citation": {"source_document_id": "src_r1_quote_0001", "page": 1}}
+    ]
+  },
+  "unpriced_ids": ["01.01.02.01.01"]
+}

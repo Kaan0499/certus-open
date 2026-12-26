@@ -1,0 +1,73 @@
+# Gitleaks configuration — Certus
+# Extends the default ruleset (gitleaks built-ins cover tokens, keys, PATs).
+# Only Certus-specific allowlist entries live here; every entry MUST carry a
+# justification. Never allowlist something "to make CI green" — rotate instead.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Certus verified false positives"
+paths = [
+  # Generated reply corpus — opaque request tokens are synthesized, not real
+  # (verified against the generator: datasets/supplier_replies/synthetic/
+  # generate_replies.py).
+  '''(^|/)datasets/supplier_replies/synthetic/''',
+  # SYNTHETIC CREDENTIAL SHAPES IN TESTS — conscious, reviewed risk acceptance.
+  # The test files listed below (and only these) deliberately contain fake
+  # API-key shapes — opaque recorded-reply request tokens, synthetic keys in
+  # auth/persistence fixtures — because the offline/recorded LLM mode and the
+  # DB-backed auth fixtures require them. generic-api-key cannot distinguish
+  # them from real secrets, so exactly THESE files are excluded from that
+  # rule. F15 (2026-09-20): the former whole-tree `(^|/)tests/` and
+  # `(^|/)tests/fixtures/` entries were replaced by this exact file list;
+  # the remaining ~180 tracked tests/ files are now fully scanned.
+  # Compensating controls:
+  #   * production code trees (app/, core/, domains/, db/, scripts/) are
+  #     scanned against ALL default rules with no exclusions;
+  #   * pre-commit runs gitleaks + detect-private-key on every commit;
+  #   * any genuine leak that is ever found in these trees is ROTATED,
+  #     never allowlisted.
+  # Exact fixture files (expected_reply_*.json) whose invented reply corpus
+  # carries opaque request tokens:
+  '''(^|/)tests/fixtures/edge/expected_reply_blank_quote\.json$''',
+  '''(^|/)tests/fixtures/edge/expected_reply_german_comma\.json$''',
+  '''(^|/)tests/fixtures/edge/expected_reply_missing_prices\.json$''',
+  '''(^|/)tests/fixtures/edge/expected_reply_multi_currency\.json$''',
+  '''(^|/)tests/fixtures/edge/expected_reply_scanned_garbage\.json$''',
+  '''(^|/)tests/fixtures/extra/expected_reply_duplicate_positions\.json$''',
+  '''(^|/)tests/fixtures/extra/expected_reply_mixed_grounding\.json$''',
+  '''(^|/)tests/fixtures/extra/expected_reply_near_duplicate\.json$''',
+  '''(^|/)tests/fixtures/extra/expected_reply_wrong_anchor\.json$''',
+  '''(^|/)tests/fixtures/extra/expected_reply_zprefix_mixed\.json$''',
+  '''(^|/)tests/fixtures/replies/expected_reply_excel_table\.json$''',
+  '''(^|/)tests/fixtures/replies/expected_reply_partial_quote\.json$''',
+  '''(^|/)tests/fixtures/replies/expected_reply_pdf_dump\.json$''',
+  '''(^|/)tests/fixtures/replies/expected_reply_terse_email\.json$''',
+  '''(^|/)tests/fixtures/replies/expected_reply_wrong_units\.json$''',
+  # Exact test files whose fixtures/recorded corpora contain synthetic
+  # API-key shapes (reviewed 2026-09-20 — content is generated, not secret):
+  '''(^|/)tests/independent/test_t05_contract\.py$''',
+  '''(^|/)tests/test_adversarial_hardening\.py$''',
+  '''(^|/)tests/test_billing\.py$''',
+  '''(^|/)tests/test_compliance_acks\.py$''',
+  '''(^|/)tests/test_jobs\.py$''',
+  '''(^|/)tests/test_jobs_wiring\.py$''',
+  '''(^|/)tests/test_oauth_integrations\.py$''',
+  '''(^|/)tests/test_persistence\.py$''',
+  '''(^|/)tests/test_t05_response_ingest\.py$''',
+  '''(^|/)tests/test_team_roles\.py$''',
+  '''(^|/)tests/test_tenant_header\.py$''',
+  '''(^|/)tests/test_vault_fills_api\.py$''',
+  '''(^|/)tests/test_ws2_auth\.py$''',
+  # INTEGRATION RUNBOOK — curl examples carry `Authorization: Bearer
+  # ${CERTUS_API_KEY}` (environment-variable substitution, no literal secret).
+  # Earlier revisions of the doc used the literal placeholder shape
+  # "certus_…" for illustration, which curl-auth-header flags in history.
+  # The doc never contained a real credential — verified 2026-09-15.
+  '''(^|/)deploy/INTEGRATION_RUNBOOK\.md''',
+]
+regexes = [
+  # Placeholder-shaped strings used in docs/templates are not secrets.
+  '''sk-XXXX|ghp_XXXX|<YOUR[_-]?API[_-]?KEY>''',
+]

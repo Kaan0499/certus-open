@@ -1,0 +1,445 @@
+{
+  "_meta": {
+    "description": "Our own mapping from two-digit LG codes of the Austrian LB-HB and LB-HT libraries to the trades used in Certus. The official section titles and texts are not included. The same code means different things in the two libraries."
+  },
+  "lg_map": {
+    "00": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "01": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "02": {
+      "trade": "Trade.ABBRUCH",
+      "confidence": "verified"
+    },
+    "03": {
+      "trade": "Trade.ERDBAU",
+      "confidence": "probable"
+    },
+    "04": {
+      "trade": "Trade.GERUEST",
+      "confidence": "verified"
+    },
+    "06": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "07": {
+      "trade": "Trade.BETON",
+      "confidence": "verified"
+    },
+    "08": {
+      "trade": "Trade.MAURER",
+      "confidence": "verified"
+    },
+    "09": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "10": {
+      "trade": "Trade.MAURER",
+      "confidence": "probable"
+    },
+    "11": {
+      "trade": "Trade.ESTRICH",
+      "confidence": "verified"
+    },
+    "12": {
+      "trade": "Trade.ABDICHTUNG",
+      "confidence": "verified"
+    },
+    "13": {
+      "trade": "Trade.AUSSENANLAGEN",
+      "confidence": "verified"
+    },
+    "14": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "15": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "16": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "18": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "19": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "20": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "21": {
+      "trade": "Trade.ABDICHTUNG",
+      "confidence": "verified"
+    },
+    "22": {
+      "trade": "Trade.DACHDECKER",
+      "confidence": "verified"
+    },
+    "23": {
+      "trade": "Trade.SPENGLER",
+      "confidence": "verified"
+    },
+    "24": {
+      "trade": "Trade.FLIESEN",
+      "confidence": "verified"
+    },
+    "25": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "27": {
+      "trade": "Trade.FLIESEN",
+      "confidence": "low"
+    },
+    "28": {
+      "trade": "Trade.MAURER",
+      "confidence": "low"
+    },
+    "29": {
+      "trade": "Trade.MAURER",
+      "confidence": "low"
+    },
+    "30": {
+      "trade": "Trade.FENSTER",
+      "confidence": "low"
+    },
+    "31": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "32": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "34": {
+      "trade": "Trade.FENSTER",
+      "confidence": "low"
+    },
+    "35": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "36": {
+      "trade": "Trade.ZIMMERER",
+      "confidence": "verified"
+    },
+    "37": {
+      "trade": "Trade.FENSTER",
+      "confidence": "probable"
+    },
+    "38": {
+      "trade": "Trade.BODENBELAG",
+      "confidence": "verified"
+    },
+    "39": {
+      "trade": "Trade.TROCKENBAU",
+      "confidence": "verified"
+    },
+    "42": {
+      "trade": "Trade.FENSTER",
+      "confidence": "probable"
+    },
+    "43": {
+      "trade": "Trade.FENSTER",
+      "confidence": "verified"
+    },
+    "44": {
+      "trade": "Trade.MALER",
+      "confidence": "probable"
+    },
+    "47": {
+      "trade": "Trade.MALER",
+      "confidence": "verified"
+    },
+    "48": {
+      "trade": "Trade.MALER",
+      "confidence": "verified"
+    },
+    "49": {
+      "trade": "Trade.MALER",
+      "confidence": "probable"
+    },
+    "50": {
+      "trade": "Trade.BODENBELAG",
+      "confidence": "verified"
+    },
+    "55": {
+      "trade": "Trade.FENSTER",
+      "confidence": "verified"
+    },
+    "56": {
+      "trade": "Trade.FENSTER",
+      "confidence": "probable"
+    },
+    "57": {
+      "trade": "Trade.FENSTER",
+      "confidence": "verified"
+    },
+    "58": {
+      "trade": "Trade.AUSSENANLAGEN",
+      "confidence": "verified"
+    },
+    "59": {
+      "trade": "Trade.AUSSENANLAGEN",
+      "confidence": "probable"
+    },
+    "61": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "65": {
+      "trade": "Trade.FENSTER",
+      "confidence": "probable"
+    },
+    "67": {
+      "trade": "Trade.FENSTER",
+      "confidence": "low"
+    },
+    "68": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "69": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "71": {
+      "trade": "Trade.FENSTER",
+      "confidence": "verified"
+    },
+    "72": {
+      "trade": "Trade.FENSTER",
+      "confidence": "verified"
+    },
+    "73": {
+      "trade": "Trade.FENSTER",
+      "confidence": "verified"
+    },
+    "74": {
+      "trade": "Trade.FENSTER",
+      "confidence": "verified"
+    },
+    "75": {
+      "trade": "Trade.FENSTER",
+      "confidence": "verified"
+    },
+    "80": {
+      "trade": "Trade.ABDICHTUNG",
+      "confidence": "probable"
+    }
+  },
+  "lg_map_lb_ht": {
+    "00": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "01": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "02": {
+      "trade": "Trade.ABBRUCH",
+      "confidence": "verified"
+    },
+    "04": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "05": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "06": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "08": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "09": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "10": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "11": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "12": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "14": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "17": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "18": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "19": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "21": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "26": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "verified"
+    },
+    "27": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "28": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "30": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "35": {
+      "trade": "Trade.HEIZUNG",
+      "confidence": "verified"
+    },
+    "36": {
+      "trade": "Trade.HEIZUNG",
+      "confidence": "verified"
+    },
+    "38": {
+      "trade": "Trade.HEIZUNG",
+      "confidence": "verified"
+    },
+    "48": {
+      "trade": null,
+      "confidence": "mixed"
+    },
+    "50": {
+      "trade": "Trade.LUEFTUNG",
+      "confidence": "verified"
+    },
+    "54": {
+      "trade": "Trade.LUEFTUNG",
+      "confidence": "verified"
+    },
+    "55": {
+      "trade": "Trade.LUEFTUNG",
+      "confidence": "probable"
+    },
+    "59": {
+      "trade": "Trade.SANITAER",
+      "confidence": "low"
+    },
+    "61": {
+      "trade": "Trade.SANITAER",
+      "confidence": "verified"
+    },
+    "62": {
+      "trade": "Trade.SANITAER",
+      "confidence": "verified"
+    },
+    "63": {
+      "trade": "Trade.SANITAER",
+      "confidence": "verified"
+    },
+    "64": {
+      "trade": "Trade.SANITAER",
+      "confidence": "probable"
+    },
+    "65": {
+      "trade": "Trade.SANITAER",
+      "confidence": "low"
+    },
+    "67": {
+      "trade": "Trade.LUEFTUNG",
+      "confidence": "probable"
+    },
+    "68": {
+      "trade": "Trade.SANITAER",
+      "confidence": "probable"
+    },
+    "79": {
+      "trade": "Trade.HEIZUNG",
+      "confidence": "probable"
+    },
+    "80": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "81": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "82": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "83": {
+      "trade": "Trade.SONSTIGES",
+      "confidence": "low"
+    },
+    "84": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "85": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "86": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "87": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "88": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "90": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "91": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    },
+    "95": {
+      "trade": null,
+      "confidence": "administrative"
+    },
+    "96": {
+      "trade": "Trade.AUFZUG",
+      "confidence": "verified"
+    },
+    "98": {
+      "trade": "Trade.ELEKTRO",
+      "confidence": "probable"
+    }
+  }
+}

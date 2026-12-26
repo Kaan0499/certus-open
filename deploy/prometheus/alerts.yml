@@ -1,0 +1,41 @@
+groups:
+  - name: certus-api
+    rules:
+      - alert: CertusHigh5xx
+        expr: |
+          sum(rate(certus_http_requests_total{status=~"5.."}[10m]))
+            / clamp_min(sum(rate(certus_http_requests_total[10m])), 0.001) > 0.02
+        for: 10m
+        labels: {severity: page}
+        annotations:
+          summary: "Certus API 5xx ratio above 2% (10m)"
+
+      - alert: CertusLatencyP95
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(certus_http_request_duration_seconds_bucket[5m])) by (le)) > 2
+        for: 15m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Certus p95 latency above 2s"
+
+      - alert: CertusDBDown
+        expr: pg_up == 0
+        for: 3m
+        labels: {severity: page}
+        annotations:
+          summary: "Postgres unreachable"
+
+      - alert: CertusNoExportsIn24h
+        expr: increase(certus_exports_total[24h]) == 0 and increase(certus_uploads_total[24h]) > 0
+        for: 6h
+        labels: {severity: ticket}
+        annotations:
+          summary: "Uploads happened but no exports in 24h — investigate gate/blocks"
+
+      - alert: CertusExportBlockSpike
+        expr: rate(certus_export_blocks_total[30m]) > 0.1 * rate(certus_uploads_total[30m])
+        for: 30m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Export blocks spiking vs uploads — likely bad supplier batch"

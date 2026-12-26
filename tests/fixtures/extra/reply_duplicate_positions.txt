@@ -1,0 +1,12 @@
+# DOCLING_EXPORT v1
+source_document_id: src_extra_dup_0001
+source_format: pdf
+---- page 1 ----
+Angebot - Referenz Lw9Tm3Xp6Yk1Nh5Bf8Rj2Qd7Gs4Vc0Ea
+ACHTUNG: Korrektur - Bitte die Zeile unten beachten.
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+01.01.03.01.01  Aushub Maschinell             250,000   m3   8,50      2.125,00
+01.01.07.03.01  Stahlbeton C25/30             45,500    m3   185,00    8.417,50
+01.01.07.03.01  Stahlbeton C25/30             45,500    m3   190,00    8.645,00
+02.01.01.01.01  Pauschal fuer Gehwegpflaster   1,000     PA   3.500,00  3.500,00
+Summe netto                                             14.240,00

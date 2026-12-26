@@ -1,0 +1,56 @@
+{
+ "recordsFiltered": 5000,
+ "data": [
+  [
+   "\"Musterlos A\" Erneuerung Beleuchtung im Dynamischen Beschaffungssystem",
+   "Beispielamt Nord",
+   "2026-01-08",
+   null,
+   "00000000-0000-4000-8000-000000000001",
+   false,
+   null,
+   null
+  ],
+  [
+   "\"Pilotkurs\" Schulungen 2026",
+   "Musterverband Sued",
+   "2026-01-09",
+   null,
+   "00000000-0000-4000-8000-000000000002",
+   false,
+   null,
+   null
+  ],
+  [
+   "\"Abruf aus der \"Rahmenvereinbarung Reinigung\"",
+   "Beispielwerke AG",
+   "2026-02-10",
+   null,
+   "00000000-0000-4000-8000-000000000003",
+   false,
+   null,
+   null
+  ],
+  [
+   "Neubau Kindergarten Musterdorf",
+   "Gemeinde Musterdorf",
+   "2026-02-11",
+   null,
+   "00000000-0000-4000-8000-000000000004",
+   false,
+   null,
+   null
+  ],
+  [
+   "Dachsanierung Amtshaus",
+   "Gemeinde Beispielstadt",
+   "2026-03-01",
+   null,
+   "00000000-0000-4000-8000-000000000005",
+   false,
+   null,
+   null
+  ]
+ ],
+ "recordsTotal": 5000
+}

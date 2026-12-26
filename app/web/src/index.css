@@ -1,0 +1,233 @@
+@import 'tailwindcss';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Certus design tokens — "Swiss Ledger" (see design/DESIGN_SYSTEM.md).
+ * Cool grey canvas, white cards, ink scale, ONE brand accent, soft layered shadows.
+ * Light theme only. Every screen derives all color/type from here.
+ * Variant B accent (blue): switch --brand to #2563EB and --brand-bg to #e8eefb.
+ */
+:root {
+  /* canvas & ink */
+  --paper: #f6f8fa; /* app background — cool grey canvas */
+  --surface: #ffffff; /* cards, panels, table rows */
+  --ink: #0f172a; /* primary text */
+  --ink-2: #475569; /* secondary text — ≥7:1 on surface */
+  --ink-3: #566070; /* captions — ≥4.5:1 on surface and paper (small text) */
+  --rule: #e2e6ea; /* hairline borders, table rules */
+  --rule-strong: #cbd2d9; /* input borders, hover rules */
+
+  /* brand — construction-safety orange, spent in one place per screen. */
+  --brand: #bf3f10;
+  --brand-bg: #fbeae2;
+
+  /* semantics (base values are text-safe on white; tints are fills, never text) */
+  --ko: #b42318;
+  --ko-bg: #fdecea;
+  --warn: #8f5b00;
+  --warn-bg: #fcf2df;
+  --ok: #1b7a43;
+  --ok-bg: #e6f3ea;
+  --info: #2f6488;
+  --info-bg: #e9f1f7;
+
+  /* elevation — layered, hue-tinted; never pure black */
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 16px rgb(15 23 42 / 0.06);
+  --shadow-popover: 0 2px 4px rgb(15 23 42 / 0.07), 0 12px 32px rgb(15 23 42 / 0.1);
+
+  /* night chrome — retained for the landing night bookend; unused in app chrome */
+  --ink-night: #15191c;
+  --night-text: #edebe5;
+  --amber: #f59e0b;
+
+  /* shadcn-compatible semantic mapping */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: #eaeef2;
+  --secondary-foreground: var(--ink);
+  --muted: #eef1f4;
+  --muted-foreground: var(--ink-2);
+  --accent: #edf0f3;
+  --accent-foreground: var(--ink);
+  --destructive: var(--ko);
+  --destructive-foreground: #ffffff;
+  --warning: var(--warn);
+  --warning-foreground: var(--warn);
+  --success: var(--ok);
+  --success-foreground: var(--ok);
+  --info-foreground: #ffffff;
+  --border: var(--rule);
+  --input: var(--rule-strong);
+  --ring: var(--brand);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-brand: var(--brand);
+  --color-brand-bg: var(--brand-bg);
+  --color-ink-night: var(--ink-night);
+  --color-night-text: var(--night-text);
+  --color-amber: var(--amber);
+  --color-ko: var(--ko);
+  --color-ko-bg: var(--ko-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-popover: var(--shadow-popover);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 14px;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  ::selection {
+    background: var(--brand-bg);
+    color: var(--ink);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Typographic helpers — the ledger register                           */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.72rem;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .data-number {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+  .hairline-t {
+    border-top: 1px solid var(--rule);
+  }
+  .hairline-b {
+    border-bottom: 1px solid var(--rule);
+  }
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion — orchestrated, minimal, reduced-motion respected           */
+/* ------------------------------------------------------------------ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.25) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

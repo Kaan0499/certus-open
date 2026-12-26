@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONLV version="A2063" sprachcode="de">
+  <Kopf>
+    <Bezeichnung>Verkehrsbau B8</Bezeichnung>
+    <Auftraggeber>Land Salzburg - Abteilung 5</Auftraggeber>
+    <Waehrung>EUR</Waehrung>
+  </Kopf>
+  <Hauptgruppen>
+    <Hauptgruppe Nr="01" Bezeichnung="Strassenausstattung">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Ausstattung">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Randeinfassungen">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Schottertragschicht">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Asphaltdeckschicht AC 11</Kurztext>
+                      <Menge>68,999</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-VI 996</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Zuschlagsposition">
+                      <Kurztext>Zuschlag fuer Position 01</Kurztext>
+                      <Menge>139,455</Menge>
+                      <Einheit>m2</Einheit>
+                      <Basis>01.01.01.01.01</Basis>
+                      <ZuschlagProzent>16,82</ZuschlagProzent>
+                    </Position>
+                    <Position Nr="03" Positionsart="Pauschalposition">
+                      <Kurztext>Pauschal fuer die komplette ULG</Kurztext>
+                      <Menge>1,000</Menge>
+                      <Einheit>PA</Einheit>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Langtext>Frei formulierte Leistung: Umfang und Ausfuehrung gem. Leistungsbeschreibung. Regiearbeiten und Nebenkosten sind eingerechnet.</Langtext>
+                      <Menge>397,762</Menge>
+                      <Einheit>lfm</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Randsteine">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Bodenaushub</Kurztext>
+                      <Menge>43,637</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Einstiegsschacht</Kurztext>
+                      <Menge>332,642</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-VI 318</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Bodenaushub</Kurztext>
+                      <Menge>302,903</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-VI 092</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Kanalrohr">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Randsteine">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>307,997</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 732</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Asphaltdeckschicht AC 11</Kurztext>
+                      <Menge>286,048</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-VI 459</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Einstiegsschacht</Kurztext>
+                      <Menge>52,534</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-VI 478</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Rohrgraben">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>340,167</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 360</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Randstein Granit</Kurztext>
+                      <Menge>477,933</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 254</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Leitplanke</Kurztext>
+                      <Menge>228,558</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 793</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Unterbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Randeinfassungen">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Rohrgraben">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>145,941</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 187</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Oberboden abtragen</Kurztext>
+                      <Menge>434,178</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-VI 832</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Bodenmarkierung</Kurztext>
+                      <Menge>456,356</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-VI 470</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Deckschichtarbeiten">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>480,521</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 303</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>242,295</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 610</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Asphaltdeckschicht AC 11</Kurztext>
+                      <Menge>212,589</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Asphaltdeckschicht">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Randsteine">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Bodenmarkierung</Kurztext>
+                      <Menge>204,972</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Asphalttragschicht</Kurztext>
+                      <Menge>282,228</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-VI 580</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>401,050</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 262</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Schottertragschicht">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>214,677</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 677</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Asphalttragschicht</Kurztext>
+                      <Menge>146,724</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-VI 588</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Einstiegsschacht</Kurztext>
+                      <Menge>140,937</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-VI 655</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+    <Hauptgruppe Nr="02" Bezeichnung="Erdarbeiten">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Ausstattung">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Asphaltdeckschicht">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Schottertragschicht">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>147,452</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-VI 484</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Einstiegsschacht</Kurztext>
+                      <Menge>499,792</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-VI 363</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Bodenaushub</Kurztext>
+                      <Menge>391,990</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Deckschichtarbeiten">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Leitplanke</Kurztext>
+                      <Menge>387,716</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 549</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Randstein Granit</Kurztext>
+                      <Menge>56,922</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 254</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>93,635</Menge>
+                      <Einheit>lfm</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Kanalrohr">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Randsteine">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Leitplanke</Kurztext>
+                      <Menge>386,859</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 263</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Randstein Granit</Kurztext>
+                      <Menge>356,049</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 019</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>297,883</Menge>
+                      <Einheit>lfm</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Schottertragschicht">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>271,389</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-VI 710</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Randstein Granit</Kurztext>
+                      <Menge>225,725</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 752</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>211,262</Menge>
+                      <Einheit>lfm</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Unterbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Tragschichten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Deckschichtarbeiten">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>447,182</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 232</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Asphalttragschicht</Kurztext>
+                      <Menge>417,419</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-VI 446</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>95,713</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 168</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Leitmarkierung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Kanalrohr DN 300</Kurztext>
+                      <Menge>49,168</Menge>
+                      <Einheit>lfm</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Bodenaushub</Kurztext>
+                      <Menge>411,952</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>338,635</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-VI 959</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Markierung">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Schottertragschicht">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>46,435</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Randstein Granit</Kurztext>
+                      <Menge>295,379</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-VI 016</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Bodenmarkierung</Kurztext>
+                      <Menge>26,316</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-VI 282</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Randsteine">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Oberboden abtragen</Kurztext>
+                      <Menge>149,857</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-VI 431</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Randstein Granit</Kurztext>
+                      <Menge>49,486</Menge>
+                      <Einheit>lfm</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Einstiegsschacht</Kurztext>
+                      <Menge>297,596</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-VI 650</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+  </Hauptgruppen>
+</ONLV>

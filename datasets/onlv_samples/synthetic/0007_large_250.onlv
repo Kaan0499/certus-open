@@ -1,0 +1,1701 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONLV version="A2063" sprachcode="de">
+  <Kopf>
+    <Bezeichnung>Umbau und Sanierung Klagenfurt</Bezeichnung>
+    <Auftraggeber>Amt der Noe Landesregierung</Auftraggeber>
+    <Waehrung>EUR</Waehrung>
+  </Kopf>
+  <Hauptgruppen>
+    <Hauptgruppe Nr="01" Bezeichnung="Mauerarbeiten">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Allgemeine Baustelle">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Mauerwerk">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Ortbeton">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>86,967</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 666</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Zuschlagsposition">
+                      <Kurztext>Zuschlag fuer Position 01</Kurztext>
+                      <Menge>420,303</Menge>
+                      <Einheit>m3</Einheit>
+                      <Basis>01.01.01.01.01</Basis>
+                      <ZuschlagProzent>11,41</ZuschlagProzent>
+                    </Position>
+                    <Position Nr="03" Positionsart="Pauschalposition">
+                      <Kurztext>Pauschal fuer die komplette ULG</Kurztext>
+                      <Menge>1,000</Menge>
+                      <Einheit>PA</Einheit>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Langtext>Frei formulierte Leistung: Umfang und Ausfuehrung gem. Leistungsbeschreibung. Regiearbeiten und Nebenkosten sind eingerechnet.</Langtext>
+                      <Menge>488,110</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Zementestrich">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>89,945</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 122</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>269,843</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 084</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>444,133</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>18,290</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 713</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Eventualposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>4,103</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>403,823</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 894</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Estricharbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Erdaushub">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>129,250</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 538</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>454,005</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>197,849</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>338,289</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 353</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>404,346</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 054</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>466,832</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 050</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Innenputz">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>386,687</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>37,825</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>20,729</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>414,210</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 249</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>65,090</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 272</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Eventualposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>384,599</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Ausbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Bewehrungsarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Ziegelmauerwerk">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>143,440</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 006</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>392,810</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>294,563</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 726</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>314,088</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>221,065</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 596</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>292,323</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 809</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Bautischlerarbeit">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>427,728</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 919</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>472,991</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 517</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>486,906</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 963</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>438,688</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 519</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>393,292</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 753</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Eventualposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>132,814</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Schalungsarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Ziegelmauerwerk">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>142,641</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 050</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>318,618</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 048</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>180,091</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 148</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>89,814</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 577</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>343,978</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 576</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>284,729</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 477</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Deckenverkleidung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>70,389</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 132</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>22,632</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 892</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>148,283</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>484,667</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 717</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Bewehrung Betonstahl B500B. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>448,591</Menge>
+                      <Einheit>kg</Einheit>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>238,781</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 522</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+    <Hauptgruppe Nr="02" Bezeichnung="Malerarbeiten">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Rohbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Schalungsarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Deckenverkleidung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>169,740</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 875</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>147,427</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 974</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Bewehrung Betonstahl B500B. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>379,501</Menge>
+                      <Einheit>kg</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>279,417</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 941</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>12,637</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 488</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>110,726</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 688</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Ziegelmauerwerk">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>241,289</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 316</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>353,161</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 494</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Beton C25/30 liefern und einbauen. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>221,957</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>344,130</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 410</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>307,877</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 722</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>95,782</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 372</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Bewehrungsarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Ortbeton">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>394,163</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 996</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>350,024</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 980</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>431,913</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 297</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>194,166</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>174,995</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 754</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>384,759</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 530</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Innenputz">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>279,783</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 847</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>33,934</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 800</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>397,193</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 728</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>117,019</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 141</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>146,738</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 476</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>349,495</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 731</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Allgemeine Baustelle">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Bewehrungsarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Fliesenbelag">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>453,051</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>93,691</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 886</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>136,637</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 180</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>236,419</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 300</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>53,163</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 831</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>192,937</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 123</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Bautischlerarbeit">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>358,590</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 834</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>369,913</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 834</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>202,336</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 447</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>426,156</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>485,804</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 568</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>15,449</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 111</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Mauerwerk">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Erdaushub">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>19,510</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 415</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Anstrich Dispersionsfarbe. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>62,796</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>158,252</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 288</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>343,346</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>70,600</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 965</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>5,525</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 030</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Ziegelmauerwerk">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>353,394</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 036</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>398,146</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>407,893</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 454</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>396,171</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 136</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>446,141</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 882</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>363,133</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 122</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+    <Hauptgruppe Nr="03" Bezeichnung="Tischlerarbeiten">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Fertigstellung">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Verputzarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Ziegelmauerwerk">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>46,913</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 401</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>282,815</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 192</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>42,191</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 027</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>52,348</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 157</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>493,485</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 330</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>287,355</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 684</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Erdaushub">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>111,913</Menge>
+                      <Einheit>kg</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>488,714</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 588</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>123,609</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 979</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>24,438</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 154</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Estrich schwimmend 6 cm. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>231,579</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>163,001</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 675</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Schalungsarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Zementestrich">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>204,301</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>28,160</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 334</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>96,077</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>390,254</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 577</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>197,678</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 121</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>447,466</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 931</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Deckenverkleidung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>386,821</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 746</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>23,133</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 210</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>431,295</Menge>
+                      <Einheit>kg</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>76,626</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 301</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Eventualposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>28,842</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>304,596</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 678</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Rohbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Erdarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Bautischlerarbeit">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>436,041</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 296</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>241,111</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 608</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>385,299</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 012</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Schottertragschicht. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>309,591</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>49,036</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 832</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>248,632</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 443</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Deckenverkleidung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>118,637</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 363</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>173,164</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 472</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>119,367</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 007</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>465,884</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 585</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>352,648</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 069</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Eventualposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>483,676</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Bewehrungsarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Ortbeton">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>433,100</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 584</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>377,937</Menge>
+                      <Einheit>kg</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>77,316</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 283</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>173,676</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 193</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>368,298</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 947</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>257,831</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 232</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Innenputz">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Aushub Maschinell. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>25,928</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>308,272</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 483</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>16,492</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 766</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>168,667</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 554</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>471,605</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 868</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Eventualposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>450,868</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+    <Hauptgruppe Nr="04" Bezeichnung="Beton- und Stahlbetonarbeiten">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Fertigstellung">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Erdarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Deckenverkleidung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>346,938</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 271</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Deckenverkleidung Gipskarton. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>356,162</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>497,599</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 405</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>323,306</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Eventualposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>100,367</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>208,745</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 258</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Erdaushub">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>326,065</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 102</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>260,171</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 316</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>56,421</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 670</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>73,565</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 430</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>404,243</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 111</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>1,013</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 865</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Mauerwerk">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Fliesenbelag">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>256,753</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 700</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>272,358</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 968</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>225,623</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 877</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>324,606</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 490</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>360,700</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 035</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>225,943</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 986</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Erdaushub">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>433,609</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 416</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>178,156</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 158</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>39,848</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 801</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>102,296</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>380,224</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 662</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>263,691</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 259</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Rohbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Verputzarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Innenputz">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>476,825</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 487</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>127,622</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 296</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>271,850</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 556</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>453,765</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Aushub Maschinell. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>466,400</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>195,944</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 929</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Zementestrich">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>326,526</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 436</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>232,854</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 203</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>499,408</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 744</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>342,202</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 809</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>257,510</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 580</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Beton C25/30 liefern und einbauen. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>280,224</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Betonarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Ortbeton">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>103,908</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 638</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Estrich schwimmend 6 cm. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>350,079</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>408,391</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 281</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>51,502</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 677</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>129,710</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 303</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>431,083</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 373</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Innenputz">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Anstrich Dispersionsfarbe. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>384,985</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>496,338</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 835</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>370,338</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 960</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>289,103</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 773</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Eventualposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>62,595</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>22,718</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 683</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+    <Hauptgruppe Nr="05" Bezeichnung="Erdarbeiten">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Ausbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Bewehrungsarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Innenputz">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>405,969</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 827</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>214,149</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 209</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>35,197</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 868</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>101,057</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>36,282</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 095</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Eventualposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>453,084</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Deckenverkleidung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Schottertragschicht</Kurztext>
+                      <Menge>482,968</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 038</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>397,842</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 015</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Aushub Maschinell. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>448,706</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Mauerwerk in Vollziegel 25 cm. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>243,116</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>411,658</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 575</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>147,975</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 452</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Betonarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Erdaushub">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>220,270</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 609</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>192,596</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 455</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>450,824</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 796</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>276,084</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 120</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Fliesenbelag Steinzeug 30x30. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>54,555</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="10" Positionsart="Eventualposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>255,753</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Innenputz">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>267,943</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 452</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>179,213</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 158</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>195,500</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 355</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>46,022</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 512</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>185,266</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 188</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>441,239</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 378</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Allgemeine Baustelle">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Bodenbelaege">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Ziegelmauerwerk">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>4,526</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 297</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>169,284</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>14,033</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>100,531</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 630</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>408,495</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 728</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>318,792</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 356</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Bautischlerarbeit">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>358,421</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 855</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Anstrich Dispersionsfarbe</Kurztext>
+                      <Menge>259,871</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 229</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>359,076</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 403</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>30,215</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 329</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>77,151</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 795</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>282,973</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 972</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Estricharbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Deckenverkleidung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>128,711</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 475</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>233,649</Menge>
+                      <Einheit>m3</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>481,794</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 916</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Eventualposition">
+                      <Kurztext>Bewehrung Betonstahl B500B</Kurztext>
+                      <Menge>17,351</Menge>
+                      <Einheit>kg</Einheit>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>252,039</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 500</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Innenputz Kalk-Zement. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>333,047</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Ziegelmauerwerk">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Fliesenbelag Steinzeug 30x30. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>83,008</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Deckenverkleidung Gipskarton</Kurztext>
+                      <Menge>83,296</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 216</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Innenputz Kalk-Zement</Kurztext>
+                      <Menge>52,928</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 775</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Fliesenbelag Steinzeug 30x30</Kurztext>
+                      <Menge>454,046</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 044</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Estrich schwimmend 6 cm</Kurztext>
+                      <Menge>445,611</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 446</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk in Vollziegel 25 cm</Kurztext>
+                      <Menge>215,175</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 627</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+  </Hauptgruppen>
+</ONLV>

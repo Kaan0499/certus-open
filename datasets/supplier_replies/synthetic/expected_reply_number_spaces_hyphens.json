@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "token": "Qw2Er5Ty8Ui0Op3As6Df9Gh1Jk4Lz7Cx",
+  "source_document_id": "src_spaces_hyphens_0001",
+  "source_format": "pdf",
+  "quote": {
+    "status": "parsed",
+    "valid_until": null,
+    "currency": "EUR",
+    "nachlass_percent": null,
+    "stated_total": "15582.50",
+    "conditions": [],
+    "decline_reason": null
+  },
+  "lines": [
+    {
+      "raw_line_id": "p1-L7",
+      "source_text": "01 01 02 03 01   Stahlbeton C25/30                       45,500  m3      185,00     8.417,50",
+      "position_number": "01.01.02.03.01",
+      "unit_price": "185.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "line_total": "8417.50",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.92,
+      "citation": {
+        "source_document_id": "src_spaces_hyphens_0001",
+        "page": 1,
+        "clause": "L7",
+        "snippet": "01 01 02 03 01   Stahlbeton C25/30                       45,500  m3      185,00     8.417,50"
+      },
+      "notes": "Nummer '01 01 02 03 01' mit Leerzeichen normalisiert"
+    },
+    {
+      "raw_line_id": "p1-L8",
+      "source_text": "01.01.01.01-01   Aushub Maschinell                      250,000  m3        8,50     2.125,00",
+      "position_number": "01.01.01.01.01",
+      "unit_price": "8.50",
+      "quantity": "250.000",
+      "unit": "m3",
+      "line_total": "2125.00",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.92,
+      "citation": {
+        "source_document_id": "src_spaces_hyphens_0001",
+        "page": 1,
+        "clause": "L8",
+        "snippet": "01.01.01.01-01   Aushub Maschinell                      250,000  m3        8,50     2.125,00"
+      },
+      "notes": "Nummer '01.01.01.01-01' mit Bindestrich normalisiert"
+    },
+    {
+      "raw_line_id": "p1-L9",
+      "source_text": "02.01.01.01-02   Spezialpflaster Naturstein             120,000  m2       42,00     5.040,00",
+      "position_number": "Z02.01.01.01.02",
+      "unit_price": "42.00",
+      "quantity": "120.000",
+      "unit": "m2",
+      "line_total": "5040.00",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.9,
+      "citation": {
+        "source_document_id": "src_spaces_hyphens_0001",
+        "page": 1,
+        "clause": "L9",
+        "snippet": "02.01.01.01-02   Spezialpflaster Naturstein             120,000  m2       42,00     5.040,00"
+      },
+      "notes": "Z-Position '02.01.01.01-02' ohne Z normalisiert auf Z02.01.01.01.02"
+    }
+  ],
+  "unmapped": []
+}

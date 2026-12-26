@@ -1,0 +1,9 @@
+# DOCLING_EXPORT v1
+source_document_id: src_edge_missingprice_0001
+source_format: excel
+---- sheet1!A1:F6 ----
+Pos.            Bezeichnung                Menge      EH   EP       Gesamt
+01.01.03.01.01  Aushub maschinell         250,000    m3    8,90    2.225,00
+01.01.07.03.01  Stahlbeton C25/30          45,500    m3   k.A.     k.A.
+01.01.07.03.02  Betonpumpenzuschlag        45,500    m3   12,50      568,75
+Gesamtsumme laut Anbieter: EUR 3.000,00

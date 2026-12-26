@@ -1,0 +1,17 @@
+# DOCLING_EXPORT v1
+source_document_id: src_edge_scanned_0001
+source_format: pdf
+---- page 1 ----
+(Unscharfer Scan - OCR-Ergebnis unzuverlässig)
+
+S)efr &ehrte D&men &nd Herren,
+w"ir b?edanken un% für di-e Anfr@ge Referenz
+Tkn5cannedG4rbage0cR1jumb1edN015eA9x2B
+
+Pö5ition     Bezeichnung          Ünité    Eí'heÍtsprei&
+1.0Ù.0l.0l.0l  Aushub              ???
+±î· §… ¾        (kein klarer Spaltenbezug)
+25Ô00          m³                  n.a.
+00.00.0l.0l    aushub              8,9o ???
+
+(Scan-Qualität ungenügend, Ziffern nicht zuordenbar)

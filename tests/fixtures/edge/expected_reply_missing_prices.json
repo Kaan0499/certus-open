@@ -1,0 +1,38 @@
+{
+  "fixture": "reply_missing_prices.txt",
+  "purpose": "Reply lists positions but two cells carry no price (k.A.), and the stated total disagrees with the priced lines.",
+  "source_document_id": "src_edge_missingprice_0001",
+  "source_format": "excel",
+  "token": "TknM1ss1ngPr1c3s0rBlankC3lls0N0t0rP",
+  "request_id": "req_edge_missingprice_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "parsed",
+  "expected_grounded_lines": [
+    {
+      "position_number": "01.01.03.01.01",
+      "unit_price": "8.90",
+      "quantity": "250.000",
+      "unit": "m3",
+      "total_price": "2225.00"
+    },
+    {
+      "position_number": "01.01.07.03.02",
+      "unit_price": "12.50",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "568.75"
+    }
+  ],
+  "expected_ungrounded": [
+    {
+      "position_number": "01.01.07.03.01",
+      "why": "no unit price (k.A.) - a QuoteLine requires unit_price, so this stays an ungrounded ExtractedField"
+    }
+  ],
+  "expected_stated_total": "3000.00",
+  "expected_stated_total_mismatch": true,
+  "expected_mismatch_detail": "stated_total 3000.00 != sum(quantity x unit_price) = 2793.75",
+  "note": "The k.A. row has no price: it must NOT become a QuoteLine (unit_price is required). It is emitted as an UNGROUNDED ExtractedField. The supplier-stated total of 3000.00 disagrees with sum(quantity x unit_price) = 2793.75 - the mismatch is SURFACED (errors/conditions), never silently overwritten, per T05 acceptance criteria."
+}

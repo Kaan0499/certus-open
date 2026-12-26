@@ -1,0 +1,13 @@
+# DOCLING_EXPORT v1
+source_document_id: src_csv_line_0001
+source_format: csv
+---- line 1 ----
+Pos.;Bezeichnung;EP;Gesamt
+---- line 2 ----
+01.01.01.01.01;Aushub Maschinell;8,50;2.125,00
+---- line 3 ----
+01.01.02.03.01;Stahlbeton C25/30;185,00;8.417,50
+---- line 4 ----
+02.01.01.01.01;Pauschal Gehwegpflaster;3.500,00;3.500,00
+---- line 5 ----
+Summe;netto;14.042,50

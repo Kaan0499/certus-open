@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONLV version="A2063" sprachcode="de">
+  <Kopf>
+    <Bezeichnung>Neubau Buerogebaeude Linz</Bezeichnung>
+    <Auftraggeber>Stadt Linz - Magistrat</Auftraggeber>
+    <Waehrung>EUR</Waehrung>
+  </Kopf>
+  <Hauptgruppen>
+    <Hauptgruppe Nr="01" Bezeichnung="Hochbau">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Rohbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Erdarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Aushub und Abtransport">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Aushub Maschinell</Kurztext>
+                      <Menge>250,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 010</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Eventualposition">
+                      <Kurztext>Sonderbodensondierung</Kurztext>
+                      <Menge>10,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 012</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Betonarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="03" Bezeichnung="Ortbeton">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Stahlbeton C25/30 liefern und einbauen</Kurztext>
+                      <Menge>45,500</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 020</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Zuschlagsposition">
+                      <Kurztext>Betonpumpenzuschlag</Kurztext>
+                      <Menge>45,500</Menge>
+                      <Einheit>m3</Einheit>
+                      <Basis>01.01.02.03.01</Basis>
+                      <ZuschlagProzent>12,50</ZuschlagProzent>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+    <Hauptgruppe Nr="02" Bezeichnung="Aussenanlagen">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Wegebau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Pflasterarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Pflasterarbeiten">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Pauschalposition">
+                      <Kurztext>Pauschal fuer Gehwegpflaster</Kurztext>
+                      <Menge>1,000</Menge>
+                      <Einheit>PA</Einheit>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Spezialpflaster Naturstein</Kurztext>
+                      <Langtext>Natursteinpflaster Granit 8cm verlegen auf 20cm Schotterbett, inkl. Fugenmittel und Randsteinen. Lieferung und Einbau komplett.</Langtext>
+                      <Menge>120,000</Menge>
+                      <Einheit>m2</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+  </Hauptgruppen>
+</ONLV>

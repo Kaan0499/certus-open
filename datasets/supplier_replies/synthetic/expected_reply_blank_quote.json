@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "token": "Vb7Nm3Qw8Kx2Lp9Zj4Rt6Yh1Gf0Ds5Ua",
+  "source_document_id": "src_blank_reply_0001",
+  "source_format": "pdf",
+  "quote": {
+    "status": "received",
+    "valid_until": null,
+    "currency": "EUR",
+    "nachlass_percent": null,
+    "stated_total": null,
+    "conditions": [],
+    "decline_reason": null
+  },
+  "lines": [],
+  "unmapped": []
+}

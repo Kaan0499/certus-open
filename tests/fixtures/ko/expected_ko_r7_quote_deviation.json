@@ -1,0 +1,17 @@
+{
+  "fixture": "ko_r7_quote_deviation.json",
+  "triggered_rule": {
+    "rule": "R7",
+    "code": "ARITHMETIC_QUOTE_DEVIATION",
+    "severity": "KO",
+    "domain": "arithmetic",
+    "rule_reference": "priced.py line_total / provenance: a PricedLV price must equal the reconciled Preisspiegel selection or its source QuoteLine"
+  },
+  "violation_count": 1,
+  "position_number": "01.01.01.01.01",
+  "observed": "2250.00",
+  "expected": "2200.00",
+  "export_blocked": true,
+  "assert_exportable_raises": true,
+  "note": "The plv unit_price 2250.00 differs from the selected cell of the Preisspiegel row (2200.00). Decimal equality is exact (both are 2dp-validated). If no preisspiegel is provided, R7 must compare against the source QuoteLine (quote identified by pp.source_quote_id); with neither preisspiegel nor quotes, R7 is not evaluated and absent from rules_run."
+}

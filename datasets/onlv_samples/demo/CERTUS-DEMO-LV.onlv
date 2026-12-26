@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONLV version="A2063" sprachcode="de">
+  <Kopf>
+    <Bezeichnung>Neubau Geschaeftsgebaeude Wien - Demoprojekt</Bezeichnung>
+    <Auftraggeber>Beispiel Immobilien GmbH (Demodaten)</Auftraggeber>
+    <Waehrung>EUR</Waehrung>
+  </Kopf>
+  <Hauptgruppen>
+    <Hauptgruppe Nr="01" Bezeichnung="Hochbau">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Rohbau">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="03" Bezeichnung="Erdarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Aushub und Abtransport">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Aushub maschinell, Aushubklasse 3-5</Kurztext>
+                      <Langtext>Aushub für Baugrube und Bauteile maschinell, einschließlich Lösen, Laden und seitlich Lagern. Aushubklassen nach ÖNORM B 2063.</Langtext>
+                      <Menge>250,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 030</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Aushub im verbauten Bereich</Kurztext>
+                      <Langtext>Aushub im verbauten Bereich, in Handarbeit oder mit Kleinmechanik, einschließlich Abtragen in Lagen.</Langtext>
+                      <Menge>40,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 030</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Baubrube, seitliche Sicherung</Kurztext>
+                      <Langtext>Seitliche Sicherung der Baugrube durch Verbau, einschließlich Liefern, Einbauen und Wiederausbauen.</Langtext>
+                      <Menge>120,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 030</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Verfüllung mit geeignetem Material</Kurztext>
+                      <Langtext>Verfüllung der Baugrube mit geeignetem, anstehenden Material, lagenweise verdichtet.</Langtext>
+                      <Menge>200,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 030</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Abtransport von Aushubmaterial</Kurztext>
+                      <Langtext>Abtransport des überschüssigen Aushubmaterials zur genehmigten Deponie, einschließlich Lade- und Wiegegebühren.</Langtext>
+                      <Menge>250,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 030</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Verdichtung der Aushubsohle</Kurztext>
+                      <Langtext>Verdichtung der Aushubsohle auf 98% Proctordichte, einschließlich Abnahme der Ebenheit.</Langtext>
+                      <Menge>250,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 030</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="07" Bezeichnung="Betonarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="03" Bezeichnung="Ortbeton">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Stahlbeton C25/30 für Fundamente</Kurztext>
+                      <Langtext>Stahlbeton C25/30 für Streifen- und Einzelfundamente, einschließlich Einbringen, Verdichten und Nachbehandeln.</Langtext>
+                      <Menge>120,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Stahlbeton C30/37 für Stützen</Kurztext>
+                      <Langtext>Stahlbeton C30/37 für Stützen, einschließlich Schalung, Bewehrung und Betonage in einem Arbeitsgang.</Langtext>
+                      <Menge>25,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Stahlbeton C25/30 für Decken</Kurztext>
+                      <Langtext>Stahlbeton C25/30 für Deckenplatten, einschließlich Einbringen, Verdichten und Oberflächenbearbeitung.</Langtext>
+                      <Menge>180,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Bewehrung BSt 550</Kurztext>
+                      <Langtext>Bewehrungsstahl BSt 550, geliefert, geschnitten, gebogen und verlegt, einschließlich Abstandhalter und Bindearbeit.</Langtext>
+                      <Menge>85,000</Menge>
+                      <Einheit>kg</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Schalung für Streifenfundamente</Kurztext>
+                      <Langtext>Schalung für Streifenfundamente, einschließlich Zuschnitt, Versetzen, Abstützen und Ausschalen.</Langtext>
+                      <Menge>450,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Schalung für Stützen</Kurztext>
+                      <Langtext>Schalung für Stützen, Systemschalung, einschließlich Versetzen und Ausschalen.</Langtext>
+                      <Menge>120,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Beton C25/30, Lieferung</Kurztext>
+                      <Langtext>Lieferung von Transportbeton C25/30 an die Baustelle, inklusive Pumpenleistung nach Bedarf.</Langtext>
+                      <Menge>180,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Einbringen und Verdichten des Betons</Kurztext>
+                      <Langtext>Einbringen und Verdichten des Betons mit Rüttelflasche, einschließlich Vermeidung von Entmischung.</Langtext>
+                      <Menge>300,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="09" Positionsart="Grundposition">
+                      <Kurztext>Nachbehandlung des Betons</Kurztext>
+                      <Langtext>Nachbehandlung des Betons durch Abdecken und Feuchthalten, einschließlich Schutz vor Austrocknung.</Langtext>
+                      <Menge>300,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 070</LBRef>
+                    </Position>
+                    <Position Nr="10" Positionsart="Zuschlagsposition">
+                      <Kurztext>Betonpumpenzuschlag</Kurztext>
+                      <Langtext>Zuschlag für die Betonage mittels Betonpumpe an schwer zugänglichen Stellen.</Langtext>
+                      <Menge>120,000</Menge>
+                      <Einheit>m3</Einheit>
+                      <Basis>01.01.07.03.01</Basis>
+                      <ZuschlagProzent>12,50</ZuschlagProzent>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="08" Bezeichnung="Mauerarbeiten">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Mauerwerk">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk aus Hochlochziegeln 25cm</Kurztext>
+                      <Langtext>Mauerwerk aus Hochlochziegeln, Wandstärke 25cm, im Normalmörtel, einschließlich Zuschneiden und Verfüllen der Fugen.</Langtext>
+                      <Menge>320,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 080</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk aus Kalksandstein 24cm</Kurztext>
+                      <Langtext>Mauerwerk aus Kalksandstein, Wandstärke 24cm, im Dünnbettverfahren.</Langtext>
+                      <Menge>150,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 080</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Mauerwerk Innenwände 11,5cm</Kurztext>
+                      <Langtext>Mauerwerk für Innenwände, Wandstärke 11,5cm, aus Ziegeln, einschließlich Aussparungen und Schlitze.</Langtext>
+                      <Menge>200,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 080</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Ziegelmauerwerk, unbewehrt</Kurztext>
+                      <Langtext>Unbewehrtes Ziegelmauerwerk für tragende und nichttragende Wände.</Langtext>
+                      <Menge>90,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 080</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Vormauerung aus Vormauerziegeln</Kurztext>
+                      <Langtext>Sichtmauerwerk aus Vormauerziegeln, einschließlich sauberer Fugenausbildung.</Langtext>
+                      <Menge>140,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 080</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Ringbalken aus Beton</Kurztext>
+                      <Langtext>Ringbalken aus Stahlbeton, über Mauerwerk, einschließlich Schalung und Bewehrung.</Langtext>
+                      <Menge>65,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HB 080</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Ausgleichsschichten und Unterlegkeile</Kurztext>
+                      <Langtext>Ausgleichsschichten und Unterlegkeile für Mauerwerk, einschließlich Verlegen.</Langtext>
+                      <Menge>80,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 080</LBRef>
+                    </Position>
+                    <Position Nr="08" Positionsart="Grundposition">
+                      <Kurztext>Mauermörtel ansetzen und verfüllen</Kurztext>
+                      <Langtext>Mauermörtel ansetzen, verfüllen und verstreichen, einschließlich Anmischen.</Langtext>
+                      <Menge>320,000</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HB 080</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+    <Hauptgruppe Nr="02" Bezeichnung="Haustechnik">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Elektrotechnik">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="08" Bezeichnung="Kabel und Leitungen">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Leitungsverlegung">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>NYM-J 3x1,5mm2 Verlegekabel</Kurztext>
+                      <Langtext>Verlegekabel NYM-J 3x1,5mm2, einschließlich Verlegung, Befestigung und Anschluss.</Langtext>
+                      <Menge>5000,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HT 080</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Installationsrohr Kunststoff 20mm</Kurztext>
+                      <Langtext>Installationsrohr aus Kunststoff, 20mm, einschließlich Verlegung und Einziehen der Leitungen.</Langtext>
+                      <Menge>4000,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HT 080</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Unterputzdosen, 68mm</Kurztext>
+                      <Langtext>Unterputzdosen mit einem Durchmesser von 68mm, einschließlich Einbau und Anschluss.</Langtext>
+                      <Menge>1200,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 080</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Verteilerschrank 24 LE</Kurztext>
+                      <Langtext>Verteilerschrank mit 24 Teilungseinheiten, einschließlich Montage und Verdrahtung.</Langtext>
+                      <Menge>25,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 080</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Kabelrinne verzinkt 200mm</Kurztext>
+                      <Langtext>Kabelrinne aus verzinktem Stahlblech, 200mm, einschließlich Befestigung und Erdung.</Langtext>
+                      <Menge>800,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HT 080</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Fehlerstromschutzschalter 4p 40A</Kurztext>
+                      <Langtext>Fehlerstromschutzschalter, 4-polig, 40A, 30mA, einschließlich Montage im Verteiler.</Langtext>
+                      <Menge>40,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 080</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="11" Bezeichnung="Beleuchtung">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Leuchten">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>LED-Einbauleuchte 2200lm 4000K</Kurztext>
+                      <Langtext>LED-Einbauleuchte, 2200 Lumen, 4000K, rund, einschließlich Montage und Anschluss.</Langtext>
+                      <Menge>350,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 110</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>LED-Pendelleuchte Büro</Kurztext>
+                      <Langtext>LED-Pendelleuchte für Bürobereiche, 4000K, einschließlich Aufhängung und Anschluss.</Langtext>
+                      <Menge>80,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 110</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>LED-Feuchtraumleuchte 1500lm</Kurztext>
+                      <Langtext>LED-Feuchtraumleuchte, 1500 Lumen, für Keller und Nebenräume, einschließlich Montage.</Langtext>
+                      <Menge>60,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 110</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Notleuchte, automatischer Test</Kurztext>
+                      <Langtext>Notleuchte mit automatischem Funktionstest, einschließlich Montage und Anschluss an den Sicherheitsstromkreis.</Langtext>
+                      <Menge>45,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 110</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Lichtschalter, Serie</Kurztext>
+                      <Langtext>Lichtschalter in Serie, 10A, einschließlich Unterputz- oder Aufputzmontage.</Langtext>
+                      <Menge>400,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 110</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Bewegungsmelder, 230V</Kurztext>
+                      <Langtext>Bewegungsmelder, 230V, für Innenräume, einschließlich Montage und Einstellung.</Langtext>
+                      <Menge>50,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 110</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Heizung">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="35" Bezeichnung="Wärmebereitstellung">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Erzeuger">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Gas-Brennwertkessel 120kW</Kurztext>
+                      <Langtext>Gas-Brennwertkessel, 120kW, einschließlich Lieferung, Montage und Inbetriebnahme.</Langtext>
+                      <Menge>2,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 350</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Solarkollektor, Flachkollektor 8m2</Kurztext>
+                      <Langtext>Solarkollektor als Flachkollektor, 8m2, einschließlich Montage auf dem Dach und Anschluss.</Langtext>
+                      <Menge>8,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 350</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Pufferspeicher 1000l</Kurztext>
+                      <Langtext>Pufferspeicher, 1000 Liter, einschließlich Lieferung, Aufstellung und Anschluss.</Langtext>
+                      <Menge>2,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 350</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Zirkulationspumpe, elektronisch</Kurztext>
+                      <Langtext>Zirkulationspumpe, elektronisch geregelt, einschließlich Montage und elektrischem Anschluss.</Langtext>
+                      <Menge>6,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 350</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Sicherheitsventil 1 Zoll</Kurztext>
+                      <Langtext>Sicherheitsventil, 1 Zoll, einschließlich Einbau in die Sicherheitsgruppe.</Langtext>
+                      <Menge>12,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 350</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Ausdehnungsgefäß 35l</Kurztext>
+                      <Langtext>Ausdehnungsgefäß, 35 Liter, einschließlich Montage und Einstellung des Vordrucks.</Langtext>
+                      <Menge>4,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 350</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="36" Bezeichnung="Wärmeverteilung">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Verteilung und Abgabe">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Heizkörper, Typ 22, 600x1000</Kurztext>
+                      <Langtext>Heizkörper, Typ 22, 600x1000mm, einschließlich Montage und Anschluss an die Vor- und Rücklaufleitung.</Langtext>
+                      <Menge>120,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 360</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Heizkörper, Typ 21, 500x800</Kurztext>
+                      <Langtext>Heizkörper, Typ 21, 500x800mm, einschließlich Montage und Anschluss.</Langtext>
+                      <Menge>80,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 360</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Heizkreisverteiler, 6-fach</Kurztext>
+                      <Langtext>Heizkreisverteiler, 6-fach, für Flächenheizung, einschließlich Montage im Verteilerkasten.</Langtext>
+                      <Menge>10,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 360</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Fernwärmeübergabestation 100kW</Kurztext>
+                      <Langtext>Fernwärmeübergabestation, 100kW, einschließlich Lieferung, Montage und Inbetriebnahme.</Langtext>
+                      <Menge>1,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 360</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Thermostatventil, Danfoss</Kurztext>
+                      <Langtext>Thermostatventil für Heizkörper, einschließlich Einbau und Einstellung.</Langtext>
+                      <Menge>200,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 360</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Heizungsrohr, Mehrschichtverbund 16mm</Kurztext>
+                      <Langtext>Heizungsrohr aus Mehrschichtverbund, 16mm, einschließlich Verlegung und Anschluss.</Langtext>
+                      <Menge>2500,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HT 360</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="03" Bezeichnung="Sanitär">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="62" Bezeichnung="Wasseranlagen">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Leitungen">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Trinkwasserleitung, Kupfer 22mm</Kurztext>
+                      <Langtext>Trinkwasserleitung aus Kupfer, 22mm, einschließlich Verlegung, Löten und Druckprüfung.</Langtext>
+                      <Menge>1500,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HT 620</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Trinkwasserleitung, Kupfer 15mm</Kurztext>
+                      <Langtext>Trinkwasserleitung aus Kupfer, 15mm, einschließlich Verlegung und Anschluss an Entnahmestellen.</Langtext>
+                      <Menge>3000,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HT 620</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Abwasserleitung, HT 110mm</Kurztext>
+                      <Langtext>Abwasserleitung aus HT-Kunststoff, 110mm, einschließlich Verlegung, Gefälleherstellung und Dichtheitsprüfung.</Langtext>
+                      <Menge>450,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HT 620</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Abwasserleitung, HT 75mm</Kurztext>
+                      <Langtext>Abwasserleitung aus HT-Kunststoff, 75mm, einschließlich Verlegung und Anschluss.</Langtext>
+                      <Menge>300,000</Menge>
+                      <Einheit>m</Einheit>
+                      <LBRef>LB-HT 620</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Trinkwasser-Hauptabsperrung</Kurztext>
+                      <Langtext>Trinkwasser-Hauptabsperrung, einschließlich Einbau im Hausanschlussraum.</Langtext>
+                      <Menge>4,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 620</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Wasserzähler, DN20</Kurztext>
+                      <Langtext>Wasserzähler, DN20, einschließlich Einbau und Anschluss an die Trinkwasserleitung.</Langtext>
+                      <Menge>4,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 620</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="63" Bezeichnung="Sanitäre Einrichtungen">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Sanitärgegenstände">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>WC-Tiefspüler, wandhängend</Kurztext>
+                      <Langtext>WC-Tiefspüler, wandhängend, einschließlich Spülkasten, Montage und Anschluss an Abwasser und Trinkwasser.</Langtext>
+                      <Menge>40,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 630</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Grundposition">
+                      <Kurztext>Waschtisch 60cm, mit Armatur</Kurztext>
+                      <Langtext>Waschtisch, 60cm, einschließlich Armatur, Siphon, Montage und Anschluss.</Langtext>
+                      <Menge>40,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 630</LBRef>
+                    </Position>
+                    <Position Nr="03" Positionsart="Grundposition">
+                      <Kurztext>Dusche, bodengleich, 100x100</Kurztext>
+                      <Langtext>Bodengleiche Dusche, 100x100cm, einschließlich Duschtasse, Ablauf und Duscharmatur.</Langtext>
+                      <Menge>20,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 630</LBRef>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition">
+                      <Kurztext>Urinal mit Spülautomatik</Kurztext>
+                      <Langtext>Urinal mit berührungsloser Spülautomatik, einschließlich Montage und Anschluss.</Langtext>
+                      <Menge>15,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 630</LBRef>
+                    </Position>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Handwaschbecken, klein</Kurztext>
+                      <Langtext>Handwaschbecken, klein, einschließlich Armatur und Anschluss an die Wasserleitung.</Langtext>
+                      <Menge>25,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 630</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Einhandmischbatterie</Kurztext>
+                      <Langtext>Einhandmischbatterie für Waschtisch, einschließlich Montage und Anschluss.</Langtext>
+                      <Menge>45,000</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 630</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+  </Hauptgruppen>
+</ONLV>

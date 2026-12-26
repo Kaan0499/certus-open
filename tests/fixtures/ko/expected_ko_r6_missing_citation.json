@@ -1,0 +1,16 @@
+{
+  "fixture": "ko_r6_missing_citation.json",
+  "triggered_rule": {
+    "rule": "R6",
+    "code": "PROVENANCE_MISSING_CITATION",
+    "severity": "KO",
+    "domain": "provenance",
+    "rule_reference": "PRD Grounding: no citation = ungrounded = never downstream; spec/contracts/priced.py provenance rule"
+  },
+  "violation_count": 1,
+  "position_number": "01.01.01.01.01",
+  "field_path": "positions[0].citation",
+  "export_blocked": true,
+  "assert_exportable_raises": true,
+  "note": "The plv position has origin=SUPPLIER_QUOTE but citation=None -> one R6 KO with field_path positions[0].citation. The sibling case (citation set, source_quote_id=None) fires the same code with field_path positions[0].source_quote_id. HISTORICAL/ESTIMATE origins route through reviewed_by and must NOT fire R6."
+}

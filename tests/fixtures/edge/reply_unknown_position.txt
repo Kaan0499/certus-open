@@ -1,0 +1,14 @@
+# DOCLING_EXPORT v1
+source_document_id: src_edge_unknownpos_0001
+source_format: pdf
+---- page 1 ----
+Angebot - Referenz TknUnkn0wnP0sition99n0t1nLvW4r1needyZ
+
+Pos.            Bezeichnung                    Menge      EH    EP       Gesamt
+99.99.99.99.01  Fundamenterder nachziehen      120,000    m     18,50    2.220,00
+01.01.03.01.01  Aushub maschinell             250,000    m3     8,90    2.225,00
+
+Gesamtsumme: EUR 4.445,00
+
+Mit freundlichen Grüßen
+Belgor Baugesellschaft m.b.H.

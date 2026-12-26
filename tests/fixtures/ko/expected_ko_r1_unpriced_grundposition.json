@@ -1,0 +1,17 @@
+{
+  "fixture": "ko_r1_unpriced_grundposition.json",
+  "triggered_rule": {
+    "rule": "R1",
+    "code": "COMPLETENESS_UNPRICED_MANDATORY",
+    "severity": "KO",
+    "domain": "completeness",
+    "rule_reference": "OENORM A 2063 (Angebot: jede Position erhält einen Einheitspreis); BVergG 2018 §127 Abs 1 Z 4 (Inhalt der Angebote: Preise je Position; Erläuterungspflicht bei fehlendem Preis); §141 Abs 1 Z 7 (Ausscheiden unvollständiger/unbehebbarer Angebote) [CONFIRM-C8]; Certus-Hausregel: unbepreiste Pflichtposition = KO ohne Ausnahme (strenger als §127 Abs 1 Z 4)"
+  },
+  "violation_count": 1,
+  "position_number": "01.01.02.01.01",
+  "observed": "no Einheitspreis",
+  "expected": "unit_price set",
+  "export_blocked": true,
+  "assert_exportable_raises": true,
+  "note": "The mandatory Grundposition 01.01.02.01.01 is in unpriced_ids and absent from the plv -> exactly 1 R1 KO. The unpriced Eventualposition 01.01.03.01.01 must NOT fire R1 (it is optional; R14 INFO instead)."
+}

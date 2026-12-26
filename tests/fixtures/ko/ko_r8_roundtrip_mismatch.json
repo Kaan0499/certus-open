@@ -1,0 +1,26 @@
+{
+  "fixture": "ko_r8_roundtrip_mismatch",
+  "rule": "R8",
+  "code": "ROUNDTRIP_PARSE",
+  "bypass": false,
+  "description": "The export must round-trip: the reparsed StructuredTender must be equivalent to the source per the DESIGN.md section 6 predicate. Here the reparsed tender is missing position 01.01.02.01.01 (dropped during export). compare_round_trip must emit one R8 KO for the missing position, with observed/expected naming the difference.",
+  "source_tender": {
+    "tender_id": "tnd_r8_0001",
+    "title": "Dachsanierung Feuerwehrhaus Vöcklabruck",
+    "source_document_id": "src_r8_tender_0001",
+    "onlv_version": "1.0",
+    "positions": [
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Eindeckung Biberschwanz", "langtext": "Dachflaeche", "quantity": "220.000", "unit": "m2", "item_type": "Grundposition", "is_z_position": false},
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "02", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Dachlatte 50/70", "langtext": "Lattenunterbau", "quantity": "220.000", "unit": "m", "item_type": "Grundposition", "is_z_position": false}
+    ]
+  },
+  "reparsed_tender": {
+    "tender_id": "tnd_r8_0001",
+    "title": "Dachsanierung Feuerwehrhaus Vöcklabruck",
+    "source_document_id": "src_r8_tender_0001",
+    "onlv_version": "1.0",
+    "positions": [
+      {"hauptgruppe": "01", "obergruppe": "01", "leistungsgruppe": "01", "unterleistungsgruppe": "01", "ordinal": "01", "kurztext": "Eindeckung Biberschwanz", "langtext": "Dachflaeche", "quantity": "220.000", "unit": "m2", "item_type": "Grundposition", "is_z_position": false}
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+# DOCLING_EXPORT v1
+source_document_id: src_multi_currency_0001
+source_format: pdf
+---- page 1 ----
+GRUBON TIEFBAU GMBH
+Industriestrasse 12, 4600 Wels
+Angebot Nr. 2026-0077  |  Datum: 01.08.2026
+Referenz: Qz9Yw2Xv5Bn8Mk1Lp4Hj7Gf0Ds3Rt6Ua
+Einige Positionen in USD kalkuliert (Wechselkurs 1 EUR = 1.08 USD):
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+01.01.01.01.01   Aushub Maschinell                      250,000  m3        8,50     2.125,00
+01.01.01.01.02   Sonderbodensondierung                   10,000  m2       12,00       120,00
+01.01.02.03.01   Stahlbeton C25/30                       45,500  m3      185,00     8.417,50
+01.01.02.03.02   Betonpumpenzuschlag                     45,500  m3       11,50       523,25
+02.01.01.01.01   Pauschal fuer Gehwegpflaster             1,000  PA    3.500,00     3.500,00
+02.01.01.01.02   Spezialpflaster Naturstein             120,000  m2       35,00     4.200,00
+Summe netto (EUR-Positionen)                                14.042,50
+USD-Positionen: 120,00 / 523,25 / 4.200,00 (nicht konvertiert)

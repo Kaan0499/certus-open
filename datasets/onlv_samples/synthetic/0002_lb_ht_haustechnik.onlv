@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONLV version="A2063" sprachcode="de">
+  <Kopf>
+    <Bezeichnung>Elektrotechnik und Gebaeudeautomation Klagenfurt</Bezeichnung>
+    <Auftraggeber>Stadt Wien - MA 29</Auftraggeber>
+    <Waehrung>EUR</Waehrung>
+  </Kopf>
+  <Hauptgruppen>
+    <Hauptgruppe Nr="01" Bezeichnung="Gebaeudeautomation">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Waermeversorgung">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Sanitaerobjekte">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Abwasser">
+                  <Positionen>
+                    <Position Nr="01" Positionsart="Grundposition">
+                      <Kurztext>Heizkoerper Typ 22</Kurztext>
+                      <Menge>490,315</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 070</LBRef>
+                    </Position>
+                    <Position Nr="02" Positionsart="Zuschlagsposition">
+                      <Kurztext>Zuschlag fuer Position 01</Kurztext>
+                      <Menge>172,481</Menge>
+                      <Einheit>Stk</Einheit>
+                      <Basis>01.01.01.01.01</Basis>
+                      <ZuschlagProzent>18,23</ZuschlagProzent>
+                    </Position>
+                    <Position Nr="03" Positionsart="Pauschalposition">
+                      <Kurztext>Pauschal fuer die komplette ULG</Kurztext>
+                      <Menge>1,000</Menge>
+                      <Einheit>PA</Einheit>
+                    </Position>
+                    <Position Nr="04" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Kabeltrasse</Kurztext>
+                      <Langtext>Frei formulierte Leistung: Umfang und Ausfuehrung gem. Leistungsbeschreibung. Regiearbeiten und Nebenkosten sind eingerechnet.</Langtext>
+                      <Menge>91,843</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Heizkoerperanlagen">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Unterverteilung</Kurztext>
+                      <Menge>271,597</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 250</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Waschtisch mit Unterbau</Kurztext>
+                      <Menge>159,218</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Unterverteilung</Kurztext>
+                      <Menge>360,274</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 035</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Rohrleitungen">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Zuluftsystem">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Eventualposition">
+                      <Kurztext>Leitungsschutzschalter</Kurztext>
+                      <Menge>36,553</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>WC-Tiefspueler</Kurztext>
+                      <Menge>470,760</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Kabeltrasse</Kurztext>
+                      <Menge>155,712</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-HT 387</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Kabelverlegung">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Rauchwarnmelder</Kurztext>
+                      <Menge>81,144</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 504</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Waschtisch mit Unterbau</Kurztext>
+                      <Menge>283,624</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 989</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Rohrleitung PE-X</Kurztext>
+                      <Menge>64,444</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-HT 261</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Wasserinstallation">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Rohrleitungen">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Zuluftsystem">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Heizkoerper Typ 22</Kurztext>
+                      <Menge>407,820</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 180</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>WC-Tiefspueler</Kurztext>
+                      <Menge>265,465</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 520</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Leitungsschutzschalter</Kurztext>
+                      <Menge>485,906</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 485</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Abwasser">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Lueftungskanal verzinkt</Kurztext>
+                      <Menge>92,556</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HT 514</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Waermepumpen-Ausseneinheit</Kurztext>
+                      <Menge>184,758</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 654</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Waermepumpen-Ausseneinheit</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Waermepumpen-Ausseneinheit. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>70,282</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Meldeanlagen">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Automatisierungsstation">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Rohrleitung PE-X</Kurztext>
+                      <Menge>5,369</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-HT 749</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Unterverteilung</Kurztext>
+                      <Menge>1,003</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 884</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Unterverteilung</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Unterverteilung. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>184,313</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Heizkoerperanlagen">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Waschtisch mit Unterbau</Kurztext>
+                      <Menge>374,446</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 581</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Waermepumpen-Ausseneinheit</Kurztext>
+                      <Menge>160,424</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 531</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Leitungsschutzschalter</Kurztext>
+                      <Menge>240,148</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+    <Hauptgruppe Nr="02" Bezeichnung="Sanitaertechnik">
+      <Obergruppen>
+        <Obergruppe Nr="01" Bezeichnung="Schwachstrom">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Sanitaerobjekte">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Automatisierungsstation">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Kabeltrasse</Kurztext>
+                      <Menge>340,407</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-HT 867</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Heizkoerper Typ 22</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Heizkoerper Typ 22. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>335,401</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Waschtisch mit Unterbau</Kurztext>
+                      <Menge>151,349</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Zuluftsystem">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Lueftungskanal verzinkt</Kurztext>
+                      <Menge>425,594</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HT 734</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Leitungsschutzschalter</Kurztext>
+                      <Menge>240,817</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 794</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Leitungsschutzschalter</Kurztext>
+                      <Menge>406,580</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 657</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Kanaele">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Kalt- und Warmwasser">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Heizkoerper Typ 22</Kurztext>
+                      <Menge>233,894</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 947</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Waschtisch mit Unterbau</Kurztext>
+                      <Menge>125,512</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 306</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Rauchwarnmelder</Kurztext>
+                      <Menge>275,932</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 824</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Automatisierungsstation">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Rauchwarnmelder</Kurztext>
+                      <Menge>75,364</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 800</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Eventualposition">
+                      <Kurztext>Leitungsschutzschalter</Kurztext>
+                      <Menge>372,311</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Kabeltrasse</Kurztext>
+                      <Menge>219,477</Menge>
+                      <Einheit>lfm</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+        <Obergruppe Nr="02" Bezeichnung="Starkstrom">
+          <Leistungsgruppen>
+            <Leistungsgruppe Nr="01" Bezeichnung="Kanaele">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Abwasser">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Rauchwarnmelder</Kurztext>
+                      <Menge>353,645</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 338</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Unterverteilung</Kurztext>
+                      <Menge>84,114</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 887</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Rauchwarnmelder</Kurztext>
+                      <Menge>380,142</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 603</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Heizkoerperanlagen">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition" ZPos="1">
+                      <Kurztext>Rauchwarnmelder</Kurztext>
+                      <Langtext>Frei formulierte Z-Position: Rauchwarnmelder. Umfang laut Sonderbeschreibung.</Langtext>
+                      <Menge>229,700</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Lueftungskanal verzinkt</Kurztext>
+                      <Menge>128,395</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HT 914</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>WC-Tiefspueler</Kurztext>
+                      <Menge>454,443</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+            <Leistungsgruppe Nr="02" Bezeichnung="Heizkoerper">
+              <Unterleistungsgruppen>
+                <Unterleistungsgruppe Nr="01" Bezeichnung="Zuluftsystem">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Waschtisch mit Unterbau</Kurztext>
+                      <Menge>179,536</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 548</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Waermepumpen-Ausseneinheit</Kurztext>
+                      <Menge>176,580</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 257</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Eventualposition">
+                      <Kurztext>Rauchwarnmelder</Kurztext>
+                      <Menge>354,484</Menge>
+                      <Einheit>Stk</Einheit>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+                <Unterleistungsgruppe Nr="02" Bezeichnung="Abwasser">
+                  <Positionen>
+                    <Position Nr="05" Positionsart="Grundposition">
+                      <Kurztext>Heizkoerper Typ 22</Kurztext>
+                      <Menge>428,801</Menge>
+                      <Einheit>Stk</Einheit>
+                      <LBRef>LB-HT 410</LBRef>
+                    </Position>
+                    <Position Nr="06" Positionsart="Grundposition">
+                      <Kurztext>Rohrleitung PE-X</Kurztext>
+                      <Menge>470,887</Menge>
+                      <Einheit>lfm</Einheit>
+                      <LBRef>LB-HT 838</LBRef>
+                    </Position>
+                    <Position Nr="07" Positionsart="Grundposition">
+                      <Kurztext>Lueftungskanal verzinkt</Kurztext>
+                      <Menge>353,493</Menge>
+                      <Einheit>m2</Einheit>
+                      <LBRef>LB-HT 404</LBRef>
+                    </Position>
+                  </Positionen>
+                </Unterleistungsgruppe>
+              </Unterleistungsgruppen>
+            </Leistungsgruppe>
+          </Leistungsgruppen>
+        </Obergruppe>
+      </Obergruppen>
+    </Hauptgruppe>
+  </Hauptgruppen>
+</ONLV>

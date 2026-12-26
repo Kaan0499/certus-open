@@ -1,0 +1,16 @@
+# DOCLING_EXPORT v1
+source_document_id: src_extra_mixed_0001
+source_format: pdf
+---- page 1 ----
+BELGOR BAUGESELLSCHAFT M.B.H.
+Angebot Nr. 2026-0301  |  Datum: 01.08.2026
+Referenz: Qm7Rx4tK2nP8wJv5Ld9Xf3Yh6Bz1Ce0Sg
+Angebot wie angefragt - teilweise Preise verfuegbar:
+Pos.        Bezeichnung                       Menge     EH   EP        Gesamt
+01.01.03.01.01  Aushub Maschinell             250,000   m3   8,50      2.125,00
+01.01.03.01.02  Sonderbodensondierung         10,000    m2   --        --
+01.01.07.03.01  Stahlbeton C25/30             45,500    m3   185,00    8.417,50
+01.01.07.03.02  Betonpumpenzuschlag           45,500    m3   --        --
+02.01.13.01.01  Pauschal fuer Gehwegpflaster   1,000     PA   3.500,00  3.500,00
+Summe netto verfuegbarer Positionen                     14.042,50
+Hinweis: Fuer Positionen mit '--' bitten wir um gesonderte Anfrage.

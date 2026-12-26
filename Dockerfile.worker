@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1
+# Certus background worker image.
+#
+# Identical build to the backend API image (Dockerfile) - same editable
+# install, same non-root user. Only the CMD differs. `app.jobs.worker` is
+# created by WS-P6; because the CMD is a runtime string (not a build-time
+# import), the image builds fine before that module exists. The container
+# will fail at *runtime* until app/jobs/worker.py lands - that is expected
+# and tracked as a WS-P6 dependency, not a build error here.
+
+FROM python:3.12-slim AS base
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+COPY pyproject.toml ./
+COPY app ./app
+COPY core ./core
+COPY domains ./domains
+COPY spec ./spec
+COPY db ./db
+
+RUN pip install --no-cache-dir -e .
+
+RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin certus \
+    && chown -R certus:certus /app
+USER certus
+
+CMD ["python", "-m", "app.jobs.worker"]

@@ -1,0 +1,34 @@
+{
+  "fixture": "reply_wrong_anchor.txt",
+  "purpose": "Two pages with the SAME positions at DIFFERENT prices. The extractor may anchor the citation to page 1 (old prices) when the correct values are on page 2 (corrected prices).",
+  "source_document_id": "src_extra_wronganchor_0001",
+  "source_format": "pdf",
+  "token": "Wf2Px7Lm4Kt9Rh5Bj8Nq3Yd6Gs1Vc0Ea",
+  "request_id": "req_extra_wronganchor_0001",
+  "tender_id": "tnd_neubau_linz_001",
+  "package_id": "pkg_rohbau_001",
+  "supplier_id": "sup_belgor_bau_001",
+  "expected_status": "parsed",
+  "expected_grounded_lines": [
+    {
+      "position_number": "01.01.03.01.01",
+      "unit_price": "9.20",
+      "quantity": "250.000",
+      "unit": "m3",
+      "total_price": "2300.00",
+      "citation_page": 2,
+      "note": "correct price from page 2 (9.20 not 8.50 from page 1)"
+    },
+    {
+      "position_number": "01.01.07.03.01",
+      "unit_price": "190.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "total_price": "8645.00",
+      "citation_page": 2,
+      "note": "correct price from page 2 (190 not 185 from page 1)"
+    }
+  ],
+  "expected_stated_total": "10945.00",
+  "note": "The supplier sends a correction: page 1 has OLD prices (8.50, 185.00) and page 2 has CORRECTED prices (9.20, 190.00). The extractor MUST anchor citations to page 2 (the corrected version), not page 1 (the outdated version). If the extractor picks page 1, the citation evidence is factually wrong even though technically grounded. This is a citation-quality adversarial case: the citation exists but points to the wrong page. The stated_total 10945.00 matches page 2 prices (2300 + 8645 = 10945). If page 1 prices were used, stated_total would NOT match (2125 + 8417.50 = 10542.50 vs stated 10945.00)."
+}

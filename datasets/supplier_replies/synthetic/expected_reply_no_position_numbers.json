@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "token": "Fg5Hj7Kz9Xc1Vb3Nm6Qw8Er0Ty2Ui4Op6",
+  "source_document_id": "src_no_numbers_0001",
+  "source_format": "pdf",
+  "quote": {
+    "status": "parsed",
+    "valid_until": null,
+    "currency": "EUR",
+    "nachlass_percent": null,
+    "stated_total": "10694.50",
+    "conditions": [],
+    "decline_reason": null
+  },
+  "lines": [
+    {
+      "raw_line_id": "p1-L7",
+      "source_text": "                 Aushub Maschinell                      250,000  m3        8,50     2.125,00",
+      "position_number": "01.01.01.01.01",
+      "unit_price": "8.50",
+      "quantity": "250.000",
+      "unit": "m3",
+      "line_total": "2125.00",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.6,
+      "citation": {
+        "source_document_id": "src_no_numbers_0001",
+        "page": 1,
+        "clause": "L7",
+        "snippet": "                 Aushub Maschinell                      250,000  m3        8,50     2.125,00"
+      },
+      "notes": "keine Positionsnummer angegeben; Zuordnung nur ueber Beschreibung - menschliche Bestaetigung erforderlich (kein Auto-Select)"
+    },
+    {
+      "raw_line_id": "p1-L8",
+      "source_text": "                 Sonderbodensondierung                   10,000  m2       15,20       152,00",
+      "position_number": "01.01.01.01.02",
+      "unit_price": "15.20",
+      "quantity": "10.000",
+      "unit": "m2",
+      "line_total": "152.00",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.6,
+      "citation": {
+        "source_document_id": "src_no_numbers_0001",
+        "page": 1,
+        "clause": "L8",
+        "snippet": "                 Sonderbodensondierung                   10,000  m2       15,20       152,00"
+      },
+      "notes": "keine Positionsnummer angegeben; Zuordnung nur ueber Beschreibung - menschliche Bestaetigung erforderlich (kein Auto-Select)"
+    },
+    {
+      "raw_line_id": "p1-L9",
+      "source_text": "                 Stahlbeton C25/30                       45,500  m3      185,00     8.417,50",
+      "position_number": "01.01.02.03.01",
+      "unit_price": "185.00",
+      "quantity": "45.500",
+      "unit": "m3",
+      "line_total": "8417.50",
+      "lead_time_days": null,
+      "alternative": false,
+      "confidence": 0.6,
+      "citation": {
+        "source_document_id": "src_no_numbers_0001",
+        "page": 1,
+        "clause": "L9",
+        "snippet": "                 Stahlbeton C25/30                       45,500  m3      185,00     8.417,50"
+      },
+      "notes": "keine Positionsnummer angegeben; Zuordnung nur ueber Beschreibung - menschliche Bestaetigung erforderlich (kein Auto-Select)"
+    }
+  ],
+  "unmapped": []
+}

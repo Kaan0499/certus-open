@@ -1,0 +1,28 @@
+name: Feature / change request
+description: Propose a change to behavior, tooling, or docs.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What can't you do today? Who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The approach you'd take, and alternatives considered.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints acknowledged
+      options:
+        - label: Does not touch spec/contracts/ (frozen) — or an ADR is attached
+        - label: Adds no new runtime dependency (light-dependency contract) — or an ADR is attached
+        - label: Behavior change comes with tests
+    validations:
+      required: true

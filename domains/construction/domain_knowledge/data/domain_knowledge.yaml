@@ -1,0 +1,554 @@
+# Certus domain-knowledge corpus (ARCHITECTURE_v3.1 D2 seed ingestion).
+#
+# Source of truth: DOMAIN_KNOWLEDGE_BASE.md v1.0 (2026-09-01) — the verified
+# disposal-domain research. Transcribed per
+# its §7 machine-readable schema. Confidence legend (KB):
+#   HIGH   = directly verifiable primary-source fact
+#   MEDIUM = authoritative secondary source / official guidance
+#   LOW    = estimate / derived value / trade rule-of-thumb
+#   UNKNOWN= not verified; explicitly flagged (never guessed)
+#
+# Every row carries the KB's confidence tag. Rows the KB flags "verify" keep
+# that flag in ``note`` — nothing here upgrades a claim the source did not.
+#
+# Market switch (P1b): every regulation + class row carries ``market`` —
+# "de" (German federal rules: EBV, LAGA/M20, TR Boden, DepV, AltholzV) or
+# "at" (Austrian: OEBRV). classify/veto resolve rows per org market; the
+# default market is "at" (core/organizations.DEFAULT_MARKET).
+version: "1.0"
+
+regulations:
+  - system: "EBV"
+    ref: "EBV-2023"
+    effective_from: "2023-08-01"
+    market: de
+    confidence: HIGH
+    note: "Ersatzbaustoffverordnung (Mantelverordnung package); in force 2023-08-01 [HIGH]."
+  - system: "LAGA/M20"
+    ref: "M20 Einbauklassen"
+    effective_from: "2000-01-01"
+    market: de
+    confidence: MEDIUM
+    note: "Pre-EBV legacy basis of the Z-Klassen (arbitrary start date)."
+  - system: "LAGA/TRB"
+    ref: "TR Boden 1988"
+    effective_from: "1988-01-01"
+    market: de
+    confidence: MEDIUM
+    note: "Technische Regeln Boden 1988 (pre-EBV)."
+  - system: "LAGA/TRB"
+    ref: "TR Boden 1997"
+    effective_from: "1997-01-01"
+    market: de
+    confidence: MEDIUM
+    note: "Technische Regeln Boden 1997 (pre-EBV)."
+  - system: "LAGA/TRB"
+    ref: "TR Boden 2003"
+    effective_from: "2003-01-01"
+    market: de
+    confidence: MEDIUM
+    note: "Technische Regeln Boden 2003 (pre-EBV)."
+  - system: "DepV"
+    ref: "Deponieverordnung"
+    effective_from: "2009-07-16"
+    market: de
+    confidence: MEDIUM
+    note: "DepV 2009 — exact effective date flagged verify against gesetze-im-internet.de (KB §8.8)."
+  - system: "AltholzV"
+    ref: "Altholzverordnung"
+    effective_from: "2002-12-01"
+    market: de
+    confidence: MEDIUM
+    note: "Exact effective date flagged verify against gesetze-im-internet.de (KB §8.8)."
+  - system: "OEBRV"
+    ref: "OeBRV vor-EBV Z-Nomenklatur"
+    effective_from: "2000-01-01"
+    market: at
+    confidence: MEDIUM
+    note: "Austrian/alt Z nomenclature kept from the minimal D2 seed; LAGA M20 covers the German Z-set."
+
+classes:
+  # --- EBV 2023 (real class set; KB §1.1) [market: de] ----------------------
+  - system: "EBV"
+    code: "BM-0"
+    label: "Inertes Bodenmaterial (allgemeines Bodenmaterial)"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+  - system: "EBV"
+    code: "BM-0*"
+    label: "Leicht belastetes Bodenmaterial"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+  - system: "EBV"
+    code: "BM-F1"
+    label: "Bodenmaterial mit funktionaler Begrenzung F1"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+  - system: "EBV"
+    code: "BM-F2"
+    label: "Bodenmaterial mit funktionaler Begrenzung F2"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+  - system: "EBV"
+    code: "BM-F3"
+    label: "Höchstbelastete Bodenmaterial-Klasse"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+  - system: "EBV"
+    code: "RC-1"
+    label: "Recycling-Baustoff höchste Qualität (tragend/konstruktiv)"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+  - system: "EBV"
+    code: "RC-2"
+    label: "Recycling-Baustoff mittlerer Qualität"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+  - system: "EBV"
+    code: "RC-3"
+    label: "Recycling-Baustoff niedriger Qualität (ungebundene Tragschichten)"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+  # --- EBV alias bridge (KB 'Key correction': keep BM-1/2/3 as aliases) -----
+  - system: "EBV"
+    code: "BM-1"
+    label: "Bauschutt Recycling-Baustoff"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    alias_of: "BM-F1"
+    confidence: MEDIUM
+    note: "Alias bridge from the minimal D2 seed (Z1 → BM-1 ≈ BM-F1, KB §2.3)."
+  - system: "EBV"
+    code: "BM-2"
+    label: "Ausgebauter Asphalt Recycling-Baustoff"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    alias_of: "BM-F2"
+    confidence: MEDIUM
+    note: "Alias bridge from the minimal D2 seed (Z2 → BM-2 ≈ BM-F2, KB §2.3)."
+  - system: "EBV"
+    code: "BM-3"
+    label: "Bodenaushub Boden-Stein-Gemisch"
+    effective_from: "2023-08-01"
+    obsolete_from: null
+    market: de
+    confidence: MEDIUM
+    note: "Alias bridge from the minimal D2 seed; no Z-predecessor mapping stated in KB §2.3."
+  # --- LAGA M20 Z-Klassen [market: de] (superseded by EBV; KB §1.3, §2.1) ---
+  - system: "LAGA/M20"
+    code: "Z0"
+    label: "LAGA M20 Einbauklasse Z0"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "BM-0"
+    confidence: MEDIUM
+  - system: "LAGA/M20"
+    code: "Z0*"
+    label: "LAGA M20 Einbauklasse Z0*"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "BM-0*"
+    confidence: MEDIUM
+  - system: "LAGA/M20"
+    code: "Z1"
+    label: "LAGA M20 Einbauklasse Z1"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "BM-F1"
+    confidence: MEDIUM
+  - system: "LAGA/M20"
+    code: "Z1.1"
+    label: "LAGA M20 Einbauklasse Z1.1"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "BM-F1"
+    confidence: LOW
+    note: "Precise Z1.1 mapping is a KB must-verify (§2.3)."
+  - system: "LAGA/M20"
+    code: "Z1.2"
+    label: "LAGA M20 Einbauklasse Z1.2 (kontaminierter Boden)"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "BM-F1"
+    confidence: LOW
+    note: "KB §2.3 must-verify; §3.1 pairs Z1.2 with BM-F3 for contaminated-soil routes."
+  - system: "LAGA/M20"
+    code: "Z2"
+    label: "LAGA M20 Einbauklasse Z2"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "BM-F2"
+    confidence: MEDIUM
+  # --- TR Boden [market: de] (superseded with EBV; KB §1.3, §2.1 [HIGH]) ----
+  - system: "LAGA/TRB"
+    code: "TRB-1988"
+    label: "Technische Regeln Boden 1988"
+    effective_from: "1988-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "EBV Anlage 1"
+    confidence: HIGH
+  - system: "LAGA/TRB"
+    code: "TRB-1997"
+    label: "Technische Regeln Boden 1997"
+    effective_from: "1997-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "EBV Anlage 1"
+    confidence: HIGH
+  - system: "LAGA/TRB"
+    code: "TRB-2003"
+    label: "Technische Regeln Boden 2003"
+    effective_from: "2003-01-01"
+    obsolete_from: "2023-08-01"
+    market: de
+    superseded_by: "EBV Anlage 1"
+    confidence: HIGH
+  # --- AltholzV [market: de] (current; KB §1.4 [HIGH] against statute) ------
+  - system: "AltholzV"
+    code: "A I"
+    label: "Naturbelassenes oder nur mechanisch bearbeitetes Altholz"
+    effective_from: "2002-12-01"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+  - system: "AltholzV"
+    code: "A II"
+    label: "Verleimt, gestrichen, beschichtet oder lackiert ohne Holzschutzmittel"
+    effective_from: "2002-12-01"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+  - system: "AltholzV"
+    code: "A III"
+    label: "Altholz mit halogenorganischen Verbindungen in der Beschichtung, ohne Holzschutzmittel"
+    effective_from: "2002-12-01"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+  - system: "AltholzV"
+    code: "A IV"
+    label: "Mit Holzschutzmitteln behandeltes Altholz (z.B. Bahnschwellen)"
+    effective_from: "2002-12-01"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+  - system: "AltholzV"
+    code: "PCB-Altholz"
+    label: "PCB-haltiges Altholz"
+    effective_from: "2002-12-01"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+    note: "SEPARATE category per PCB/PCT-Abfallverordnung — NOT A IV (KB §1.4); Beseitigung (Sondermüll)."
+  # --- DepV Deponieklassen [market: de] (current; KB §1.5 [HIGH]) -----------
+  - system: "DepV"
+    code: "DK 0"
+    label: "Deponieklasse 0 (inert)"
+    effective_from: "2009-07-16"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+  - system: "DepV"
+    code: "DK I"
+    label: "Deponieklasse I (leicht belastete mineralische Abfälle)"
+    effective_from: "2009-07-16"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+  - system: "DepV"
+    code: "DK II"
+    label: "Deponieklasse II"
+    effective_from: "2009-07-16"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+  - system: "DepV"
+    code: "DK III"
+    label: "Deponieklasse III (gefährliche Abfälle)"
+    effective_from: "2009-07-16"
+    obsolete_from: null
+    market: de
+    confidence: HIGH
+  # --- OEBRV [market: at] (kept from the minimal D2 seed) -------------------
+  - system: "OEBRV"
+    code: "Z-1"
+    label: "Z 1 vor-EBV OeBRV Klasse"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: at
+    confidence: MEDIUM
+  - system: "OEBRV"
+    code: "Z-2"
+    label: "Z 2 vor-EBV OeBRV-Klasse"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: at
+    confidence: MEDIUM
+  - system: "OEBRV"
+    code: "Z-3"
+    label: "Z 3 vor-EBV OeBRV-Klasse"
+    effective_from: "2000-01-01"
+    obsolete_from: "2023-08-01"
+    market: at
+    confidence: MEDIUM
+
+synonyms:
+  # KB §6.1 [MEDIUM] — term lists per canonical material term.
+  - canonical: "Abbruch"
+    terms: ["Abbruch", "Rückbau", "Demontage", "Totalabbruch", "Teilabbruch", "Abbrucharbeiten"]
+    confidence: MEDIUM
+  - canonical: "Bodenaushub"
+    terms: ["Bodenaushub", "Abtrag", "Abraum", "Erdarbeiten", "Oberboden"]
+    confidence: MEDIUM
+  - canonical: "Bauschutt"
+    terms: ["Bauschutt", "Bauabbruch", "Abbruchmaterial", "Bauschuttgemisch"]
+    confidence: MEDIUM
+  - canonical: "Betonabbruch"
+    terms: ["Betonabbruch", "Altbeton", "Betonschutt"]
+    confidence: MEDIUM
+  - canonical: "Entsorgung"
+    terms: ["Entsorgung", "Abtransport", "Abfuhr", "Beseitigung", "Verwertung", "Deponiegebühr"]
+    confidence: MEDIUM
+
+canonical_class_map:
+  # Bridge canonical material term -> seed alias class whose curated label
+  # already carries the term (NOT a new domain claim: both labels exist in
+  # the minimal D2 seed). Unmapped canonicals stay keyword-classified.
+  Bauschutt: "BM-1"
+  Bodenaushub: "BM-3"
+
+cost_ranges:
+  # KB §5.1 gate-fee ranges (€/t, Germany 2024–2026) [MEDIUM unless noted].
+  # MARKET NOTE: these are German 2024–2026 reference corridors kept as
+  # MARKET-NEUTRAL demo corridors — they apply to BOTH markets until a
+  # researched Austrian price set exists (no AT claim is invented here).
+  - material: "Bodenaushub / unbelasteter Boden"
+    classes: ["BM-0", "Z0"]
+    eur_per_tonne_min: 5
+    eur_per_tonne_max: 15
+    confidence: MEDIUM
+  - material: "Leicht belasteter Boden"
+    classes: ["BM-0*", "Z1"]
+    eur_per_tonne_min: 15
+    eur_per_tonne_max: 40
+    confidence: MEDIUM
+  - material: "Boden Z2 / BM-F3"
+    classes: ["Z2", "BM-F3"]
+    eur_per_tonne_min: 40
+    eur_per_tonne_max: 150
+    confidence: MEDIUM
+    note: "KB: 40–150+ (open upper end)."
+  - material: "Bauschutt (Beton/Ziegel)"
+    classes: ["RC-1", "RC-2", "RC-3", "BM-1"]
+    eur_per_tonne_min: 40
+    eur_per_tonne_max: 60
+    confidence: HIGH
+  - material: "Asphalt / Straßenaufbruch"
+    classes: ["BM-2"]
+    eur_per_tonne_min: 50
+    eur_per_tonne_max: 70
+    confidence: HIGH
+  - material: "Altholz A I/A II (Verwertung)"
+    classes: ["A I", "A II"]
+    eur_per_tonne_min: -5
+    eur_per_tonne_max: 10
+    confidence: MEDIUM
+    note: "Negative bound = revenue possible (KB)."
+  - material: "Altholz A III (thermisch)"
+    classes: ["A III"]
+    eur_per_tonne_min: 50
+    eur_per_tonne_max: 80
+    confidence: MEDIUM
+  - material: "Altholz A IV"
+    classes: ["A IV"]
+    eur_per_tonne_min: 100
+    eur_per_tonne_max: 200
+    confidence: MEDIUM
+    note: "KB: 100–200+ (open upper end)."
+  - material: "Gipskarton / Gipsabfälle"
+    classes: []
+    eur_per_tonne_min: 60
+    eur_per_tonne_max: 100
+    confidence: MEDIUM
+  - material: "Gemischte Siedlungsabfälle (Restmüll)"
+    classes: []
+    eur_per_tonne_min: 100
+    eur_per_tonne_max: 200
+    confidence: MEDIUM
+    note: "KB: 100–200+ (open upper end)."
+  - material: "Asbest / Zementasbest (gefährlich)"
+    classes: []
+    eur_per_tonne_min: 300
+    eur_per_tonne_max: 600
+    confidence: MEDIUM
+    note: "KB: 300–600+ (Sonderabfall route; open upper end)."
+  - material: "Deponie DK I"
+    classes: ["DK I"]
+    eur_per_tonne_min: 80
+    eur_per_tonne_max: 180
+    confidence: MEDIUM
+  - material: "Deponie DK II"
+    classes: ["DK II"]
+    eur_per_tonne_min: 150
+    eur_per_tonne_max: 300
+    confidence: MEDIUM
+  - material: "Deponie DK III"
+    classes: ["DK III"]
+    eur_per_tonne_min: 250
+    eur_per_tonne_max: 500
+    confidence: MEDIUM
+    note: "KB: 250–500+ (open upper end)."
+
+densities:
+  # KB §6.4 t ↔ m³ proxies [MEDIUM]/[LOW]; UNKNOWN → null bounds.
+  - material: "Oberboden"
+    t_per_m3_min: 1.7
+    t_per_m3_max: 1.7
+    confidence: HIGH
+  - material: "Lehm/Ton"
+    t_per_m3_min: 1.8
+    t_per_m3_max: 2.0
+    confidence: LOW
+  - material: "Kies/Sand (trocken)"
+    t_per_m3_min: 1.6
+    t_per_m3_max: 1.6
+    confidence: LOW
+  - material: "Gewachsener Boden"
+    t_per_m3_min: null
+    t_per_m3_max: null
+    confidence: UNKNOWN
+    note: "Site-specific (KB: UNKNOWN)."
+  - material: "Bauschutt (gemischt)"
+    t_per_m3_min: 1.3
+    t_per_m3_max: 1.3
+    confidence: MEDIUM
+  - material: "Betonabbruch"
+    t_per_m3_min: 2.0
+    t_per_m3_max: 2.4
+    confidence: MEDIUM
+  - material: "Ziegelbruch"
+    t_per_m3_min: 1.6
+    t_per_m3_max: 1.8
+    confidence: MEDIUM
+  - material: "Asphalt"
+    t_per_m3_min: 2.3
+    t_per_m3_max: 2.3
+    confidence: MEDIUM
+    note: "KB: ~2.3."
+  - material: "Altholz (lose/häcksel)"
+    t_per_m3_min: 0.4
+    t_per_m3_max: 0.6
+    confidence: MEDIUM
+  - material: "Gips"
+    t_per_m3_min: 1.0
+    t_per_m3_max: 1.3
+    confidence: MEDIUM
+
+facility_registers:
+  # KB §4 Anlagen-Register (public registers, AT + DE) [MEDIUM].
+  # These are SOURCES to build the tenant facility register from — facilities
+  # themselves are tenant data (Facility.org_id); Certus geocodes its own.
+  # MARKET NOTE: the register's market is carried by the ``jurisdiction``
+  # prefix (AT-* = at, DE-* = de); no separate market tag is parsed here.
+  - name: "UBA Abfallwirtschaft"
+    jurisdiction: "DE-Federal"
+    facility_types: ["Deponie", "Baustoffrecyclinganlage"]
+    url: "https://www.umweltbundesamt.de/themen/abfall-ressourcen"
+    currency: "regular-reports"
+    confidence: MEDIUM
+  - name: "Thru.de"
+    jurisdiction: "DE-Federal"
+    facility_types: ["Deponie", "Verbrennungsanlage"]
+    url: "https://www.thru.de"
+    currency: "UNKNOWN"
+    confidence: MEDIUM
+  - name: "Abfall-Ratgeber Bayern"
+    jurisdiction: "DE-BY"
+    facility_types: ["Wertstoffhof", "Deponie", "Sonderabfallanlage"]
+    url: "https://www.abfall.bayern.de"
+    currency: "UNKNOWN"
+    confidence: MEDIUM
+    note: "Search by PLZ/ort — high utility; whether legal class acceptance is exposed is a KB must-verify."
+  - name: "LfU Baden-Württemberg"
+    jurisdiction: "DE-BW"
+    facility_types: []
+    url: "https://lfu.bayern.de/abfall"
+    currency: "UNKNOWN"
+    confidence: UNKNOWN
+    note: "URL transcribed verbatim from KB v1.0 (the BW row cites a .bayern.de domain — likely a KB typo; VERIFY before production use)."
+  - name: "Abfallportal NRW"
+    jurisdiction: "DE-NRW"
+    facility_types: []
+    url: "https://www.umwelt.nrw.de/abfall"
+    currency: "UNKNOWN"
+    confidence: MEDIUM
+    note: "Educational/administrative — low utility (KB)."
+  - name: "Wertstoffradar"
+    jurisdiction: "DE-Federal"
+    facility_types: ["Wertstoffhof"]
+    url: "https://www.wertstoffradar.de"
+    currency: "frequently-updated"
+    confidence: MEDIUM
+  - name: "entsorgung.de"
+    jurisdiction: "DE-Federal"
+    facility_types: ["Wertstoffhof"]
+    url: "https://www.entsorgung.de"
+    currency: "frequently-updated"
+    confidence: MEDIUM
+  - name: "EDM / ZAReg"
+    jurisdiction: "AT-Federal"
+    facility_types: ["Behandlungsanlage"]
+    url: "https://www.edm.gv.at"
+    currency: "official"
+    confidence: MEDIUM
+    note: "Most authoritative AT register (KB); not designed for public by-class search."
+  - name: "RIS AWG 2002"
+    jurisdiction: "AT-Federal"
+    facility_types: []
+    url: "https://www.ris.bka.gv.at"
+    currency: "current"
+    confidence: MEDIUM
+    note: "Legal framework register (AWG 2002)."
+  - name: "Sammelstellen.at"
+    jurisdiction: "AT-Federal"
+    facility_types: ["Sammelstelle"]
+    url: "https://www.sammelstellen.at"
+    currency: "UNKNOWN"
+    confidence: MEDIUM
+  - name: "Wiener Stadtwerke Recyclingfinder"
+    jurisdiction: "AT-Vienna"
+    facility_types: ["Wertstoffhof"]
+    url: "https://www.wien.info/recycling-stadt-wien"
+    currency: "UNKNOWN"
+    confidence: MEDIUM
+  - name: "NÖ Umweltverbände Sammelstellenfinder"
+    jurisdiction: "AT-NOE"
+    facility_types: ["Sammelstelle"]
+    url: "https://www.noewa.at"
+    currency: "UNKNOWN"
+    confidence: MEDIUM

@@ -1,0 +1,15 @@
+# DOCLING_EXPORT v1
+source_document_id: src_email_body_0001
+source_format: email
+---- page 1 ----
+Betreff: Angebot - Referenz Xc9Vb3Nm7Qw1Lp5Rt8Yh2Gf0Ds6Uj4Kz
+Sehr geehrte Damen und Herren,
+anbei unsere Preise fuer die angefragten Positionen:
+01.01.01.01.01  Aushub Maschinell              250,000 m3  EP 8,50
+01.01.02.03.01  Stahlbeton C25/30              45,500  m3  EP 185,00
+02.01.01.01.02  Spezialpflaster Naturstein     120,000 m2  EP 42,00
+Summe netto: 15.582,50
+Nachlass bei Zahlung innerhalb 14 Tagen: 2,5 %
+Angebot gueltig bis 15.09.2026
+Mit freundlichen Gruessen
+Belgor Baugesellschaft m.b.H.
