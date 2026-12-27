@@ -34,6 +34,7 @@ import {
   type TenderUploadResult,
   type VaultFillsResult,
 } from '@/api';
+import { lt } from '@/lib/i18n';
 import type { ComplianceReport, PricedLV, Supplier } from '@/types/contracts';
 import { exportBlocked } from '@/types/contracts';
 
@@ -125,12 +126,12 @@ export function PipelineProvider({ children }: { children: ReactNode }) {
     if (err instanceof ApiError) {
       setError(
         err.status === 0
-          ? 'Der Certus-Server ist nicht erreichbar.'
-          : `Serverantwort (HTTP ${err.status})`,
+          ? lt('Der Certus-Server ist nicht erreichbar.', 'The Certus server cannot be reached.')
+          : lt(`Serverantwort (HTTP ${err.status})`, `Server answer (HTTP ${err.status})`),
       );
       setErrorDetail(err.message === 'network' ? null : err.message);
     } else {
-      setError('Unerwarteter Fehler.');
+      setError(lt('Unerwarteter Fehler.', 'Something went wrong.'));
       setErrorDetail(err instanceof Error ? err.message : null);
     }
   }, []);

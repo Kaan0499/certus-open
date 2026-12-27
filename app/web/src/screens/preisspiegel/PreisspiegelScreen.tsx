@@ -178,8 +178,6 @@ export function PreisspiegelScreen() {
         </Alert>
       )}
 
-      <VaultFillsCard gapCount={ps.gaps.length} />
-
       <div ref={tableRef} className="grid scroll-mt-20 gap-0">
         <Card className="gap-0 overflow-hidden">
           <PagerBar paging={paging} label={t('home.stage.positions')} />
@@ -189,7 +187,7 @@ export function PreisspiegelScreen() {
             aria-label={t('ps.tableAria')}
             tabIndex={0}
             data-testid="ps-scroll-region"
-            className="max-h-[70vh] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+            className="relative max-h-[70vh] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           >
             <table className="w-full min-w-[40rem] border-separate border-spacing-0 text-sm">
               <caption className="sr-only">{t('ps.tableAria')}</caption>
@@ -246,6 +244,8 @@ export function PreisspiegelScreen() {
           {t('review.belegHint')}
         </p>
       </div>
+
+      <VaultFillsCard gapCount={ps.gaps.length} />
     </div>
   );
 }
@@ -627,7 +627,7 @@ function MatrixSkeleton() {
         role="region"
         aria-label={t('ps.loadingAria')}
         aria-busy="true"
-        className="max-h-[70vh] overflow-auto"
+        className="relative max-h-[70vh] overflow-auto"
       >
         <table className="w-full min-w-[40rem] border-separate border-spacing-0 text-sm">
           <thead>

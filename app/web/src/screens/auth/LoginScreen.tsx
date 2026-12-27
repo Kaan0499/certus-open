@@ -2,7 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CircleAlert, Loader2 } from 'lucide-react';
 import { ApiError, authLogin } from '@/api/client';
+import { DemoStartButton } from '@/components/auth/DemoStartButton';
 import { Wordmark } from '@/components/brand/Wordmark';
+import { LanguageSwitch } from '@/components/shell/LanguageSwitch';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,18 +17,25 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { de, t } from '@/lib/i18n';
+import { useDemoMode } from '@/hooks/useDemoMode';
+import { lt, t } from '@/lib/i18n';
 
 /** German error mapping for POST /api/v1/auth/login (backend: routes_auth.py). */
 function describeAuthError(err: unknown): { message: string; detail: string | null } {
   if (err instanceof ApiError) {
     if (err.status === 0) {
-      return { message: de['common.backendUnavailable'], detail: null };
+      return { message: t('common.backendUnavailable'), detail: null };
+    }
+    if (err.status === 401) {
+      return {
+        message: lt('E-Mail-Adresse oder Passwort ist falsch.', 'Wrong email or password.'),
+        detail: null,
+      };
     }
     const detail = `Status ${err.status}${err.message ? ` · ${err.message}` : ''}`;
-    return { message: de['auth.login.unavailable'], detail };
+    return { message: t('auth.login.unavailable'), detail };
   }
-  return { message: de['error.unexpected'], detail: err instanceof Error ? err.message : null };
+  return { message: t('error.unexpected'), detail: err instanceof Error ? err.message : null };
 }
 
 /**
@@ -38,6 +47,7 @@ function describeAuthError(err: unknown): { message: string; detail: string | nu
  */
 export function LoginScreen() {
   const navigate = useNavigate();
+  const { demo } = useDemoMode();
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -72,6 +82,8 @@ export function LoginScreen() {
         <Wordmark />
       </header>
 
+      {demo && <DemoStartButton />}
+
       <Card className="w-full max-w-md border-rule bg-surface shadow-popover">
         <CardHeader className="gap-1.5">
           <CardTitle className="font-display text-lg font-semibold text-ink">
@@ -81,7 +93,7 @@ export function LoginScreen() {
             {t('auth.login.description')}
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+        <CardContent className="flex flex-col gap-4 pb-4">
           {authError && (
             <Alert variant="destructive" data-testid="login-error">
               <CircleAlert className="mt-0.5 size-4" aria-hidden />
@@ -107,9 +119,9 @@ export function LoginScreen() {
                 onInvalid={(e) => {
                   const el = e.currentTarget;
                   if (el.validity.valueMissing) {
-                    el.setCustomValidity(de['auth.error.emailRequired']);
+                    el.setCustomValidity(t('auth.error.emailRequired'));
                   } else if (el.validity.typeMismatch) {
-                    el.setCustomValidity(de['auth.error.emailInvalid']);
+                    el.setCustomValidity(t('auth.error.emailInvalid'));
                   }
                 }}
               />
@@ -128,7 +140,7 @@ export function LoginScreen() {
                 onInput={(e) => e.currentTarget.setCustomValidity('')}
                 onInvalid={(e) => {
                   if (e.currentTarget.validity.valueMissing) {
-                    e.currentTarget.setCustomValidity(de['auth.error.passwordRequired']);
+                    e.currentTarget.setCustomValidity(t('auth.error.passwordRequired'));
                   }
                 }}
               />
@@ -159,13 +171,18 @@ export function LoginScreen() {
         </CardFooter>
       </Card>
 
-      <p className="mt-8 text-center text-xs text-ink-3">{t('auth.login.pilotBody')}</p>
-      <Link
-        to="/upload"
-        className="focus-ring mt-1 rounded-sm text-sm font-medium text-ink-2 underline underline-offset-4 hover:text-ink"
-      >
-        {t('auth.login.pilotLink')}
-      </Link>
+      {!demo && (
+        <>
+          <p className="mt-8 text-center text-xs text-ink-3">{t('auth.login.pilotBody')}</p>
+          <Link
+            to="/upload"
+            className="focus-ring mt-1 rounded-sm text-sm font-medium text-ink-2 underline underline-offset-4 hover:text-ink"
+          >
+            {t('auth.login.pilotLink')}
+          </Link>
+        </>
+      )}
+      <LanguageSwitch className="mt-8" />
     </main>
   );
 }

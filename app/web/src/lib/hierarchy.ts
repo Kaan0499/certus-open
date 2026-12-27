@@ -12,6 +12,7 @@ import {
   type PricedPosition,
   type Violation,
 } from '@/types/contracts';
+import { lt } from '@/lib/i18n';
 
 export interface ParsedPositionNumber {
   prefix: string;
@@ -53,7 +54,13 @@ export function positionHealth(p: PricedPosition, violations: Violation[]): Posi
   const lowConfidence = p.confidence < REVIEW_CONFIDENCE_THRESHOLD;
   const unconfirmed = (p.origin === 'estimate' || p.origin === 'historical') && !p.reviewed_by;
   if (lowConfidence || unconfirmed) {
-    return { status: 'warn', reason: 'Niedrige Konfidenz oder unbestätigte Herkunft' };
+    return {
+      status: 'warn',
+      reason: lt(
+        'Niedrige Konfidenz oder unbestätigte Herkunft',
+        'Low confidence or unconfirmed source',
+      ),
+    };
   }
   return { status: 'ok', reason: null };
 }

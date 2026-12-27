@@ -7,6 +7,7 @@
  */
 
 import type { DeKey } from '@/lib/i18n';
+import { lt } from '@/lib/i18n';
 
 export type StageValue =
   | 'created'
@@ -82,14 +83,46 @@ export interface PipelineStep {
 }
 
 export const PIPELINE_STEPS: PipelineStep[] = [
-  { id: 'parse', label: 'Parsen', description: 'ONLV einlesen und strukturieren' },
-  { id: 'package', label: 'Paketieren', description: 'Positionen nach Gewerken bündeln' },
-  { id: 'match', label: 'Zuordnen', description: 'Passende Lieferanten finden' },
-  { id: 'dispatch', label: 'Anfragen', description: 'Preisanfragen versenden' },
-  { id: 'replies', label: 'Antworten', description: 'Angebote einlesen und belegen' },
-  { id: 'preisspiegel', label: 'Preisspiegel', description: 'Preise abgleichen und wählen' },
-  { id: 'gate', label: 'Prüfung', description: 'Konformität prüfen' },
-  { id: 'export', label: 'Freigabe & Export', description: 'Freigeben und ONLV exportieren' },
+  {
+    id: 'parse',
+    label: lt('Parsen', 'Read'),
+    description: lt('ONLV einlesen und strukturieren', 'Read the tender file'),
+  },
+  {
+    id: 'package',
+    label: lt('Paketieren', 'Bundle'),
+    description: lt('Positionen nach Gewerken bündeln', 'Group the lines by trade'),
+  },
+  {
+    id: 'match',
+    label: lt('Zuordnen', 'Match'),
+    description: lt('Passende Lieferanten finden', 'Find the right suppliers'),
+  },
+  {
+    id: 'dispatch',
+    label: lt('Anfragen', 'Request'),
+    description: lt('Preisanfragen versenden', 'Ask suppliers for prices'),
+  },
+  {
+    id: 'replies',
+    label: lt('Antworten', 'Replies'),
+    description: lt('Angebote einlesen und belegen', 'Read the replies and keep the evidence'),
+  },
+  {
+    id: 'preisspiegel',
+    label: lt('Preisspiegel', 'Price grid'),
+    description: lt('Preise abgleichen und wählen', 'Compare and choose prices'),
+  },
+  {
+    id: 'gate',
+    label: lt('Prüfung', 'Check'),
+    description: lt('Konformität prüfen', 'Check the rules'),
+  },
+  {
+    id: 'export',
+    label: lt('Freigabe & Export', 'Release & export'),
+    description: lt('Freigeben und ONLV exportieren', 'Release and export the file'),
+  },
 ] as const;
 
 /** Index of the last COMPLETED step; -1 when nothing has run yet. */
@@ -138,26 +171,26 @@ export function stepState(stage: StageValue, exportBlocked: boolean, index: numb
 export function stageLabel(stage: StageValue): string {
   switch (stage) {
     case 'created':
-      return 'Noch nicht gestartet';
+      return lt('Noch nicht gestartet', 'Not started');
     case 'ingested':
-      return 'Geparst';
+      return lt('Geparst', 'Read');
     case 'packaged':
-      return 'Paketiert';
+      return lt('Paketiert', 'Bundled');
     case 'matched':
-      return 'Lieferanten zugeordnet';
+      return lt('Lieferanten zugeordnet', 'Suppliers matched');
     case 'dispatched':
-      return 'Anfragen gesendet';
+      return lt('Anfragen gesendet', 'Requests sent');
     case 'replies_ingested':
-      return 'Antworten eingelesen';
+      return lt('Antworten eingelesen', 'Replies read');
     case 'reconciled':
-      return 'Preisspiegel erstellt';
+      return lt('Preisspiegel erstellt', 'Price grid ready');
     case 'compliance_checked':
-      return 'Prüfung bestanden';
+      return lt('Prüfung bestanden', 'Check passed');
     case 'human_confirmed':
-      return 'Freigegeben';
+      return lt('Freigegeben', 'Released');
     case 'exported':
-      return 'Exportiert';
+      return lt('Exportiert', 'Exported');
     case 'halted':
-      return 'Angehalten — Fehler';
+      return lt('Angehalten — Fehler', 'Stopped: error');
   }
 }

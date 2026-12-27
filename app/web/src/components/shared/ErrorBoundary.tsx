@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { lt } from '@/lib/i18n';
 
 /**
  * Reliability 2026-12-20: before this boundary, ONE screen's render crash
@@ -46,11 +47,13 @@ export class ErrorBoundary extends Component<Props, State> {
           className="flex min-h-[60vh] flex-col items-center justify-center gap-4 p-8 text-center"
         >
           <h2 className="text-lg font-semibold text-ink-1">
-            Dieser Bildschirm konnte nicht geladen werden
+            {lt('Dieser Bildschirm konnte nicht geladen werden', 'This screen could not be loaded')}
           </h2>
           <p className="max-w-md text-sm text-ink-2">
-            Ein unerwarteter Fehler ist aufgetreten. Ihre Daten sind gespeichert; die übrige
-            Anwendung funktioniert weiterhin. Versuchen Sie es erneut oder laden Sie die Seite neu.
+            {lt(
+              'Ein unerwarteter Fehler ist aufgetreten. Ihre Daten sind gespeichert; die übrige Anwendung funktioniert weiterhin. Versuchen Sie es erneut oder laden Sie die Seite neu.',
+              'Something went wrong. Your data is saved and the rest of the app still works. Try again or reload the page.',
+            )}
           </p>
           <div className="flex gap-3">
             <button
@@ -58,18 +61,20 @@ export class ErrorBoundary extends Component<Props, State> {
               onClick={this.reset}
               className="rounded-md border border-border-1 px-4 py-2 text-sm font-medium text-ink-1 hover:bg-surface-2"
             >
-              Erneut versuchen
+              {lt('Erneut versuchen', 'Try again')}
             </button>
             <button
               type="button"
               onClick={this.reload}
               className="rounded-md bg-brand-1 px-4 py-2 text-sm font-medium text-white hover:opacity-90"
             >
-              Seite neu laden
+              {lt('Seite neu laden', 'Reload page')}
             </button>
           </div>
           <details className="max-w-lg text-left">
-            <summary className="cursor-pointer text-xs text-ink-3">Technische Details</summary>
+            <summary className="cursor-pointer text-xs text-ink-3">
+              {lt('Technische Details', 'Technical details')}
+            </summary>
             <pre className="mt-2 overflow-x-auto rounded bg-surface-2 p-3 text-xs text-ink-3">
               {String(this.state.error?.message ?? this.state.error)}
             </pre>

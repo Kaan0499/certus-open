@@ -2,6 +2,9 @@ import '@testing-library/jest-dom/vitest';
 import { afterEach, beforeAll } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
+// German is the canonical locale; jsdom reports an English browser.
+window.localStorage.setItem('certus.locale', 'de');
+
 beforeAll(() => {
   // jsdom implements no layout: screens with scroll anchors (PagedRows)
   // call Element.scrollIntoView on mount, which would otherwise throw.

@@ -1,9 +1,9 @@
 {
   "files": {
-    "de.json": "fe3e45e6046097570dffc330be08e0b92e3cc181a5f6e4bed12d67d3f778c408",
-    "en.json": "3561f9a3017cea1b328cbcfd7b8f1bf9e8d3af6074d3b930234752b8a7df35c7",
-    "fr.json": "2b2d670e267c3ca85d3826aade092e73ad5269237b5436f18448a92511bafb34",
-    "it.json": "4a332c53131f5018a8173e7c3623c40b42e26a9faf50286e62c08b0af0e39f31"
+    "de.json": "362fb5252f925dcd2da2ed016a9e5f3a3ff11f8eafa4faeecd869fef27821302",
+    "en.json": "dfe179ebfcad8d6259eac838d83f599393c01644b2440e16fa232a968c56f91a",
+    "fr.json": "c7b98c8abc679b6f3599c893753e82dec7a487ca35460cd839af4574e9e6af55",
+    "it.json": "2d433c6758987209531c6236801437a3a0d4e7f59928ed0bc0df78c957ca9fc9"
   },
-  "release": "open-source-1"
+  "release": "open-source-2"
 }

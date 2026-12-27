@@ -2,7 +2,7 @@ import { Fragment, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CircleCheck, CircleX, Sparkles } from 'lucide-react';
 import { PIPELINE_STEPS, stepState, type StageValue } from '@/lib/pipeline';
-import { t } from '@/lib/i18n';
+import { t, lt } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 interface PipelineStepperProps {
@@ -33,7 +33,10 @@ export function PipelineStepper({ stage, halted, exportBlocked }: PipelineSteppe
   const currentIndex = steps.find((s) => s.state === 'current' || s.state === 'failed')?.i ?? -1;
 
   return (
-    <nav aria-label="Ablauf der Angebotsverarbeitung" className="hairline-b bg-surface">
+    <nav
+      aria-label={lt('Ablauf der Angebotsverarbeitung', 'Tender workflow')}
+      className="hairline-b bg-surface"
+    >
       <div
         data-testid="pipeline-stepper"
         role="list"
@@ -49,7 +52,7 @@ export function PipelineStepper({ stage, halted, exportBlocked }: PipelineSteppe
               <div
                 role="listitem"
                 aria-current={isCurrent || isFailed ? 'step' : undefined}
-                className="relative flex min-w-0 flex-1 flex-col py-2 pr-3"
+                className="relative flex min-w-24 flex-1 flex-col py-2 pr-3 lg:min-w-0"
                 title={step.description}
               >
                 {!isLast && <span aria-hidden className="absolute inset-x-0 top-5 h-px bg-rule" />}
@@ -103,8 +106,8 @@ export function PipelineStepper({ stage, halted, exportBlocked }: PipelineSteppe
         })}
         <span className="sr-only">
           {currentIndex >= 0
-            ? `Aktueller Schritt: ${steps[currentIndex].label}`
-            : 'Kein Schritt aktiv'}
+            ? `${lt('Aktueller Schritt', 'Current step')}: ${steps[currentIndex].label}`
+            : lt('Kein Schritt aktiv', 'No active step')}
         </span>
       </div>
     </nav>
@@ -121,12 +124,12 @@ export function PipelineStepper({ stage, halted, exportBlocked }: PipelineSteppe
 function StepperPricingNode() {
   const navigate = useNavigate();
   return (
-    <div role="listitem" className="flex shrink-0 items-center py-2 pl-1">
+    <div role="listitem" className="flex shrink-0 items-center py-2 pr-4 pl-1">
       <button
         type="button"
         onClick={() => navigate('/pricing')}
-        title="Preisfindung-Engine öffnen"
-        aria-label="Preisfindung-Engine öffnen"
+        title={lt('Preisfindung-Engine öffnen', 'Open price finding')}
+        aria-label={lt('Preisfindung-Engine öffnen', 'Open price finding')}
         data-testid="stepper-pricing-node"
         className="focus-ring flex items-center gap-1.5 rounded-sm border border-dashed border-rule-strong bg-muted px-2 py-1.5 font-display text-xs font-medium tracking-wide whitespace-nowrap text-ink-2 transition-colors hover:bg-accent hover:text-ink"
       >

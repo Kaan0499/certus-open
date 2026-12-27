@@ -1,4 +1,4 @@
-import { t } from '@/lib/i18n';
+import { t, lt } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { Event } from '@/types/contracts';
 
@@ -6,19 +6,19 @@ export type EventFilterValue = Event | 'all';
 
 /** German labels — kept in sync with EventBadge in components/shared/StatusIndicators.tsx. */
 export const EVENT_OPTIONS: ReadonlyArray<{ value: EventFilterValue; label: string }> = [
-  { value: 'all', label: 'Alle Ereignisse' },
-  { value: 'started', label: 'Gestartet' },
-  { value: 'progress', label: 'Fortschritt' },
-  { value: 'decision', label: 'Entscheidung' },
-  { value: 'blocked', label: 'Blockiert' },
-  { value: 'handoff', label: 'Übergabe' },
-  { value: 'review_requested', label: 'Prüfung angefordert' },
-  { value: 'review_passed', label: 'Prüfung bestanden' },
-  { value: 'review_failed', label: 'Prüfung fehlgeschlagen' },
-  { value: 'completed', label: 'Abgeschlossen' },
-  { value: 'failed', label: 'Fehlgeschlagen' },
-  { value: 'escalated', label: 'Eskaliert' },
-  { value: 'human_override', label: 'Menschliche Entscheidung' },
+  { value: 'all', label: lt('Alle Ereignisse', 'All events') },
+  { value: 'started', label: lt('Gestartet', 'Started') },
+  { value: 'progress', label: lt('Fortschritt', 'Progress') },
+  { value: 'decision', label: lt('Entscheidung', 'Decision') },
+  { value: 'blocked', label: lt('Blockiert', 'Blocked') },
+  { value: 'handoff', label: lt('Übergabe', 'Handoff') },
+  { value: 'review_requested', label: lt('Prüfung angefordert', 'Review requested') },
+  { value: 'review_passed', label: lt('Prüfung bestanden', 'Review passed') },
+  { value: 'review_failed', label: lt('Prüfung fehlgeschlagen', 'Review failed') },
+  { value: 'completed', label: lt('Abgeschlossen', 'Completed') },
+  { value: 'failed', label: lt('Fehlgeschlagen', 'Failed') },
+  { value: 'escalated', label: lt('Eskaliert', 'Escalated') },
+  { value: 'human_override', label: lt('Menschliche Entscheidung', 'Human decision') },
 ];
 
 /**

@@ -8,19 +8,23 @@
  */
 
 import { ApiError } from '@/api';
-import { de } from '@/lib/i18n';
+import { lt, t } from '@/lib/i18n';
 
-export const SUPPLIER_UNAVAILABLE_TITLE =
-  'Die Lieferantenverwaltung ist am Backend noch nicht verfügbar.';
+export const SUPPLIER_UNAVAILABLE_TITLE = lt(
+  'Die Lieferantenverwaltung ist am Backend noch nicht verfügbar.',
+  'Supplier management is not available on the server yet.',
+);
 
-export const SUPPLIER_UNAVAILABLE_NOTE =
-  'Der Server stellt die Lieferantenschnittstelle noch nicht bereit. Anlegen, Bearbeiten und Löschen ist derzeit nicht möglich — die Lieferanten des aktuellen Angebots sehen Sie im Abschnitt oben.';
+export const SUPPLIER_UNAVAILABLE_NOTE = lt(
+  'Der Server stellt die Lieferantenschnittstelle noch nicht bereit. Anlegen, Bearbeiten und Löschen ist derzeit nicht möglich — die Lieferanten des aktuellen Angebots sehen Sie im Abschnitt oben.',
+  'You cannot add, change or delete suppliers right now. The suppliers of the current tender are shown above.',
+);
 
 /** German user-facing mapping of a supplier CRUD failure. */
 export function supplierApiError(err: unknown): { message: string; detail: string | null } {
   if (err instanceof ApiError) {
-    if (err.status === 0) return { message: de['error.network'], detail: null };
+    if (err.status === 0) return { message: t('error.network'), detail: null };
     return { message: SUPPLIER_UNAVAILABLE_TITLE, detail: `HTTP ${err.status}` };
   }
-  return { message: de['error.unexpected'], detail: err instanceof Error ? err.message : null };
+  return { message: t('error.unexpected'), detail: err instanceof Error ? err.message : null };
 }

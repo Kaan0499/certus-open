@@ -14,6 +14,7 @@ import { BarChart3, Database, Inbox, Stamp, Users, Zap, type LucideIcon } from '
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { lt } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 type PNodeId =
@@ -30,8 +31,10 @@ interface PNode {
   haftung?: string;
 }
 
-const CANVAS_WIDTH = 1400;
+const CANVAS_WIDTH = 1100;
 const CANVAS_HEIGHT = 288;
+/** Empty strip left of the first node, cut off so more of the diagram is visible. */
+const CANVAS_TRIM_LEFT = 28;
 
 const NODE_POS: Record<PNodeId, { left: number; top: number; width: number; height: number }> = {
   'p-input': { left: 40, top: 96, width: 150, height: 88 },
@@ -88,117 +91,194 @@ const NODES: Record<PNodeId, PNode> = {
   'p-input': {
     id: 'p-input',
     kind: 'input',
-    title: 'LV-Position',
-    caption: 'Text · Einheit · GAEB-Code',
+    title: lt('LV-Position', 'Position'),
+    caption: lt('Text · Einheit · GAEB-Code', 'Text · Unit · GAEB code'),
     detail: [
-      'Eine Position aus Ihrem Leistungsverzeichnis: Text, Menge, Einheit, optional der GAEB-Code.',
-      'Mit Code sucht Certus exakt; ohne Code über ähnliche Positionstexte.',
+      lt(
+        'Eine Position aus Ihrem Leistungsverzeichnis: Text, Menge, Einheit, optional der GAEB-Code.',
+        'One position from your bill of quantities: text, quantity, unit and, if you have it, the GAEB code.',
+      ),
+      lt(
+        'Mit Code sucht Certus exakt; ohne Code über ähnliche Positionstexte.',
+        'With a code, Certus looks for an exact match. Without a code, it looks for similar texts.',
+      ),
     ],
-    io: ['in Position aus dem LV', 'out Suchanfrage an Ihre Preisdatenbank'],
+    io: [
+      lt('in Position aus dem LV', 'in position from the bill of quantities'),
+      lt('out Suchanfrage an Ihre Preisdatenbank', 'out search in your price database'),
+    ],
     route: '/pricing',
   },
   'p-vault': {
     id: 'p-vault',
     kind: 'step',
-    title: 'Preisdatenbank',
-    caption: 'Ihre belegten Eigenpreise',
+    title: lt('Preisdatenbank', 'Price database'),
+    caption: lt('Ihre belegten Eigenpreise', 'Your own proven prices'),
     detail: [
-      'Ihre Preisbibliothek: bestätigte und korrigierte Preise aus früheren Angeboten, jeder Eintrag mit Beleg, Seite, Zeile und Datum.',
-      'Certus durchsucht sie in dieser Reihenfolge: exakter Treffer (GAEB-Code), dann ähnliche Positionen, sonst nichts.',
+      lt(
+        'Ihre Preisbibliothek: bestätigte und korrigierte Preise aus früheren Angeboten, jeder Eintrag mit Beleg, Seite, Zeile und Datum.',
+        'Your price library: confirmed and corrected prices from past offers. Each entry has evidence, page, line and date.',
+      ),
+      lt(
+        'Certus durchsucht sie in dieser Reihenfolge: exakter Treffer (GAEB-Code), dann ähnliche Positionen, sonst nichts.',
+        'Certus searches in this order: exact match (GAEB code), then similar positions, then nothing.',
+      ),
     ],
-    io: ['in eigene belegte Preise', 'out Ergebnis: exakt · ähnlich · nichts'],
+    io: [
+      lt('in eigene belegte Preise', 'in own proven prices'),
+      lt('out Ergebnis: exakt · ähnlich · nichts', 'out result: exact · similar · nothing'),
+    ],
     route: '/pricing',
   },
   'p-fast': {
     id: 'p-fast',
     kind: 'path',
-    title: 'Sofort-Abgleich',
-    caption: 'Exakter Treffer in Ihren Daten',
+    title: lt('Sofort-Abgleich', 'Instant match'),
+    caption: lt('Exakter Treffer in Ihren Daten', 'Exact match in your data'),
     detail: [
-      'Der Preis steht mit gleichem GAEB-Code in Ihrer Preisdatenbank.',
-      'Er kommt sofort mit Beleg: ohne KI-Aufruf, in Sekunden, ohne Kosten.',
+      lt(
+        'Der Preis steht mit gleichem GAEB-Code in Ihrer Preisdatenbank.',
+        'The price is in your price database with the same GAEB code.',
+      ),
+      lt(
+        'Er kommt sofort mit Beleg: ohne KI-Aufruf, in Sekunden, ohne Kosten.',
+        'It comes at once, with evidence: no AI call, in seconds, at no cost.',
+      ),
     ],
-    io: ['in exakter Treffer', 'out Preis mit Beleg, hohe Konfidenz'],
+    io: [
+      lt('in exakter Treffer', 'in exact match'),
+      lt('out Preis mit Beleg, hohe Konfidenz', 'out price with evidence, high confidence'),
+    ],
   },
   'p-stat': {
     id: 'p-stat',
     kind: 'step',
-    title: 'Vergleichspreise',
-    caption: 'Median + Marktkorridor',
+    title: lt('Vergleichspreise', 'Similar prices'),
+    caption: lt('Median + Marktkorridor', 'Median + market corridor'),
     detail: [
-      'Kein exakter Treffer, aber ähnliche Positionen: Certus nimmt den Median ihrer Preise.',
-      'Der Marktkorridor zeigt, wo der Markt liegt: Die Konfidenz kommt aus der Datenlage, nicht aus Bauchgefühl.',
+      lt(
+        'Kein exakter Treffer, aber ähnliche Positionen: Certus nimmt den Median ihrer Preise.',
+        'No exact match, but similar positions: Certus takes the median of their prices.',
+      ),
+      lt(
+        'Der Marktkorridor zeigt, wo der Markt liegt: Die Konfidenz kommt aus der Datenlage, nicht aus Bauchgefühl.',
+        'The market corridor shows the usual price range. The confidence comes from the data, not from a gut feeling.',
+      ),
     ],
     io: [
-      'in ähnliche Positionen (z. B. 3 Bauschutt-Preise)',
-      'out Median + Marktkorridor + Konfidenz',
+      lt(
+        'in ähnliche Positionen (z. B. 3 Bauschutt-Preise)',
+        'in similar positions (e.g. 3 prices for rubble)',
+      ),
+      lt('out Median + Marktkorridor + Konfidenz', 'out median + market corridor + confidence'),
     ],
   },
   'p-rfq': {
     id: 'p-rfq',
     kind: 'warn',
-    title: 'Anfrage statt Rateversuch',
-    caption: 'Kein Treffer oder Veto',
+    title: lt('Anfrage statt Rateversuch', 'Request, not a guess'),
+    caption: lt('Kein Treffer oder Veto', 'No match or veto'),
     detail: [
-      'Zwei Fälle führen hierhin: keine passenden Vergleichspreise oder ein Veto, weil eine Angabe veraltet ist (z. B. Entsorgungsklasse Z2 seit der EBV-Novelle 2023).',
-      'Certus rät nicht: Es geht eine Anfrage an den Lieferanten. Ein Veto schlägt jede Konfidenz.',
+      lt(
+        'Zwei Fälle führen hierhin: keine passenden Vergleichspreise oder ein Veto, weil eine Angabe veraltet ist (z. B. Entsorgungsklasse Z2 seit der EBV-Novelle 2023).',
+        'Two cases lead here: there are no similar prices, or there is a veto because some data is outdated (e.g. waste class Z2 since the 2023 EBV change).',
+      ),
+      lt(
+        'Certus rät nicht: Es geht eine Anfrage an den Lieferanten. Ein Veto schlägt jede Konfidenz.',
+        'Certus does not guess: a request goes to the supplier. A veto beats any confidence score.',
+      ),
     ],
-    io: ['in Veto oder kein Treffer', 'out Lieferantenanfrage statt geratenem Preis'],
-    haftung:
+    io: [
+      lt('in Veto oder kein Treffer', 'in veto or no match'),
+      lt(
+        'out Lieferantenanfrage statt geratenem Preis',
+        'out supplier request, not a guessed price',
+      ),
+    ],
+    haftung: lt(
       'Veraltete Klassen bekommen keinen Preisvorschlag, der Fehler kann nicht in den Export.',
+      'Outdated classes get no price suggestion, so the error cannot reach the export.',
+    ),
   },
   'p-human': {
     id: 'p-human',
     kind: 'decision',
-    title: 'Mensch',
-    caption: 'Bestätigen · Korrigieren',
+    title: lt('Mensch', 'Human'),
+    caption: lt('Bestätigen · Korrigieren', 'Confirm · Correct'),
     detail: [
-      'Nur Sie machen einen Preis gültig: bestätigen Sie den Vorschlag oder korrigieren Sie ihn.',
-      'Die ersten Nutzungen laufen immer mit Bestätigung; danach prüft Certus risikobasiert mit.',
+      lt(
+        'Nur Sie machen einen Preis gültig: bestätigen Sie den Vorschlag oder korrigieren Sie ihn.',
+        'Only you can make a price valid: confirm the suggestion or correct it.',
+      ),
+      lt(
+        'Die ersten Nutzungen laufen immer mit Bestätigung; danach prüft Certus risikobasiert mit.',
+        'At first, you always confirm. Later, Certus also checks, based on risk.',
+      ),
     ],
-    io: ['in Preisvorschlag mit Beleg', 'out bestätigt oder korrigiert'],
-    haftung: 'Ein unbestätigter Vorschlag wird nie exportiert.',
+    io: [
+      lt('in Preisvorschlag mit Beleg', 'in price suggestion with evidence'),
+      lt('out bestätigt oder korrigiert', 'out confirmed or corrected'),
+    ],
+    haftung: lt(
+      'Ein unbestätigter Vorschlag wird nie exportiert.',
+      'A suggestion you did not confirm is never exported.',
+    ),
   },
   'p-done': {
     id: 'p-done',
     kind: 'output',
-    title: 'Bepreiste Position',
-    caption: 'EP + Beleg, im Protokoll',
+    title: lt('Bepreiste Position', 'Priced position'),
+    caption: lt('EP + Beleg, im Protokoll', 'Unit price + evidence, in the log'),
     detail: [
-      'Der bestätigte Einheitspreis mit seinem Beleg, bis zur Quelle nachvollziehbar.',
-      'Die Entscheidung landet im Audit-Protokoll.',
+      lt(
+        'Der bestätigte Einheitspreis mit seinem Beleg, bis zur Quelle nachvollziehbar.',
+        'The confirmed unit price with its evidence. You can follow it back to the source.',
+      ),
+      lt('Die Entscheidung landet im Audit-Protokoll.', 'The decision is saved in the audit log.'),
     ],
-    io: ['in bestätigter Preis', 'out bepreiste Position · Audit-Protokoll'],
+    io: [
+      lt('in bestätigter Preis', 'in confirmed price'),
+      lt('out bepreiste Position · Audit-Protokoll', 'out priced position · audit log'),
+    ],
     route: '/pricing',
   },
   'p-supplier': {
     id: 'p-supplier',
     kind: 'side',
-    title: 'Lieferantenanfrage',
-    caption: 'tokenisiert, ohne Login',
+    title: lt('Lieferantenanfrage', 'Supplier request'),
+    caption: lt('tokenisiert, ohne Login', 'secure link, no login'),
     detail: [
-      'Die Anfrage läuft über tokenisierte Links: Der Lieferant sieht nur die eigenen Gewerke.',
-      'Seine belegte Antwort landet im Ablauf (Antworten & Belege).',
+      lt(
+        'Die Anfrage läuft über tokenisierte Links: Der Lieferant sieht nur die eigenen Gewerke.',
+        'The request uses a secure link. The supplier sees only their own trades.',
+      ),
+      lt(
+        'Seine belegte Antwort landet im Ablauf (Antworten & Belege).',
+        'The reply with its evidence goes into the workflow (Replies & evidence).',
+      ),
     ],
-    io: ['in Anfrage (tokenisiert)', 'out belegte Lieferanten-Antwort'],
+    io: [
+      lt('in Anfrage (tokenisiert)', 'in request (secure link)'),
+      lt('out belegte Lieferanten-Antwort', 'out supplier reply with evidence'),
+    ],
     route: '/outreach',
   },
 };
 
 const KIND_LABEL: Record<PNode['kind'], string> = {
-  input: 'Eingang',
-  step: 'Verarbeitung',
-  path: 'Preispfad',
-  warn: 'Ehrlich unklar',
-  decision: 'Entscheidung',
-  output: 'Ausgang',
-  side: 'Seiteneingang',
+  input: lt('Eingang', 'Input'),
+  step: lt('Verarbeitung', 'Processing'),
+  path: lt('Preispfad', 'Price path'),
+  warn: lt('Ehrlich unklar', 'Honestly unclear'),
+  decision: lt('Entscheidung', 'Decision'),
+  output: lt('Ausgang', 'Output'),
+  side: lt('Seiteneingang', 'Side input'),
 };
 
 const PATH_LABELS: Array<{ left: number; top: number; text: string; warn?: boolean }> = [
-  { left: 388, top: 62, text: 'exakter Treffer' },
-  { left: 392, top: 120, text: 'ähnliche Positionen' },
-  { left: 384, top: 186, text: 'Veto · nichts gefunden', warn: true },
+  { left: 388, top: 62, text: lt('exakter Treffer', 'exact match') },
+  { left: 392, top: 120, text: lt('ähnliche Positionen', 'similar positions') },
+  { left: 384, top: 186, text: lt('Veto · nichts gefunden', 'Veto · nothing found'), warn: true },
 ];
 
 export function PricingFlowCard() {
@@ -210,13 +290,17 @@ export function PricingFlowCard() {
   return (
     <Card data-testid="pricing-flow-card" className="gap-4 border-rule bg-surface py-5 shadow-card">
       <CardHeader className="gap-1.5 px-5 py-0">
-        <p className="text-xs font-medium text-ink-3">Ablauf der Preisfindung</p>
+        <p className="text-xs font-medium text-ink-3">
+          {lt('Ablauf der Preisfindung', 'How price finding works')}
+        </p>
         <CardTitle className="font-display text-base font-semibold text-ink">
-          So kommt der Preisvorschlag zustande
+          {lt('So kommt der Preisvorschlag zustande', 'How a price suggestion is made')}
         </CardTitle>
         <CardDescription className="max-w-prose text-xs leading-relaxed text-ink-2">
-          Jede Position durchläuft denselben Weg, von der Eingabe bis zur bestätigten Entscheidung.
-          Das Diagramm ist klickbar.
+          {lt(
+            'Jede Position durchläuft denselben Weg, von der Eingabe bis zur bestätigten Entscheidung. Das Diagramm ist klickbar.',
+            'Each position takes the same path, from the input to your confirmed decision. You can click the diagram.',
+          )}
         </CardDescription>
       </CardHeader>
       <Separator />
@@ -225,7 +309,12 @@ export function PricingFlowCard() {
         <div className="overflow-x-auto rounded-md border border-rule bg-surface/60 p-3">
           <div
             className="relative"
-            style={{ width: CANVAS_WIDTH, height: CANVAS_HEIGHT, minWidth: CANVAS_WIDTH }}
+            style={{
+              width: CANVAS_WIDTH,
+              height: CANVAS_HEIGHT,
+              minWidth: CANVAS_WIDTH,
+              marginLeft: -CANVAS_TRIM_LEFT,
+            }}
           >
             <svg
               className="pointer-events-none absolute inset-0 h-full w-full"
@@ -264,6 +353,7 @@ export function PricingFlowCard() {
                   x2={arrow.to[0]}
                   y2={arrow.to[1]}
                   strokeWidth={1.5}
+                  strokeDasharray={arrow.dashed ? '4 3' : undefined}
                   markerEnd={arrow.warn ? 'url(#pricing-arrow-warn)' : 'url(#pricing-arrow)'}
                   className={cn(
                     arrow.warn
@@ -271,7 +361,6 @@ export function PricingFlowCard() {
                       : arrow.dashed
                         ? 'stroke-rule-strong'
                         : 'stroke-ink-3',
-                    arrow.dashed && 'stroke-dasharray-[4_3]',
                   )}
                 />
               ))}
@@ -307,13 +396,13 @@ export function PricingFlowCard() {
               className="pointer-events-none absolute font-display text-[10px] font-semibold tracking-wide text-ink-3"
               style={{ left: 650, top: 254 }}
             >
-              Bestätigung → belegtes Wissen
+              {lt('Bestätigung → belegtes Wissen', 'Confirmed → proven price')}
             </span>
             <span
               className="pointer-events-none absolute font-display text-[10px] font-semibold tracking-wide text-brand"
               style={{ left: 742, top: 176 }}
             >
-              Sie entscheiden
+              {lt('Sie entscheiden', 'You decide')}
             </span>
           </div>
         </div>
@@ -321,19 +410,19 @@ export function PricingFlowCard() {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink-3">
           <span className="flex items-center gap-1.5">
             <span className="h-2 w-4 rounded-sm bg-ink-3" />
-            Datenfluss
+            {lt('Datenfluss', 'Data flow')}
           </span>
           <span className="flex items-center gap-1.5">
             <span className="h-2 w-4 rounded-sm border border-dashed border-rule-strong" />
-            Lernschleife
+            {lt('Lernschleife', 'Learning loop')}
           </span>
           <span className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm border border-ok bg-ok-bg" />
-            Preispfad
+            {lt('Preispfad', 'Price path')}
           </span>
           <span className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm border border-warn bg-warn-bg" />
-            Anfrage statt Rateversuch
+            {lt('Anfrage statt Rateversuch', 'Request, not a guess')}
           </span>
         </div>
 
@@ -345,7 +434,9 @@ export function PricingFlowCard() {
               <p className="text-xs text-ink-2">{node.caption}</p>
             </div>
             <section className="grid gap-1.5">
-              <h3 className="text-[13px] font-semibold text-ink">Was passiert hier</h3>
+              <h3 className="text-[13px] font-semibold text-ink">
+                {lt('Was passiert hier', 'What happens here')}
+              </h3>
               {node.detail.map((paragraph) => (
                 <p key={paragraph} className="text-xs leading-relaxed text-ink-2">
                   {paragraph}
@@ -353,7 +444,9 @@ export function PricingFlowCard() {
               ))}
             </section>
             <section className="grid gap-1.5">
-              <h3 className="text-[13px] font-semibold text-ink">Eingaben / Ausgaben</h3>
+              <h3 className="text-[13px] font-semibold text-ink">
+                {lt('Eingaben / Ausgaben', 'Inputs / outputs')}
+              </h3>
               <ul className="grid gap-1">
                 {node.io.map((line) => (
                   <li key={line} className="flex items-baseline gap-1.5">
@@ -367,21 +460,23 @@ export function PricingFlowCard() {
             </section>
             {node.haftung && (
               <p className="max-w-prose rounded-md bg-warn-bg px-3 py-2 text-xs leading-relaxed text-warn">
-                Haftung: {node.haftung}
+                {lt('Haftung:', 'Liability:')} {node.haftung}
               </p>
             )}
             {node.route && (
               <div>
                 <Button size="sm" variant="outline" onClick={() => navigate(node.route!)}>
-                  Im Programm öffnen
+                  {lt('Im Programm öffnen', 'Open in the app')}
                 </Button>
               </div>
             )}
           </div>
         ) : (
           <p className="max-w-prose text-xs text-ink-3">
-            Klicken Sie einen Knoten, um zu sehen, was an dieser Stelle passiert: von der Suche in
-            Ihrer Preisdatenbank bis zur bestätigten Entscheidung.
+            {lt(
+              'Klicken Sie einen Knoten, um zu sehen, was an dieser Stelle passiert: von der Suche in Ihrer Preisdatenbank bis zur bestätigten Entscheidung.',
+              'Click a box to see what happens there: from the search in your price database to your confirmed decision.',
+            )}
           </p>
         )}
       </CardContent>
@@ -411,7 +506,7 @@ function PNodeButton({
       type="button"
       data-testid={`pricing-node-${id}`}
       aria-pressed={selected}
-      aria-label={`${node.title}: Details anzeigen`}
+      aria-label={lt(`${node.title}: Details anzeigen`, `${node.title}: show details`)}
       onClick={() => onSelect(id)}
       ref={(el) => registerRef(id, el)}
       className={cn(
@@ -431,7 +526,7 @@ function PNodeButton({
         {isDiamond ? (
           <>
             <span className="data-number text-base text-ink">✓</span>
-            <span className="eyebrow text-brand">MENSCH</span>
+            <span className="eyebrow text-brand">{lt('MENSCH', 'HUMAN')}</span>
           </>
         ) : (
           <>

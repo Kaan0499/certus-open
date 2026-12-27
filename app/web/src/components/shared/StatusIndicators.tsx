@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 import { formatConfidence } from '@/lib/format';
-import { t } from '@/lib/i18n';
+import { t, lt } from '@/lib/i18n';
 import { REVIEW_CONFIDENCE_THRESHOLD, type Event, type Severity } from '@/types/contracts';
 
 const severityVariant: Record<Severity, 'destructive' | 'warning' | 'outline'> = {
@@ -38,18 +38,18 @@ const eventVariant: Record<
 };
 
 const eventLabel: Record<Event, string> = {
-  started: 'Gestartet',
-  progress: 'Fortschritt',
-  decision: 'Entscheidung',
-  blocked: 'Blockiert',
-  handoff: 'Übergabe',
-  review_requested: 'Prüfung angefordert',
-  review_passed: 'Prüfung bestanden',
-  review_failed: 'Prüfung fehlgeschlagen',
-  completed: 'Abgeschlossen',
-  failed: 'Fehlgeschlagen',
-  escalated: 'Eskaliert',
-  human_override: 'Menschliche Entscheidung',
+  started: lt('Gestartet', 'Started'),
+  progress: lt('Fortschritt', 'Progress'),
+  decision: lt('Entscheidung', 'Decision'),
+  blocked: lt('Blockiert', 'Blocked'),
+  handoff: lt('Übergabe', 'Handoff'),
+  review_requested: lt('Prüfung angefordert', 'Review requested'),
+  review_passed: lt('Prüfung bestanden', 'Review passed'),
+  review_failed: lt('Prüfung fehlgeschlagen', 'Review failed'),
+  completed: lt('Abgeschlossen', 'Completed'),
+  failed: lt('Fehlgeschlagen', 'Failed'),
+  escalated: lt('Eskaliert', 'Escalated'),
+  human_override: lt('Menschliche Entscheidung', 'Human decision'),
 };
 
 export function EventBadge({ event }: { event: Event }) {

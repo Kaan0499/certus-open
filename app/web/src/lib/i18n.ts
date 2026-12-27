@@ -41,7 +41,9 @@ function initialLocale(): Locale {
   } catch {
     // SSR / test environment without localStorage — default below.
   }
-  return 'de';
+  // First visit: follow the browser. German browsers get German, everyone else English.
+  const browser = typeof navigator === 'undefined' ? 'de' : navigator.language;
+  return browser.toLowerCase().startsWith('de') ? 'de' : 'en';
 }
 
 let current: Locale = initialLocale();
@@ -70,6 +72,14 @@ export function t(key: DeKey): string {
   return table[key as string] ?? deJson[key];
 }
 
+/**
+ * Inline German/English pair for copy that is not in the frozen catalogues
+ * (stage names, guide, demo chrome). Locales without their own text get English.
+ */
+export function lt(deText: string, enText: string): string {
+  return current === 'de' ? deText : enText;
+}
+
 /** Translate a key in an EXPLICIT locale. */
 export function tIn(locale: Locale, key: DeKey): string {
   const table = CATALOGUES[locale];
@@ -90,7 +100,13 @@ export function germanError(err: unknown): { message: string; detail: string | n
     // client.ts maps fetch timeouts to ApiError(0, 'timeout'); the frozen
     // catalogues have no timeout key, so the string lives here (de canonical).
     if (status === 0 && err.message === 'timeout') {
-      return { message: 'Der Certus-Server hat nicht rechtzeitig geantwortet.', detail: null };
+      return {
+        message: lt(
+          'Der Certus-Server hat nicht rechtzeitig geantwortet.',
+          'The Certus server did not answer in time.',
+        ),
+        detail: null,
+      };
     }
     switch (status) {
       case 409:

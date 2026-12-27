@@ -38,7 +38,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { formatDate, formatEur } from '@/lib/format';
-import { t } from '@/lib/i18n';
+import { t, lt } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 /**
@@ -78,20 +78,10 @@ import { cn } from '@/lib/utils';
  * ink weights, hairline ledger rows, mono data numbers, one quiet bar ramp.
  */
 
-const MONTHS_DE = [
-  'Jän',
-  'Feb',
-  'Mär',
-  'Apr',
-  'Mai',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Okt',
-  'Nov',
-  'Dez',
-];
+const MONTHS = lt(
+  'Jän Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez',
+  'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
+).split(' ');
 
 // Construction CPV prefix for the per-state competitor query (CPV 45*).
 const CONSTRUCTION_CPV = '45';
@@ -679,7 +669,7 @@ function TrendingSectorsCard({ sectors }: { sectors: MarketTrends['trending_sect
                   <Badge
                     variant={up ? 'success' : 'destructive'}
                     className="px-1.5 py-0 text-[11px]"
-                    aria-label={`Veränderung ${s.change_pct} Prozent`}
+                    aria-label={`${lt('Veränderung', 'Change')} ${s.change_pct} %`}
                   >
                     {up ? (
                       <ArrowUpRight className="size-3" aria-hidden />
@@ -742,7 +732,7 @@ function SeasonalityCard({
               role="img"
               aria-label={t('market.season.aria')}
             >
-              {MONTHS_DE.map((label, idx) => {
+              {MONTHS.map((label, idx) => {
                 const key = String(idx + 1).padStart(2, '0');
                 const value = monthlyAverages[key] ?? 0;
                 const height = Math.round((value / max) * 100);

@@ -7,6 +7,7 @@ import { PipelineScreen } from '@/screens/pipeline/PipelineScreen';
 import { ReviewScreen } from '@/screens/review/ReviewScreen';
 import { HomeScreen } from '@/screens/home/HomeScreen';
 import { PreisspiegelScreen } from '@/screens/preisspiegel/PreisspiegelScreen';
+import { lt } from '@/lib/i18n';
 
 const LoginScreen = lazy(() =>
   import('@/screens/auth/LoginScreen').then((m) => ({ default: m.LoginScreen })),
@@ -61,7 +62,7 @@ const TeamScreen = lazy(() =>
 function LoadingFallback() {
   return (
     <div className="flex min-h-screen items-center justify-center">
-      <p className="text-sm text-ink-2">Wird geladen …</p>
+      <p className="text-sm text-ink-2">{lt('Wird geladen …', 'Loading …')}</p>
     </div>
   );
 }

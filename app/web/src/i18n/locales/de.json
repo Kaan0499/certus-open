@@ -61,7 +61,7 @@
   "auth.login.unavailable": "Die Anmeldung ist am Backend noch nicht verfügbar.",
   "auth.register.description": "Erstellen Sie ein Konto für Certus.",
   "auth.register.hasAccount": "Bereits registriert?",
-  "auth.register.passwordHint": "Mindestens 8 Zeichen.",
+  "auth.register.passwordHint": "Mindestens 8 Zeichen, mit Groß- und Kleinbuchstaben und einer Ziffer.",
   "auth.register.submitting": "Wird erstellt …",
   "auth.register.title": "Konto erstellen",
   "auth.register.unavailable": "Die Registrierung ist am Backend noch nicht verfügbar.",

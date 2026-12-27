@@ -2,15 +2,16 @@
 #
 # CI uses the underlying commands directly; this file is the developer contract.
 #
-# Targets: dev · test · test-web · lint · format · typecheck · security ·
+# Targets: demo · dev · test · test-web · lint · format · typecheck · security ·
 #          coverage · openapi · contracts · release-check
 
 PY ?= python
 WEB := app/web
 
-.PHONY: help dev test test-web lint format typecheck security coverage openapi contracts release-check
+.PHONY: help demo dev test test-web lint format typecheck security coverage openapi contracts release-check
 
 help:
+	@echo "demo           start the demo with made-up data"
 	@echo "dev            install editable + web deps"
 	@echo "test           backend suite (serial, canonical)"
 	@echo "test-web       vitest suite"
@@ -22,6 +23,9 @@ help:
 	@echo "openapi        export current OpenAPI schema to docs/openapi.json"
 	@echo "contracts      architecture import-contract check (import-linter)"
 	@echo "release-check  everything CI gates, locally"
+
+demo:
+	./scripts/demo.sh
 
 dev:
 	$(PY) -m pip install -e ".[dev]"

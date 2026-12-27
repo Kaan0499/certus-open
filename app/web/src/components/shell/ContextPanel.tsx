@@ -7,6 +7,7 @@ import { EventBadge } from '@/components/shared/StatusIndicators';
 import { formatEur, formatTs } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { LedgerEntry } from '@/types/contracts';
+import { lt } from '@/lib/i18n';
 
 interface ContextPanelProps {
   className?: string;
@@ -44,22 +45,25 @@ export function ContextPanel({ className }: ContextPanelProps) {
     };
   }, [attempt]);
 
+  // Nothing to show yet: leave the space to the screen instead of an empty column.
+  if (!selection && !failed && ledger.length === 0) return null;
+
   return (
     <aside
-      aria-label="Beleg und Prüfprotokoll"
+      aria-label={lt('Beleg und Prüfprotokoll', 'Evidence and audit log')}
       className={cn('flex min-h-0 flex-col border-l border-rule bg-surface', className)}
     >
       {selection ? (
         <div className="grid gap-3 p-3" data-testid="beleg-panel">
           <div className="flex items-center gap-2">
             <FileSearch className="size-3.5 text-ink-3" aria-hidden />
-            <span className="eyebrow">Beleg</span>
+            <span className="eyebrow">{lt('Beleg', 'Evidence')}</span>
             <Button
               variant="ghost"
               size="icon"
               className="ml-auto size-6"
               onClick={() => selectBeleg(null)}
-              aria-label="Beleg schließen"
+              aria-label={lt('Beleg schließen', 'Close evidence')}
             >
               <X className="size-3.5" aria-hidden />
             </Button>
@@ -67,16 +71,21 @@ export function ContextPanel({ className }: ContextPanelProps) {
 
           <dl className="grid gap-2 text-[12px]">
             <div className="grid gap-0.5">
-              <dt className="text-[10px] tracking-wide text-ink-3 uppercase">Quelle</dt>
+              <dt className="text-[10px] tracking-wide text-ink-3 uppercase">
+                {lt('Quelle', 'Source')}
+              </dt>
               <dd className="break-all font-mono text-ink">
                 {selection.citation.source_document_id}
               </dd>
             </div>
             {(selection.citation.page != null || selection.citation.clause) && (
               <div className="grid gap-0.5">
-                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">Fundstelle</dt>
+                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">
+                  {lt('Fundstelle', 'Location')}
+                </dt>
                 <dd className="font-mono text-ink">
-                  {selection.citation.page != null && `S. ${selection.citation.page}`}
+                  {selection.citation.page != null &&
+                    `${lt('S.', 'p.')} ${selection.citation.page}`}
                   {selection.citation.page != null && selection.citation.clause && ' · '}
                   {selection.citation.clause}
                 </dd>
@@ -84,7 +93,9 @@ export function ContextPanel({ className }: ContextPanelProps) {
             )}
             {selection.citation.snippet && (
               <div className="grid gap-0.5">
-                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">Auszug</dt>
+                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">
+                  {lt('Auszug', 'Excerpt')}
+                </dt>
                 <dd className="max-h-40 overflow-y-auto rounded-sm border border-rule bg-paper p-2 text-ink">
                   {selection.citation.snippet}
                 </dd>
@@ -98,19 +109,25 @@ export function ContextPanel({ className }: ContextPanelProps) {
             )}
             {selection.meta.supplier && (
               <div className="grid gap-0.5">
-                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">Lieferant</dt>
+                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">
+                  {lt('Lieferant', 'Supplier')}
+                </dt>
                 <dd className="text-ink">{selection.meta.supplier}</dd>
               </div>
             )}
             {selection.meta.price != null && (
               <div className="grid gap-0.5">
-                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">Einheitspreis</dt>
+                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">
+                  {lt('Einheitspreis', 'Unit price')}
+                </dt>
                 <dd className="data-number text-ink">{formatEur(selection.meta.price)}</dd>
               </div>
             )}
             {selection.meta.confidence != null && (
               <div className="grid gap-0.5">
-                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">Konfidenz</dt>
+                <dt className="text-[10px] tracking-wide text-ink-3 uppercase">
+                  {lt('Konfidenz', 'Confidence')}
+                </dt>
                 <dd className="data-number text-ink">
                   {Math.round(selection.meta.confidence * 100)}%
                 </dd>
@@ -122,11 +139,13 @@ export function ContextPanel({ className }: ContextPanelProps) {
         <div className="grid gap-2 p-3" data-testid="audit-mini">
           <div className="flex items-center gap-2">
             <BookOpen className="size-3.5 text-ink-3" aria-hidden />
-            <span className="eyebrow">Prüfprotokoll</span>
+            <span className="eyebrow">{lt('Prüfprotokoll', 'Audit log')}</span>
           </div>
           {failed ? (
             <div className="grid gap-1.5" role="alert">
-              <p className="text-[11px] text-ko">Belege konnten nicht geladen werden.</p>
+              <p className="text-[11px] text-ko">
+                {lt('Belege konnten nicht geladen werden.', 'The evidence could not be loaded.')}
+              </p>
               {errorDetail && (
                 <p className="break-all font-mono text-[10px] text-ink-3">{errorDetail}</p>
               )}
@@ -141,12 +160,10 @@ export function ContextPanel({ className }: ContextPanelProps) {
                 }}
                 className="w-fit rounded-sm text-[11px] font-medium text-brand hover:underline focus-ring"
               >
-                Erneut versuchen
+                {lt('Erneut versuchen', 'Try again')}
               </button>
             </div>
-          ) : (
-            ledger.length === 0 && <p className="text-[11px] text-ink-3">Noch keine Einträge.</p>
-          )}
+          ) : null}
           <ol className="grid gap-2">
             {ledger.map((e) => (
               <li key={e.id} className="grid gap-0.5 rounded-sm border border-rule bg-paper p-2">

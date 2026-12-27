@@ -898,8 +898,8 @@ class Pipeline:
     def export(self, source: str | Path | None = None) -> str:
         """T09: export the priced .ONLV, verified by T08 before EXPORTED.
 
-        Only reachable from HUMAN_CONFIRMED: the T07 gate ran and passed AND a
-        human confirmed. The exported XML is then re-parsed with the T01
+        Only reachable from HUMAN_CONFIRMED (or again from EXPORTED): the T07
+        gate ran and passed AND a human confirmed. The exported XML is then re-parsed with the T01
         parser and checked before anything is written or the pipeline records
         EXPORTED:
 
@@ -912,7 +912,10 @@ class Pipeline:
         are surfaced on ``self.export_report`` / ``self.export_violations``
         for the human-review layer.
         """
-        if self.stage is not PipelineStage.HUMAN_CONFIRMED:
+        # An exported tender keeps its confirmation: the person may download the
+        # same release again, or in the second format. It is verified again.
+        already_exported = self.stage is PipelineStage.EXPORTED
+        if self.stage is not PipelineStage.HUMAN_CONFIRMED and not already_exported:
             if self.report is None:
                 raise ComplianceGateNotRunError("export refused: the compliance gate has not run")
             if self.stage is PipelineStage.HALTED:
@@ -969,7 +972,8 @@ class Pipeline:
                     "domains/construction/compliance/DESIGN.md:6",
                 ],
             )
-            self._transition(PipelineStage.HALTED)
+            if not already_exported:
+                self._transition(PipelineStage.HALTED)
             raise ExportBlockedError(str(exc)) from exc
         if source is not None:
             export_onlv(
@@ -994,7 +998,8 @@ class Pipeline:
             ],
             citations=["domains/construction/export_onlv/__init__.py"],
         )
-        self._transition(PipelineStage.EXPORTED)
+        if not already_exported:
+            self._transition(PipelineStage.EXPORTED)
         return self.export_xml
 
     # -- helpers ------------------------------------------------------------------------------

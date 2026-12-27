@@ -1,7 +1,7 @@
 ﻿import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Circle, CircleCheck, CircleX, FileUp, Search } from 'lucide-react';
-import { fetchMyTenders, type MyTenderItem, type TenderUploadResult } from '@/api';
+import { fetchMyTenders, type MyTenderItem } from '@/api';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -18,32 +18,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { formatStampDate, plural } from '@/lib/format';
 import { t } from '@/lib/i18n';
 import { stageLabel, STAGE_ACTIONS, type StageValue } from '@/lib/pipeline';
+import { toUploadResult } from '@/lib/tenders';
 import { cn } from '@/lib/utils';
 import { formatCount } from '@/screens/pipeline/format';
 import { ErrorBanner } from '@/screens/review/ReviewShared';
 import { usePipeline } from '@/state/PipelineContext';
 
 const PAGE_SIZE = 20;
-
-/**
- * A list row carries the upload-contract fields verbatim (GET /tenders/mine
- * mirrors TenderUploadResult), so opening a tender hydrates the pipeline
- * context with backend data only - no fabrication, no second round-trip.
- */
-function toUploadResult(item: MyTenderItem): TenderUploadResult {
-  return {
-    pipeline_id: item.pipeline_id,
-    stage: item.stage,
-    tender_id: item.pipeline_id,
-    source_document_id: item.source_document_id ?? '',
-    title: item.title,
-    auftraggeber: item.auftraggeber,
-    position_count: item.position_count,
-    trade_package_count: item.trade_package_count,
-    price_status: item.price_status as TenderUploadResult['price_status'],
-    onlv_version: item.onlv_version,
-  };
-}
 
 /**
  * "Meine Angebote" - the overview of ALL uploaded tenders (Phase C1). One

@@ -2,7 +2,9 @@ import { useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CircleAlert, Loader2 } from 'lucide-react';
 import { ApiError, authRegister } from '@/api/client';
+import { DemoStartButton } from '@/components/auth/DemoStartButton';
 import { Wordmark } from '@/components/brand/Wordmark';
+import { LanguageSwitch } from '@/components/shell/LanguageSwitch';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,19 +17,31 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { de, t } from '@/lib/i18n';
+import { useDemoMode } from '@/hooks/useDemoMode';
+import { useDemoStart } from '@/hooks/useDemoStart';
+import { lt, t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 /** German error mapping for POST /api/v1/auth/register (backend: routes_auth.py). */
 function describeAuthError(err: unknown): { message: string; detail: string | null } {
   if (err instanceof ApiError) {
     if (err.status === 0) {
-      return { message: de['common.backendUnavailable'], detail: null };
+      return { message: t('common.backendUnavailable'), detail: null };
+    }
+    if (err.status === 422) return { message: t('auth.register.passwordHint'), detail: null };
+    if (err.status === 409) {
+      return {
+        message: lt(
+          'Für diese E-Mail-Adresse gibt es schon ein Konto.',
+          'There is already an account with this email address.',
+        ),
+        detail: null,
+      };
     }
     const detail = `Status ${err.status}${err.message ? ` · ${err.message}` : ''}`;
-    return { message: de['auth.register.unavailable'], detail };
+    return { message: t('auth.register.unavailable'), detail };
   }
-  return { message: de['error.unexpected'], detail: err instanceof Error ? err.message : null };
+  return { message: t('error.unexpected'), detail: err instanceof Error ? err.message : null };
 }
 
 /**
@@ -39,6 +53,8 @@ function describeAuthError(err: unknown): { message: string; detail: string | nu
  */
 export function RegisterScreen() {
   const navigate = useNavigate();
+  const { demo } = useDemoMode();
+  const { openExample } = useDemoStart();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -54,7 +70,7 @@ export function RegisterScreen() {
     event.preventDefault();
     if (working) return;
     if (password !== passwordRepeat) {
-      setRepeatError(de['auth.error.passwordMismatch']);
+      setRepeatError(t('auth.error.passwordMismatch'));
       repeatRef.current?.focus();
       return;
     }
@@ -63,7 +79,8 @@ export function RegisterScreen() {
     setWorking(true);
     try {
       await authRegister({ name: name.trim(), email: email.trim(), password });
-      navigate('/onboarding');
+      if (demo) await openExample();
+      else navigate('/onboarding');
     } catch (err) {
       setAuthError(describeAuthError(err));
     } finally {
@@ -78,6 +95,8 @@ export function RegisterScreen() {
         <Wordmark />
       </header>
 
+      {demo && <DemoStartButton />}
+
       <Card className="w-full max-w-md border-rule bg-surface shadow-popover">
         <CardHeader className="gap-1.5">
           <CardTitle className="font-display text-lg font-semibold text-ink">
@@ -87,7 +106,7 @@ export function RegisterScreen() {
             {t('auth.register.description')}
           </CardDescription>
         </CardHeader>
-        <CardContent className="flex flex-col gap-4">
+        <CardContent className="flex flex-col gap-4 pb-4">
           {authError && (
             <Alert variant="destructive" data-testid="register-error">
               <CircleAlert className="mt-0.5 size-4" aria-hidden />
@@ -112,7 +131,7 @@ export function RegisterScreen() {
                 onInput={(e) => e.currentTarget.setCustomValidity('')}
                 onInvalid={(e) => {
                   if (e.currentTarget.validity.valueMissing) {
-                    e.currentTarget.setCustomValidity(de['auth.error.nameRequired']);
+                    e.currentTarget.setCustomValidity(t('auth.error.nameRequired'));
                   }
                 }}
               />
@@ -132,9 +151,9 @@ export function RegisterScreen() {
                 onInvalid={(e) => {
                   const el = e.currentTarget;
                   if (el.validity.valueMissing) {
-                    el.setCustomValidity(de['auth.error.emailRequired']);
+                    el.setCustomValidity(t('auth.error.emailRequired'));
                   } else if (el.validity.typeMismatch) {
-                    el.setCustomValidity(de['auth.error.emailInvalid']);
+                    el.setCustomValidity(t('auth.error.emailInvalid'));
                   }
                 }}
               />
@@ -155,9 +174,9 @@ export function RegisterScreen() {
                 onInvalid={(e) => {
                   const el = e.currentTarget;
                   if (el.validity.valueMissing) {
-                    el.setCustomValidity(de['auth.error.passwordRequired']);
+                    el.setCustomValidity(t('auth.error.passwordRequired'));
                   } else if (el.validity.tooShort) {
-                    el.setCustomValidity(de['auth.error.passwordShort']);
+                    el.setCustomValidity(t('auth.error.passwordShort'));
                   }
                 }}
               />
@@ -183,7 +202,7 @@ export function RegisterScreen() {
                 onInput={(e) => e.currentTarget.setCustomValidity('')}
                 onInvalid={(e) => {
                   if (e.currentTarget.validity.valueMissing) {
-                    e.currentTarget.setCustomValidity(de['auth.error.repeatRequired']);
+                    e.currentTarget.setCustomValidity(t('auth.error.repeatRequired'));
                   }
                 }}
                 className={cn(repeatError && 'border-ko focus-visible:ring-ko')}
@@ -219,6 +238,7 @@ export function RegisterScreen() {
           </p>
         </CardFooter>
       </Card>
+      <LanguageSwitch className="mt-8" />
     </main>
   );
 }

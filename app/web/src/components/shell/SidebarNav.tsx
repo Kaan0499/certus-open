@@ -18,6 +18,8 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
+import { LanguageSwitch } from '@/components/shell/LanguageSwitch';
+import { useDemoMode } from '@/hooks/useDemoMode';
 import { t, type DeKey } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
@@ -67,12 +69,16 @@ export const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
+/** Need live tender data or a payment account, which a local demo does not have. */
+const NOT_IN_DEMO = new Set(['/market', '/discovery', '/billing']);
+
 /**
  * Shared nav tree: tiny uppercase group eyebrows, sentence-case German items.
  * The active item carries the single brand accent: a 2px brand rail on
  * brand-bg. `onNavigate` lets overlays (mobile drawer) close after navigating.
  */
 export function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
+  const { demo } = useDemoMode();
   return (
     <>
       {NAV_GROUPS.map((group) => (
@@ -81,12 +87,15 @@ export function NavGroups({ onNavigate }: { onNavigate?: () => void }) {
             {t(group.labelKey)}
           </p>
           <div>
-            {group.items.map((item) => (
-              <NavItemLink key={item.to} item={item} onNavigate={onNavigate} />
-            ))}
+            {group.items
+              .filter((item) => !demo || !NOT_IN_DEMO.has(item.to))
+              .map((item) => (
+                <NavItemLink key={item.to} item={item} onNavigate={onNavigate} />
+              ))}
           </div>
         </div>
       ))}
+      <LanguageSwitch className="px-1 pt-5" />
     </>
   );
 }

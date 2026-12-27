@@ -15,16 +15,16 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { de, t } from '@/lib/i18n';
+import { t } from '@/lib/i18n';
 
 function describeAcceptError(err: unknown): { message: string; detail: string | null } {
   if (err instanceof ApiError) {
     if (err.status === 410 || err.status === 400) {
-      return { message: de['auth.accept.invalid'], detail: null };
+      return { message: t('auth.accept.invalid'), detail: null };
     }
     return { message: err.message, detail: null };
   }
-  return { message: de['error.unexpected'], detail: err instanceof Error ? err.message : null };
+  return { message: t('error.unexpected'), detail: err instanceof Error ? err.message : null };
 }
 
 /**
@@ -86,7 +86,7 @@ export function AcceptInviteScreen() {
           {!token ? (
             <Alert variant="destructive" data-testid="accept-invite-error">
               <CircleAlert className="mt-0.5 size-4" aria-hidden />
-              <AlertTitle>{de['auth.accept.invalid']}</AlertTitle>
+              <AlertTitle>{t('auth.accept.invalid')}</AlertTitle>
             </Alert>
           ) : (
             <>

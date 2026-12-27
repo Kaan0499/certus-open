@@ -4,7 +4,7 @@
 
 Construction companies receive tenders as long lists of work items, often hundreds of them. Pricing one usually means retyping the list into Excel, emailing subcontractors, merging their replies by hand and hoping the arithmetic holds. Certus automates that mechanical middle and leaves the commercial decisions to a person.
 
-![The Certus price comparison screen, with demo data](docs/images/price-comparison.png)
+![Certus shows the prices from all suppliers and the email line behind one price. All data is made up.](docs/images/price-comparison.png)
 
 > **Status:** Certus was a startup by [Moiz Siddiq](https://github.com/moiz-73) and [Kaan Berke Ölmez](https://github.com/Kaan0499). We closed it in December 2026 and released the code. It is not actively maintained. Fork it, learn from it, build on it.
 
@@ -28,12 +28,24 @@ The reasoning behind these choices is in the [decision records](docs/adr/).
 
 ## Try it locally
 
-You need Python 3.12 or newer, Node.js 22 or newer, and PostgreSQL 16 or newer. No LLM key is needed: demo mode uses a deterministic stand-in.
+You need Python 3.12 or newer, Node.js 22 or newer, and PostgreSQL 16 or newer (it must be running). Then:
 
 ```bash
 git clone https://github.com/Kaan0499/certus-open.git
 cd certus-open
+./scripts/demo.sh
+```
 
+The first start installs everything and takes a few minutes. After that, open <http://localhost:5173> and click **Open the example**. You see a finished tender with suppliers, prices and the evidence behind each price. You do not need an account or an LLM key. All data is made up.
+
+The app speaks English and German. You can switch at the bottom of the menu. The tender itself stays German, because it is an Austrian format.
+
+Press Ctrl+C to stop. Are the ports 8000 or 5173 in use? Pick others: `CERTUS_API_PORT=8010 CERTUS_WEB_PORT=5180 ./scripts/demo.sh`. On Windows, use WSL.
+
+<details>
+<summary>Start it by hand</summary>
+
+```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 createdb certus
@@ -44,17 +56,9 @@ export CERTUS_JWT_SECRET="$(openssl rand -hex 32)"
 CERTUS_DEMO_MODE=1 .venv/bin/uvicorn app.api.main:create_app --factory --port 8000
 ```
 
-In a second terminal:
+In a second terminal: `cd app/web && npm ci && npm run dev`
 
-```bash
-cd certus-open/app/web
-npm ci
-npm run dev
-```
-
-Open <http://localhost:5173> and register with a made-up email address. The password needs at least 8 characters with upper case, lower case and a digit. Click *Überspringen*, then open *Meine Angebote* in the menu and click *Öffnen* to see the demo tender with its suppliers and prices. The interface is in German, the language of its users.
-
-Ports 8000 and 5173 must be free.
+</details>
 
 To use a real model, set `CERTUS_LLM_API_KEY`, `CERTUS_LLM_BASE_URL` and `CERTUS_LLM_MODEL`. Any OpenAI-compatible endpoint works, but endpoints outside the EU are refused unless you set `CERTUS_ALLOW_NON_EU_REAL_DATA=1`. See [.env.example](.env.example).
 

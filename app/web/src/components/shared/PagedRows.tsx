@@ -8,6 +8,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { lt } from '@/lib/i18n';
 
 export interface Paging {
   page: number;
@@ -64,7 +65,7 @@ export function PagerBar({
       <span className="data-number font-medium text-ink">
         {from + 1}–{to}
       </span>{' '}
-      von <span className="data-number">{total}</span> {label}
+      {lt('von', 'of')} <span className="data-number">{total}</span> {label}
     </span>
   );
 
@@ -74,7 +75,7 @@ export function PagerBar({
         'flex flex-wrap items-center justify-between gap-2 border-b border-rule bg-surface px-3 py-2',
         className,
       )}
-      aria-label={`Seitennavigation — ${label}`}
+      aria-label={`${lt('Seitennavigation', 'Page navigation')} — ${label}`}
     >
       {range}
       <div className="flex items-center gap-1">
@@ -84,11 +85,11 @@ export function PagerBar({
           className="h-7 gap-1 px-2 text-[12px]"
           onClick={() => jump(0)}
           disabled={page === 0}
-          aria-label="Erste Seite"
+          aria-label={lt('Erste Seite', 'First page')}
           data-testid="pager-first"
         >
           <ChevronsLeft className="size-3.5" aria-hidden />
-          <span className="hidden sm:inline">Erste</span>
+          <span className="hidden sm:inline">{lt('Erste', 'First')}</span>
         </Button>
         <Button
           variant="ghost"
@@ -96,17 +97,17 @@ export function PagerBar({
           className="h-7 gap-1 px-2 text-[12px]"
           onClick={prev}
           disabled={page === 0}
-          aria-label="Vorherige Seite"
+          aria-label={lt('Vorherige Seite', 'Previous page')}
           data-testid="pager-prev"
         >
           <ChevronLeft className="size-3.5" aria-hidden />
-          <span className="hidden sm:inline">Zurück</span>
+          <span className="hidden sm:inline">{lt('Zurück', 'Back')}</span>
         </Button>
         <span
           className="data-number whitespace-nowrap px-1.5 text-[12px] text-ink-2"
           data-testid="pager-position"
         >
-          Seite {page + 1} / {lastPage + 1}
+          {lt('Seite', 'Page')} {page + 1} / {lastPage + 1}
         </span>
         <Button
           variant="ghost"
@@ -114,10 +115,10 @@ export function PagerBar({
           className="h-7 gap-1 px-2 text-[12px]"
           onClick={next}
           disabled={page >= lastPage}
-          aria-label="Nächste Seite"
+          aria-label={lt('Nächste Seite', 'Next page')}
           data-testid="pager-next"
         >
-          <span className="hidden sm:inline">Weiter</span>
+          <span className="hidden sm:inline">{lt('Weiter', 'Next')}</span>
           <ChevronRight className="size-3.5" aria-hidden />
         </Button>
         <Button
@@ -126,10 +127,10 @@ export function PagerBar({
           className="h-7 gap-1 px-2 text-[12px]"
           onClick={() => jump(lastPage)}
           disabled={page >= lastPage}
-          aria-label="Letzte Seite"
+          aria-label={lt('Letzte Seite', 'Last page')}
           data-testid="pager-last"
         >
-          <span className="hidden sm:inline">Letzte</span>
+          <span className="hidden sm:inline">{lt('Letzte', 'Last')}</span>
           <ChevronsRight className="size-3.5" aria-hidden />
         </Button>
       </div>

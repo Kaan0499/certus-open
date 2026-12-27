@@ -66,6 +66,21 @@ def test_features_report_demo_mode(demo_app, sync_session_factory, db_isolation)
     assert r.json()["demo_mode"] is True
 
 
+def test_signed_out_visitor_learns_only_that_it_is_a_demo(demo_app):
+    r = demo_app.get("/api/v1/features")
+    assert r.status_code == 200, r.text
+    assert r.json()["demo_mode"] is True
+    assert all(not flag.get("description") for flag in r.json()["flags"].values())
+    # Everything else still needs an account.
+    assert demo_app.get("/api/v1/tenders/mine").status_code == 401
+
+
+def test_signed_out_visitor_gets_401_outside_demo_mode(make_app):
+    app = make_app(jwt_secret="x" * 40, require_auth=True)
+    assert app.get("/api/v1/features").status_code == 401
+    app.close()
+
+
 def test_non_demo_defaults_to_false(make_app):
     app = make_app()
     r = app.get("/api/v1/features")
@@ -116,6 +131,23 @@ def test_demo_export_is_marked_demo(demo_app, sync_session_factory):
     assert data["filename"].startswith("DEMO_"), data["filename"]
     assert "DEMO-MODUS" in data["content"]
     ElementTree.fromstring(data["content"].encode("utf-8"))  # still valid XML
+
+
+def test_released_offer_can_be_downloaded_again_and_as_gaeb(demo_app, sync_session_factory):
+    _register(demo_app, email="again@example.example.com")
+    with sync_session_factory() as session:
+        run = session.scalars(select(PipelineRun)).all()[0]
+        pipeline_id = run.state_data["pipeline_id"]
+    contents = []
+    for path in ("export", "export/gaeb", "export"):
+        r = demo_app.post(
+            f"/api/v1/tenders/{pipeline_id}/{path}",
+            json={"approved_by": "Demo Tester"},
+        )
+        assert r.status_code == 200, f"{path}: {r.text}"
+        contents.append(r.json()["content"])
+        ElementTree.fromstring(contents[-1].encode("utf-8"))
+    assert contents[0] == contents[2]
 
 
 def test_billing_checkout_gated_in_demo(demo_app):

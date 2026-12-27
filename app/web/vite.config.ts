@@ -50,7 +50,7 @@ export default defineConfig({
     headers: securityHeaders,
     proxy: {
       '/api/v1': {
-        target: 'http://localhost:8000',
+        target: process.env.CERTUS_API_URL ?? 'http://localhost:8000',
         changeOrigin: true,
       },
     },
